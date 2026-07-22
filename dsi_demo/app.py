@@ -24,7 +24,15 @@ from dsi_demo.tabs import (
     port_stockpile_tab,
     supply_forecast_tab,
 )
-from dsi_demo.theme import icon_header, inject_theme, make_favicon, notification, site_card, use_case_card
+from dsi_demo.theme import (
+    icon_header,
+    inject_theme,
+    make_favicon,
+    notification,
+    site_card,
+    sites_map,
+    use_case_card,
+)
 
 USE_CASE_ICONS = {
     "export_verification": "shield_check",
@@ -71,6 +79,10 @@ tab_overview, tab_ev, tab_cpo, tab_port, tab_cc, tab_fc, tab_about = st.tabs(
 )
 
 with tab_overview:
+    st.markdown("#### Site map")
+    st.caption("Coal concessions (black), CPO estates (green), export ports (blue). Click a marker for details.")
+    sites_map(DSI_SITES)
+
     st.markdown("#### Sites covered by this demo")
     site_cols = st.columns(3)
     for i, (name, info) in enumerate(DSI_SITES.items()):

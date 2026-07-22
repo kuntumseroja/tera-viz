@@ -84,10 +84,14 @@ def inject_theme():
             font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
         }}
 
-        /* Streamlit's icon-ligature elements (e.g. sidebar collapse arrow) rely on the
-           Material Symbols font to turn text like "keyboard_double_arrow_right" into a
-           glyph — excluded from the font override above or the ligature renders as text. */
-        [data-testid="stIconMaterial"] {{
+        /* Streamlit's icon-ligature elements (sidebar collapse arrow, st.status's
+           spinner/check/error icon, etc.) rely on the Material Symbols font to turn
+           text like "keyboard_double_arrow_right" or "check" into a glyph — matched
+           by testid *containing* "Icon" since Streamlit uses several distinct testids
+           (stIconMaterial, stExpanderIconCheck, stExpanderIconSpinner, ...) for what
+           is otherwise the same icon-font component; excluded from the font override
+           above or the ligature renders as literal text. */
+        [data-testid*="Icon"] {{
             font-family: 'Material Symbols Rounded' !important;
         }}
 
@@ -349,3 +353,46 @@ def use_case_card(icon_key, name, priority, description):
         """,
         unsafe_allow_html=True,
     )
+
+
+# Facility type -> (folium marker color, Font Awesome 4 icon name). Colors
+# echo the same coal=dark/CPO=green split used by site_card's commodity
+# badge; ports get blue (the Carbon accent) as a distinct third category.
+SITE_MARKER_STYLE = {
+    "Coal Mining Concession": ("black", "industry"),
+    "Oil Palm Estate": ("green", "leaf"),
+    "Coal Export Port": ("blue", "anchor"),
+}
+
+
+def sites_map(sites, height=460):
+    """
+    Render a folium map of DSI_SITES-shaped site dicts (each needs lat, lon,
+    type, region, commodity), color/icon-coded by facility type, centered on
+    Indonesia. Imports folium/streamlit-folium lazily since they're a
+    heavier optional dependency only this map needs.
+    """
+    import folium
+    from streamlit_folium import st_folium
+
+    m = folium.Map(location=[-2.5, 118.0], zoom_start=5, tiles="CartoDB positron")
+    for name, info in sites.items():
+        color, icon = SITE_MARKER_STYLE.get(info["type"], ("gray", "map-marker"))
+        popup_html = (
+            f"<b>{name}</b><br>{info['type']}<br>{info['region']}"
+            f"<br>Commodity: {info['commodity'].upper()}"
+        )
+        folium.Marker(
+            location=[info["lat"], info["lon"]],
+            tooltip=name,
+            popup=folium.Popup(popup_html, max_width=260),
+            icon=folium.Icon(color=color, icon=icon, prefix="fa"),
+        ).add_to(m)
+
+    # Fit to every site instead of a fixed zoom, so all of them are visible
+    # without the user having to pan (Indonesia spans ~35 degrees of longitude).
+    lats = [info["lat"] for info in sites.values()]
+    lons = [info["lon"] for info in sites.values()]
+    m.fit_bounds([[min(lats), min(lons)], [max(lats), max(lons)]], padding=(40, 40))
+
+    st_folium(m, width=None, height=height, use_container_width=True)
