@@ -1,0 +1,58 @@
+"""Streamlit tab: Independent Production & Export Verification."""
+import numpy as np
+import streamlit as st
+
+from dsi_demo.data_loader import load_bitemporal_tensors
+from dsi_demo.dsi_analysis import lulc_to_rgb
+from dsi_demo.dsi_config import DSI_SITES
+
+
+def render(analyzer):
+    st.header("Independent Production & Export Verification")
+    st.caption(
+        "Cross-checks declared export volume against satellite-observed mining/"
+        "clearing footprint growth between two dates. Turns self-reported export "
+        "paperwork into an independently verifiable claim."
+    )
+
+    coal_sites = {k: v for k, v in DSI_SITES.items() if v["type"] == "Coal Mining Concession"}
+    site_name = st.selectbox("Concession", list(coal_sites.keys()), key="ev_site")
+    declared_volume = st.number_input(
+        "Declared export volume (tonnes, for this period)",
+        min_value=0.0, value=50000.0, step=1000.0, key="ev_declared",
+    )
+    yield_factor = st.slider(
+        "Assumed yield factor (tonnes / hectare disturbed)",
+        min_value=100, max_value=5000, value=1200, key="ev_yield",
+    )
+
+    if st.button("Run Verification", key="ev_run"):
+        with st.spinner("Generating bitemporal land-cover classification..."):
+            t0_tensor, t1_tensor = load_bitemporal_tensors(site_name)
+            result = analyzer.analyze_export_plausibility(
+                t0_tensor, t1_tensor, declared_volume, yield_factor
+            )
+        st.session_state["ev_result"] = result
+
+    result = st.session_state.get("ev_result")
+    if result:
+        col1, col2, col3 = st.columns(3)
+        col1.metric("Footprint growth", f"{result['footprint_growth_ha']:.2f} ha")
+        col2.metric("Estimated production", f"{result['estimated_volume_tonnes']:,.0f} t")
+        col3.metric("Declared vs. estimated", f"{result['discrepancy_pct']:+.1f}%")
+
+        if result["flagged"]:
+            st.error(
+                f"FLAGGED: declared volume differs from satellite-estimated production "
+                f"by {result['discrepancy_pct']:+.1f}%, exceeding the review threshold. "
+                f"Recommend manual audit."
+            )
+        else:
+            st.success("Declared volume is plausible given observed footprint growth.")
+
+        disturbance_viz = result["new_disturbance_mask"].astype(np.uint8) * 8
+        st.image(
+            lulc_to_rgb(disturbance_viz),
+            caption="Newly disturbed area (T0 -> T1), shown in Bare Ground color",
+            use_container_width=True,
+        )
