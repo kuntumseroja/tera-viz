@@ -65,10 +65,24 @@ with st.sidebar:
     )
     st.caption("Satellite-independent verification for coal & CPO exports")
     model_size = st.selectbox("Model size", ["tiny", "small", "base", "large"], index=2)
+    timesteps = st.slider(
+        "Diffusion steps", min_value=2, max_value=20, value=6,
+        help="TerraMind generates each modality through this many denoising steps. "
+             "Bitemporal analyses run generation twice (T0 + T1), so total steps double. "
+             "Lower = faster but lower fidelity; raise it if results look noisy.",
+    )
     if st.button("Load / Reload Model", type="primary"):
         with st.spinner(f"Loading terramind_v1_{model_size}_generate..."):
-            st.session_state.analyzer = DSITerraMindAnalyzer(model_size=model_size)
-        notification("success", f"Model loaded on <strong>{select_device()}</strong>")
+            st.session_state.analyzer = DSITerraMindAnalyzer(model_size=model_size, timesteps=timesteps)
+        device = select_device()
+        notification("success", f"Model loaded on <strong>{device}</strong> &middot; {timesteps} diffusion steps")
+        if device == "cpu":
+            notification(
+                "warning",
+                "Running on <strong>CPU</strong> — no CUDA or MPS GPU detected. TerraMind's "
+                "diffusion decoder is compute-heavy; expect each analysis to take several "
+                "minutes rather than seconds. Lowering diffusion steps above will help.",
+            )
 
 icon_header("grid", "DSI TerraMind Export Verification",
             "Independent, satellite-based verification of coal and CPO exports for Indonesia's DSI")
