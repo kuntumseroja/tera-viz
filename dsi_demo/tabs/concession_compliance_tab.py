@@ -23,10 +23,16 @@ def render(analyzer):
     site_name = st.selectbox("Concession / Estate", list(compliance_sites.keys()), key="cc_site")
 
     if st.button("Run Compliance Check", key="cc_run", type="primary"):
-        with st.spinner("Generating current land-cover classification..."):
+        with st.status("Running compliance check...", expanded=True) as status:
+            def on_stage(label):
+                status.update(label=label)
+                st.write(label)
+
+            on_stage("Loading current Sentinel-2 tile...")
             _, t1_tensor = load_bitemporal_tensors(site_name)
             mask = load_boundary_mask(site_name)
-            result = analyzer.analyze_concession_compliance(t1_tensor, mask)
+            result = analyzer.analyze_concession_compliance(t1_tensor, mask, on_stage=on_stage)
+            status.update(label="Compliance check complete", state="complete", expanded=False)
         st.session_state["cc_result"] = result
 
     result = st.session_state.get("cc_result")

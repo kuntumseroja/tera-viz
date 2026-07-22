@@ -29,11 +29,17 @@ def render(analyzer):
     )
 
     if st.button("Run Verification", key="ev_run", type="primary"):
-        with st.spinner("Generating bitemporal land-cover classification..."):
+        with st.status("Running export verification...", expanded=True) as status:
+            def on_stage(label):
+                status.update(label=label)
+                st.write(label)
+
+            on_stage("Loading bitemporal Sentinel-2 tiles...")
             t0_tensor, t1_tensor = load_bitemporal_tensors(site_name)
             result = analyzer.analyze_export_plausibility(
-                t0_tensor, t1_tensor, declared_volume, yield_factor
+                t0_tensor, t1_tensor, declared_volume, yield_factor, on_stage=on_stage
             )
+            status.update(label="Verification complete", state="complete", expanded=False)
         st.session_state["ev_result"] = result
 
     result = st.session_state.get("ev_result")

@@ -19,10 +19,16 @@ def render(analyzer):
     site_name = st.selectbox("Estate", list(cpo_sites.keys()), key="cpo_site")
 
     if st.button("Run Traceability Check", key="cpo_run", type="primary"):
-        with st.spinner("Generating baseline vs. current land-cover classification..."):
+        with st.status("Running deforestation traceability check...", expanded=True) as status:
+            def on_stage(label):
+                status.update(label=label)
+                st.write(label)
+
+            on_stage("Loading bitemporal Sentinel-2 tiles...")
             t0_tensor, t1_tensor = load_bitemporal_tensors(site_name)
             mask = load_boundary_mask(site_name)
-            result = analyzer.analyze_deforestation_risk(t0_tensor, t1_tensor, mask)
+            result = analyzer.analyze_deforestation_risk(t0_tensor, t1_tensor, mask, on_stage=on_stage)
+            status.update(label="Traceability check complete", state="complete", expanded=False)
         st.session_state["cpo_result"] = result
 
     result = st.session_state.get("cpo_result")

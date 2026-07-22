@@ -248,21 +248,40 @@ class DSITerraMindAnalyzer:
 
         return generated
 
-    def generate_pair(self, input_t0, input_t1, output_modalities=None):
-        """Run `generate` independently on two dates, reusing the cached model."""
+    def generate_pair(
+        self, input_t0, input_t1, output_modalities=None, on_stage=None,
+        stage_t0="Generating baseline land cover...",
+        stage_t1="Generating current land cover...",
+    ):
+        """Run `generate` independently on two dates, reusing the cached model.
+
+        `on_stage`, if given, is called with a human-readable label right
+        before each generation step — lets the UI show real per-stage
+        progress instead of one opaque spinner covering both model calls.
+        """
+        if on_stage:
+            on_stage(stage_t0)
         generated_t0 = self.generate(input_t0, output_modalities=output_modalities)
+        if on_stage:
+            on_stage(stage_t1)
         generated_t1 = self.generate(input_t1, output_modalities=output_modalities)
         return generated_t0, generated_t1
 
     def analyze_export_plausibility(
         self, input_t0, input_t1, declared_volume_tonnes, yield_factor_tonnes_per_ha,
-        boundary_mask=None,
+        boundary_mask=None, on_stage=None,
     ):
         """Generate bitemporal LULC and score export plausibility (Task 8)."""
-        generated_t0, generated_t1 = self.generate_pair(input_t0, input_t1, output_modalities=["LULC"])
+        generated_t0, generated_t1 = self.generate_pair(
+            input_t0, input_t1, output_modalities=["LULC"], on_stage=on_stage,
+            stage_t0="Generating baseline (T0) land cover...",
+            stage_t1="Generating current (T1) land cover...",
+        )
         lulc_t0 = _extract_lulc_classes(generated_t0["LULC"])
         lulc_t1 = _extract_lulc_classes(generated_t1["LULC"])
 
+        if on_stage:
+            on_stage("Computing footprint growth and export plausibility...")
         result = _score_export_plausibility(
             lulc_t0, lulc_t1, declared_volume_tonnes, yield_factor_tonnes_per_ha, boundary_mask
         )
@@ -270,34 +289,52 @@ class DSITerraMindAnalyzer:
         result["lulc_t1"] = generated_t1["LULC"]
         return result
 
-    def analyze_concession_compliance(self, input_current, concession_boundary_mask, weights=None):
+    def analyze_concession_compliance(
+        self, input_current, concession_boundary_mask, weights=None, on_stage=None,
+    ):
         """Generate current LULC and score boundary compliance risk (Task 15)."""
+        if on_stage:
+            on_stage("Generating current land cover...")
         generated = self.generate(input_current, output_modalities=["LULC"])
         lulc_current = _extract_lulc_classes(generated["LULC"])
 
+        if on_stage:
+            on_stage("Computing boundary excursion and compliance risk...")
         result = _score_concession_compliance(lulc_current, concession_boundary_mask, weights)
         result["lulc_current"] = generated["LULC"]
         return result
 
-    def analyze_deforestation_risk(self, input_baseline, input_current, estate_boundary_mask):
+    def analyze_deforestation_risk(
+        self, input_baseline, input_current, estate_boundary_mask, on_stage=None,
+    ):
         """Generate baseline/current LULC and score EUDR deforestation risk (Task 11)."""
         generated_baseline, generated_current = self.generate_pair(
-            input_baseline, input_current, output_modalities=["LULC"]
+            input_baseline, input_current, output_modalities=["LULC"], on_stage=on_stage,
+            stage_t0="Generating baseline land cover...",
+            stage_t1="Generating current land cover...",
         )
         lulc_baseline = _extract_lulc_classes(generated_baseline["LULC"])
         lulc_current = _extract_lulc_classes(generated_current["LULC"])
 
+        if on_stage:
+            on_stage("Computing forest loss and EUDR compliance...")
         result = _score_deforestation_risk(lulc_baseline, lulc_current, estate_boundary_mask)
         result["lulc_baseline"] = generated_baseline["LULC"]
         result["lulc_current"] = generated_current["LULC"]
         return result
 
-    def analyze_stockpile_activity(self, input_t0, input_t1, port_boundary_mask):
+    def analyze_stockpile_activity(self, input_t0, input_t1, port_boundary_mask, on_stage=None):
         """Generate bitemporal LULC and score stockpile area change (Task 13)."""
-        generated_t0, generated_t1 = self.generate_pair(input_t0, input_t1, output_modalities=["LULC"])
+        generated_t0, generated_t1 = self.generate_pair(
+            input_t0, input_t1, output_modalities=["LULC"], on_stage=on_stage,
+            stage_t0="Generating baseline (T0) land cover...",
+            stage_t1="Generating current (T1) land cover...",
+        )
         lulc_t0 = _extract_lulc_classes(generated_t0["LULC"])
         lulc_t1 = _extract_lulc_classes(generated_t1["LULC"])
 
+        if on_stage:
+            on_stage("Computing stockpile area change...")
         result = _score_stockpile_activity(lulc_t0, lulc_t1, port_boundary_mask)
         result["lulc_t0"] = generated_t0["LULC"]
         result["lulc_t1"] = generated_t1["LULC"]

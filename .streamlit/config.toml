@@ -1,0 +1,14 @@
+# Local dev config for `streamlit run dsi_demo/app.py`.
+# Sets Streamlit's own chrome (menus, toasts, the "Connection error" modal,
+# etc.) to light mode so native dialogs match the IBM Carbon light theme
+# applied via dsi_demo/theme.py — without this, custom CSS only reaches
+# app content, not Streamlit's own dark-themed overlays.
+[theme]
+base = "light"
+primaryColor = "#0F62FE"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F4F4"
+textColor = "#161616"
+
+[browser]
+gatherUsageStats = false
