@@ -4,14 +4,16 @@ import streamlit as st
 from dsi_demo.data_loader import load_bitemporal_tensors, load_boundary_mask
 from dsi_demo.dsi_analysis import lulc_to_rgb
 from dsi_demo.dsi_config import DSI_SITES
+from dsi_demo.theme import icon_header, notification
 
 
 def render(analyzer):
-    st.header("Concession Compliance & Illegal-Activity Detection")
-    st.caption(
+    icon_header(
+        "shield",
+        "Concession Compliance & Illegal-Activity Detection",
         "Flags disturbance outside a licensed concession or estate boundary. "
         "TerraMind's Sentinel-1 SAR support lets this run through cloud cover, "
-        "which matters in Indonesia where optical imagery is often unusable for months."
+        "which matters in Indonesia where optical imagery is often unusable for months.",
     )
 
     compliance_sites = {
@@ -20,7 +22,7 @@ def render(analyzer):
     }
     site_name = st.selectbox("Concession / Estate", list(compliance_sites.keys()), key="cc_site")
 
-    if st.button("Run Compliance Check", key="cc_run"):
+    if st.button("Run Compliance Check", key="cc_run", type="primary"):
         with st.spinner("Generating current land-cover classification..."):
             _, t1_tensor = load_bitemporal_tensors(site_name)
             mask = load_boundary_mask(site_name)
@@ -35,12 +37,13 @@ def render(analyzer):
         col3.metric("Risk category", result["risk_category"])
 
         if result["outside_ha"] > 0:
-            st.error(
-                f"EXCURSION DETECTED: {result['outside_ha']:.2f} ha of disturbed land "
+            notification(
+                "error",
+                f"<strong>EXCURSION DETECTED</strong>: {result['outside_ha']:.2f} ha of disturbed land "
                 f"({result['outside_pct']:.1f}% of total disturbance) falls outside the "
-                f"licensed boundary."
+                f"licensed boundary.",
             )
         else:
-            st.success("No disturbance detected outside the licensed boundary.")
+            notification("success", "No disturbance detected outside the licensed boundary.")
 
         st.image(lulc_to_rgb(result["lulc_current"]), caption="Current land cover", use_container_width=True)

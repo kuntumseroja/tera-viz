@@ -24,13 +24,23 @@ from dsi_demo.tabs import (
     port_stockpile_tab,
     supply_forecast_tab,
 )
+from dsi_demo.theme import icon_header, inject_theme, make_favicon, notification, site_card, use_case_card
+
+USE_CASE_ICONS = {
+    "export_verification": "shield_check",
+    "cpo_traceability": "leaf",
+    "port_stockpile": "anchor",
+    "concession_compliance": "shield",
+    "supply_forecast": "trending_up",
+}
 
 st.set_page_config(
     page_title="DSI TerraMind Export Verification",
-    page_icon="\U0001f6f0",
+    page_icon=make_favicon(),
     layout="wide",
     initial_sidebar_state="expanded",
 )
+inject_theme()
 
 
 def init_session():
@@ -40,16 +50,20 @@ def init_session():
 
 init_session()
 
-st.sidebar.title("DSI TerraMind Monitor")
-st.sidebar.caption("Satellite-independent verification for coal & CPO exports")
-model_size = st.sidebar.selectbox("Model size", ["tiny", "small", "base", "large"], index=2)
-if st.sidebar.button("Load / Reload Model"):
-    with st.spinner(f"Loading terramind_v1_{model_size}_generate..."):
-        st.session_state.analyzer = DSITerraMindAnalyzer(model_size=model_size)
-    st.sidebar.success(f"Model loaded on {select_device()}")
+with st.sidebar:
+    st.markdown(
+        '<h1 style="font-weight:300; font-size:1.4rem; margin-bottom:0;">DSI TerraMind Monitor</h1>',
+        unsafe_allow_html=True,
+    )
+    st.caption("Satellite-independent verification for coal & CPO exports")
+    model_size = st.selectbox("Model size", ["tiny", "small", "base", "large"], index=2)
+    if st.button("Load / Reload Model", type="primary"):
+        with st.spinner(f"Loading terramind_v1_{model_size}_generate..."):
+            st.session_state.analyzer = DSITerraMindAnalyzer(model_size=model_size)
+        notification("success", f"Model loaded on <strong>{select_device()}</strong>")
 
-st.markdown('<div class="main-header">DSI TerraMind Export Verification</div>', unsafe_allow_html=True)
-st.caption("Independent, satellite-based verification of coal and CPO exports for Indonesia's DSI")
+icon_header("grid", "DSI TerraMind Export Verification",
+            "Independent, satellite-based verification of coal and CPO exports for Indonesia's DSI")
 
 tab_overview, tab_ev, tab_cpo, tab_port, tab_cc, tab_fc, tab_about = st.tabs(
     ["Overview", "Export Verification", "CPO Traceability", "Port & Stockpile",
@@ -57,39 +71,46 @@ tab_overview, tab_ev, tab_cpo, tab_port, tab_cc, tab_fc, tab_about = st.tabs(
 )
 
 with tab_overview:
-    st.header("Overview")
-    st.write("Sites covered by this demo:")
-    st.table([
-        {"Site": name, "Type": info["type"], "Region": info["region"], "Commodity": info["commodity"]}
-        for name, info in DSI_SITES.items()
-    ])
-    st.write("Use cases:")
-    for key, uc in DSI_USE_CASES.items():
-        st.markdown(f"**{uc['name']}** ({uc['priority']}) — {uc['description']}")
+    st.markdown("#### Sites covered by this demo")
+    site_cols = st.columns(3)
+    for i, (name, info) in enumerate(DSI_SITES.items()):
+        with site_cols[i % 3]:
+            site_card(name, info["type"], info["region"], info["commodity"])
+            st.markdown("<div style='height:16px'></div>", unsafe_allow_html=True)
+
+    st.markdown("#### Use cases")
+    uc_items = list(DSI_USE_CASES.items())
+    for row_start in range(0, len(uc_items), 2):
+        row = uc_items[row_start:row_start + 2]
+        cols = st.columns(2)
+        for col, (key, uc) in zip(cols, row):
+            with col:
+                use_case_card(USE_CASE_ICONS.get(key, "info"), uc["name"], uc["priority"], uc["description"])
+                st.markdown("<div style='height:16px'></div>", unsafe_allow_html=True)
 
 analyzer = st.session_state.analyzer
 
 with tab_ev:
     if analyzer is None:
-        st.warning("Load a model from the sidebar first.")
+        notification("warning", "Load a model from the sidebar first.")
     else:
         export_verification_tab.render(analyzer)
 
 with tab_cpo:
     if analyzer is None:
-        st.warning("Load a model from the sidebar first.")
+        notification("warning", "Load a model from the sidebar first.")
     else:
         cpo_traceability_tab.render(analyzer)
 
 with tab_port:
     if analyzer is None:
-        st.warning("Load a model from the sidebar first.")
+        notification("warning", "Load a model from the sidebar first.")
     else:
         port_stockpile_tab.render(analyzer)
 
 with tab_cc:
     if analyzer is None:
-        st.warning("Load a model from the sidebar first.")
+        notification("warning", "Load a model from the sidebar first.")
     else:
         concession_compliance_tab.render(analyzer)
 
@@ -97,7 +118,7 @@ with tab_fc:
     supply_forecast_tab.render(analyzer)  # doesn't need the model, but keep signature consistent
 
 with tab_about:
-    st.header("About")
+    icon_header("info", "About")
     st.write(
         "This demo cross-checks satellite observations against declared export "
         "data for Indonesia's coal and CPO sectors, using IBM/ESA's TerraMind "

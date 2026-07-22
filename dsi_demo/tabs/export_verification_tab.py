@@ -5,14 +5,16 @@ import streamlit as st
 from dsi_demo.data_loader import load_bitemporal_tensors
 from dsi_demo.dsi_analysis import lulc_to_rgb
 from dsi_demo.dsi_config import DSI_SITES
+from dsi_demo.theme import icon_header, notification
 
 
 def render(analyzer):
-    st.header("Independent Production & Export Verification")
-    st.caption(
+    icon_header(
+        "shield_check",
+        "Independent Production & Export Verification",
         "Cross-checks declared export volume against satellite-observed mining/"
         "clearing footprint growth between two dates. Turns self-reported export "
-        "paperwork into an independently verifiable claim."
+        "paperwork into an independently verifiable claim.",
     )
 
     coal_sites = {k: v for k, v in DSI_SITES.items() if v["type"] == "Coal Mining Concession"}
@@ -26,7 +28,7 @@ def render(analyzer):
         min_value=100, max_value=5000, value=1200, key="ev_yield",
     )
 
-    if st.button("Run Verification", key="ev_run"):
+    if st.button("Run Verification", key="ev_run", type="primary"):
         with st.spinner("Generating bitemporal land-cover classification..."):
             t0_tensor, t1_tensor = load_bitemporal_tensors(site_name)
             result = analyzer.analyze_export_plausibility(
@@ -42,13 +44,14 @@ def render(analyzer):
         col3.metric("Declared vs. estimated", f"{result['discrepancy_pct']:+.1f}%")
 
         if result["flagged"]:
-            st.error(
-                f"FLAGGED: declared volume differs from satellite-estimated production "
-                f"by {result['discrepancy_pct']:+.1f}%, exceeding the review threshold. "
-                f"Recommend manual audit."
+            notification(
+                "error",
+                f"<strong>FLAGGED</strong>: declared volume differs from satellite-estimated "
+                f"production by {result['discrepancy_pct']:+.1f}%, exceeding the review threshold. "
+                f"Recommend manual audit.",
             )
         else:
-            st.success("Declared volume is plausible given observed footprint growth.")
+            notification("success", "Declared volume is plausible given observed footprint growth.")
 
         disturbance_viz = result["new_disturbance_mask"].astype(np.uint8) * 8
         st.image(
