@@ -1,0 +1,28 @@
+import numpy as np
+import pytest
+
+from dsi_demo.dsi_analysis import _score_export_plausibility
+
+
+def test_score_export_plausibility_flags_large_discrepancy():
+    lulc_t0 = np.full((10, 10), 2, dtype=np.int64)
+    lulc_t1 = lulc_t0.copy()
+    lulc_t1[0:5, :] = 8  # 50 px * 0.01 ha = 0.5 ha newly disturbed
+
+    result = _score_export_plausibility(
+        lulc_t0, lulc_t1, declared_volume_tonnes=10000.0, yield_factor_tonnes_per_ha=1000.0,
+    )
+    assert result["estimated_volume_tonnes"] == pytest.approx(500.0)
+    assert result["discrepancy_pct"] == pytest.approx(1900.0)
+    assert result["flagged"] is True
+
+
+def test_score_export_plausibility_within_threshold_not_flagged():
+    lulc_t0 = np.full((10, 10), 2, dtype=np.int64)
+    lulc_t1 = lulc_t0.copy()
+    lulc_t1[0:5, :] = 8  # 0.5 ha growth
+
+    result = _score_export_plausibility(
+        lulc_t0, lulc_t1, declared_volume_tonnes=520.0, yield_factor_tonnes_per_ha=1000.0,
+    )
+    assert result["flagged"] is False
