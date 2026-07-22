@@ -13,8 +13,8 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import hex2color, LinearSegmentedColormap
 from terratorch.registry import FULL_MODEL_REGISTRY
 
-from dsi_demo.change_detection import compute_footprint_growth
-from dsi_demo.dsi_config import DISTURBANCE_CLASSES, PIXEL_AREA_HA
+from dsi_demo.change_detection import compute_footprint_growth, compute_forest_loss
+from dsi_demo.dsi_config import DISTURBANCE_CLASSES, FOREST_CLASS, PIXEL_AREA_HA
 
 # ---------------------------------------------------------------------------
 # Visualization helpers (ported from pln_demo/pln_analysis.py:21-119)
@@ -125,6 +125,21 @@ def _score_export_plausibility(
     }
 
 
+def _score_deforestation_risk(lulc_baseline, lulc_current, estate_boundary_mask):
+    """
+    Detect forest-to-plantation conversion inside an estate boundary since a
+    fixed baseline date (e.g. the EUDR cutoff), for deforestation-free CPO
+    certification.
+    """
+    lulc_baseline_masked = np.where(estate_boundary_mask, lulc_baseline, -1)
+    lulc_current_masked = np.where(estate_boundary_mask, lulc_current, -1)
+
+    loss = compute_forest_loss(lulc_baseline_masked, lulc_current_masked, PIXEL_AREA_HA, FOREST_CLASS)
+    compliant = loss["forest_loss_ha"] == 0.0
+
+    return {**loss, "eudr_status": "COMPLIANT" if compliant else "NON_COMPLIANT"}
+
+
 # ---------------------------------------------------------------------------
 # TerraMind model wrapper (ported from pln_demo/pln_analysis.py:154-230)
 # ---------------------------------------------------------------------------
@@ -199,4 +214,17 @@ class DSITerraMindAnalyzer:
         )
         result["lulc_t0"] = generated_t0["LULC"]
         result["lulc_t1"] = generated_t1["LULC"]
+        return result
+
+    def analyze_deforestation_risk(self, input_baseline, input_current, estate_boundary_mask):
+        """Generate baseline/current LULC and score EUDR deforestation risk (Task 11)."""
+        generated_baseline, generated_current = self.generate_pair(
+            input_baseline, input_current, output_modalities=["LULC"]
+        )
+        lulc_baseline = _extract_lulc_classes(generated_baseline["LULC"])
+        lulc_current = _extract_lulc_classes(generated_current["LULC"])
+
+        result = _score_deforestation_risk(lulc_baseline, lulc_current, estate_boundary_mask)
+        result["lulc_baseline"] = generated_baseline["LULC"]
+        result["lulc_current"] = generated_current["LULC"]
         return result

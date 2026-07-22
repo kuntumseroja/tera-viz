@@ -26,3 +26,29 @@ def test_score_export_plausibility_within_threshold_not_flagged():
         lulc_t0, lulc_t1, declared_volume_tonnes=520.0, yield_factor_tonnes_per_ha=1000.0,
     )
     assert result["flagged"] is False
+
+
+from dsi_demo.dsi_analysis import _score_deforestation_risk
+
+
+def test_score_deforestation_risk_flags_conversion_inside_boundary():
+    baseline = np.full((10, 10), 2, dtype=np.int64)
+    current = baseline.copy()
+    current[0:3, :] = 8
+    boundary = np.ones((10, 10), dtype=bool)
+
+    result = _score_deforestation_risk(baseline, current, boundary)
+    assert result["forest_loss_ha"] == pytest.approx(0.3)
+    assert result["eudr_status"] == "NON_COMPLIANT"
+
+
+def test_score_deforestation_risk_ignores_loss_outside_boundary():
+    baseline = np.full((10, 10), 2, dtype=np.int64)
+    current = baseline.copy()
+    current[0:3, :] = 8
+    boundary = np.zeros((10, 10), dtype=bool)
+    boundary[5:10, :] = True  # boundary doesn't cover the cleared rows
+
+    result = _score_deforestation_risk(baseline, current, boundary)
+    assert result["forest_loss_ha"] == 0.0
+    assert result["eudr_status"] == "COMPLIANT"
