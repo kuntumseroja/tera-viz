@@ -1,0 +1,60 @@
+name: Deploy DSI Demo to Hugging Face Spaces
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'dsi_demo/**'
+      - 'demo_data/dsi/**'
+      - 'deploy/hf-spaces-dsi/**'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GitHub repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Setup deployment files
+        run: |
+          mkdir -p /tmp/hf-deploy-dsi/.streamlit
+          cp deploy/hf-spaces-dsi/Dockerfile /tmp/hf-deploy-dsi/
+          cp deploy/hf-spaces-dsi/requirements.txt /tmp/hf-deploy-dsi/
+          cp deploy/hf-spaces-dsi/README.md /tmp/hf-deploy-dsi/
+          cp deploy/hf-spaces-dsi/.streamlit/config.toml /tmp/hf-deploy-dsi/.streamlit/
+
+          cp -r dsi_demo /tmp/hf-deploy-dsi/
+          rm -rf /tmp/hf-deploy-dsi/dsi_demo/__pycache__
+          find /tmp/hf-deploy-dsi/dsi_demo -name "__pycache__" -exec rm -rf {} + || true
+
+          mkdir -p /tmp/hf-deploy-dsi/demo_data/dsi
+          cp demo_data/dsi/*.tif /tmp/hf-deploy-dsi/demo_data/dsi/ 2>/dev/null || true
+          cp demo_data/dsi/synthetic_export_data.json /tmp/hf-deploy-dsi/demo_data/dsi/
+
+          echo "=== Deployment staging ready ==="
+          find /tmp/hf-deploy-dsi -type f | wc -l | xargs echo "Total files:"
+
+      - name: Push to Hugging Face Spaces
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install huggingface_hub
+          python - <<'PYEOF'
+          import os
+          from huggingface_hub import HfApi
+
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          api.upload_folder(
+              folder_path="/tmp/hf-deploy-dsi",
+              repo_id="kuntumseroja/dsi-terramind-demo",
+              repo_type="space",
+              commit_message=f"Auto-deploy from GitHub (commit: {os.environ.get('GITHUB_SHA', 'unknown')[:8]})",
+              delete_patterns=["*"],
+          )
+          print("Deployed to https://huggingface.co/spaces/kuntumseroja/dsi-terramind-demo")
+          PYEOF
