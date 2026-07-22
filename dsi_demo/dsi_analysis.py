@@ -18,6 +18,11 @@ from dsi_demo.change_detection import (
     compute_footprint_growth,
     compute_forest_loss,
 )
+from dsi_demo.composite_score import (
+    compute_boundary_excursion,
+    compute_composite_risk,
+    compute_disturbance_pressure,
+)
 from dsi_demo.dsi_config import DISTURBANCE_CLASSES, FOREST_CLASS, PIXEL_AREA_HA
 
 # ---------------------------------------------------------------------------
@@ -166,6 +171,29 @@ def _score_stockpile_activity(lulc_t0, lulc_t1, port_boundary_mask, stockpile_cl
     return {**delta, "activity": activity}
 
 
+def _score_concession_compliance(lulc_current, concession_boundary_mask, weights=None):
+    """
+    Detect disturbance outside a licensed concession/estate boundary and fuse
+    it with a proximity-pressure map into a composite compliance risk score.
+    """
+    disturbed_mask = np.isin(lulc_current, list(DISTURBANCE_CLASSES))
+    excursion = compute_boundary_excursion(disturbed_mask, concession_boundary_mask, PIXEL_AREA_HA)
+
+    pressure_map = compute_disturbance_pressure(excursion["excursion_mask"])
+    excursion_score_map = np.where(excursion["excursion_mask"], 100.0, 0.0).astype(np.float32)
+
+    composite = compute_composite_risk(
+        {"excursion": excursion_score_map, "disturbance_pressure": pressure_map},
+        weights or {"excursion": 0.6, "disturbance_pressure": 0.4},
+    )
+
+    return {
+        **excursion,
+        "composite_map": composite["composite_map"],
+        "risk_category": composite["risk_category"],
+    }
+
+
 # ---------------------------------------------------------------------------
 # TerraMind model wrapper (ported from pln_demo/pln_analysis.py:154-230)
 # ---------------------------------------------------------------------------
@@ -240,6 +268,15 @@ class DSITerraMindAnalyzer:
         )
         result["lulc_t0"] = generated_t0["LULC"]
         result["lulc_t1"] = generated_t1["LULC"]
+        return result
+
+    def analyze_concession_compliance(self, input_current, concession_boundary_mask, weights=None):
+        """Generate current LULC and score boundary compliance risk (Task 15)."""
+        generated = self.generate(input_current, output_modalities=["LULC"])
+        lulc_current = _extract_lulc_classes(generated["LULC"])
+
+        result = _score_concession_compliance(lulc_current, concession_boundary_mask, weights)
+        result["lulc_current"] = generated["LULC"]
         return result
 
     def analyze_deforestation_risk(self, input_baseline, input_current, estate_boundary_mask):

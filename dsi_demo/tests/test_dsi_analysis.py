@@ -77,3 +77,26 @@ def test_score_stockpile_activity_detects_depletion():
     result = _score_stockpile_activity(lulc_t0, lulc_t1, port_boundary)
     assert result["delta_ha"] < 0
     assert result["activity"] == "DEPLETION (likely shipment)"
+
+
+from dsi_demo.dsi_analysis import _score_concession_compliance
+
+
+def test_score_concession_compliance_detects_excursion():
+    lulc = np.zeros((10, 10), dtype=np.int64)
+    lulc[0:6, 0:1] = 8  # disturbed (Bare Ground) column, rows 0-5
+    boundary = np.zeros((10, 10), dtype=bool)
+    boundary[0:4, :] = True  # boundary only covers rows 0-3
+
+    result = _score_concession_compliance(lulc, boundary)
+    assert result["outside_ha"] == pytest.approx(0.02)  # rows 4-5, col 0 -> 2 px
+    assert result["risk_category"] in {"LOW", "MODERATE", "HIGH", "CRITICAL"}
+
+
+def test_score_concession_compliance_no_disturbance_is_low_risk():
+    lulc = np.full((10, 10), 2, dtype=np.int64)  # all Trees, nothing disturbed
+    boundary = np.ones((10, 10), dtype=bool)
+
+    result = _score_concession_compliance(lulc, boundary)
+    assert result["outside_ha"] == 0.0
+    assert result["risk_category"] == "LOW"
