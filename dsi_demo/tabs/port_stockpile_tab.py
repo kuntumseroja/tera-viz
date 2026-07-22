@@ -1,0 +1,34 @@
+"""Streamlit tab: Port, Stockpile & Vessel Monitoring."""
+import streamlit as st
+
+from dsi_demo.data_loader import load_bitemporal_tensors, load_boundary_mask
+from dsi_demo.dsi_config import DSI_SITES
+
+
+def render(analyzer):
+    st.header("Port, Stockpile & Vessel Monitoring")
+    st.info(
+        "TerraMind's 10m resolution cannot resolve individual vessels or discrete "
+        "stockpile piles. This tab shows an **area-based proxy** — bare-ground "
+        "footprint change within the port boundary — not vessel-level detection. "
+        "Full vessel tracking would need a very-high-resolution source (Planet, "
+        "Maxar) layered on top."
+    )
+
+    port_sites = {k: v for k, v in DSI_SITES.items() if v["type"] == "Coal Export Port"}
+    site_name = st.selectbox("Port", list(port_sites.keys()), key="port_site")
+
+    if st.button("Run Stockpile Analysis", key="port_run"):
+        with st.spinner("Generating bitemporal land-cover classification..."):
+            t0_tensor, t1_tensor = load_bitemporal_tensors(site_name)
+            mask = load_boundary_mask(site_name)
+            result = analyzer.analyze_stockpile_activity(t0_tensor, t1_tensor, mask)
+        st.session_state["port_result"] = result
+
+    result = st.session_state.get("port_result")
+    if result:
+        col1, col2, col3 = st.columns(3)
+        col1.metric("Stockpile area (T0)", f"{result['area_t0_ha']:.2f} ha")
+        col2.metric("Stockpile area (T1)", f"{result['area_t1_ha']:.2f} ha")
+        col3.metric("Change", f"{result['delta_ha']:+.2f} ha ({result['delta_pct']:+.1f}%)")
+        st.write(f"**Activity signal:** {result['activity']}")
