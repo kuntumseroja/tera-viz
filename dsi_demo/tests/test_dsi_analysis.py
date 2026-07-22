@@ -52,3 +52,28 @@ def test_score_deforestation_risk_ignores_loss_outside_boundary():
     result = _score_deforestation_risk(baseline, current, boundary)
     assert result["forest_loss_ha"] == 0.0
     assert result["eudr_status"] == "COMPLIANT"
+
+
+from dsi_demo.dsi_analysis import _score_stockpile_activity
+
+
+def test_score_stockpile_activity_detects_accumulation():
+    lulc_t0 = np.zeros((10, 10), dtype=np.int64)
+    lulc_t0[0:2, :] = 8
+    lulc_t1 = np.zeros((10, 10), dtype=np.int64)
+    lulc_t1[0:4, :] = 8
+    port_boundary = np.ones((10, 10), dtype=bool)
+
+    result = _score_stockpile_activity(lulc_t0, lulc_t1, port_boundary)
+    assert result["delta_ha"] == pytest.approx(0.2)
+    assert result["activity"] == "ACCUMULATION"
+
+
+def test_score_stockpile_activity_detects_depletion():
+    lulc_t0 = np.full((10, 10), 8, dtype=np.int64)
+    lulc_t1 = np.zeros((10, 10), dtype=np.int64)
+    port_boundary = np.ones((10, 10), dtype=bool)
+
+    result = _score_stockpile_activity(lulc_t0, lulc_t1, port_boundary)
+    assert result["delta_ha"] < 0
+    assert result["activity"] == "DEPLETION (likely shipment)"

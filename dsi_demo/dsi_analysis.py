@@ -13,7 +13,11 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import hex2color, LinearSegmentedColormap
 from terratorch.registry import FULL_MODEL_REGISTRY
 
-from dsi_demo.change_detection import compute_footprint_growth, compute_forest_loss
+from dsi_demo.change_detection import (
+    compute_class_area_delta,
+    compute_footprint_growth,
+    compute_forest_loss,
+)
 from dsi_demo.dsi_config import DISTURBANCE_CLASSES, FOREST_CLASS, PIXEL_AREA_HA
 
 # ---------------------------------------------------------------------------
@@ -140,6 +144,28 @@ def _score_deforestation_risk(lulc_baseline, lulc_current, estate_boundary_mask)
     return {**loss, "eudr_status": "COMPLIANT" if compliant else "NON_COMPLIANT"}
 
 
+def _score_stockpile_activity(lulc_t0, lulc_t1, port_boundary_mask, stockpile_class=8):
+    """
+    Track coal stockpile footprint change at an export terminal as a proxy
+    for loading/shipment activity.
+
+    NOTE: TerraMind's 10m resolution cannot resolve individual vessels or
+    discrete stockpile piles. This is an area-based proxy (bare-ground extent
+    within the port boundary), not vessel detection — flagged in the UI too.
+    """
+    delta = compute_class_area_delta(
+        lulc_t0, lulc_t1, stockpile_class, PIXEL_AREA_HA, region_mask=port_boundary_mask
+    )
+    if delta["delta_ha"] > 0:
+        activity = "ACCUMULATION"
+    elif delta["delta_ha"] < 0:
+        activity = "DEPLETION (likely shipment)"
+    else:
+        activity = "NO_CHANGE"
+
+    return {**delta, "activity": activity}
+
+
 # ---------------------------------------------------------------------------
 # TerraMind model wrapper (ported from pln_demo/pln_analysis.py:154-230)
 # ---------------------------------------------------------------------------
@@ -227,4 +253,15 @@ class DSITerraMindAnalyzer:
         result = _score_deforestation_risk(lulc_baseline, lulc_current, estate_boundary_mask)
         result["lulc_baseline"] = generated_baseline["LULC"]
         result["lulc_current"] = generated_current["LULC"]
+        return result
+
+    def analyze_stockpile_activity(self, input_t0, input_t1, port_boundary_mask):
+        """Generate bitemporal LULC and score stockpile area change (Task 13)."""
+        generated_t0, generated_t1 = self.generate_pair(input_t0, input_t1, output_modalities=["LULC"])
+        lulc_t0 = _extract_lulc_classes(generated_t0["LULC"])
+        lulc_t1 = _extract_lulc_classes(generated_t1["LULC"])
+
+        result = _score_stockpile_activity(lulc_t0, lulc_t1, port_boundary_mask)
+        result["lulc_t0"] = generated_t0["LULC"]
+        result["lulc_t1"] = generated_t1["LULC"]
         return result
