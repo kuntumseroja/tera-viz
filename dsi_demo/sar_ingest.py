@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""
+Download a Sentinel-1 GRD (VV/VH) tile for a DSI site, matching the same
+224x224 @ 10m grid used for Sentinel-2 tiles. This is the real SAR source
+pln_demo never had — it only ever generated SAR from optical via TerraMind,
+which defeats the "works through cloud cover" value proposition DSI needs
+for concession compliance monitoring.
+"""
+import os
+
+import numpy as np
+import rasterio
+from pystac_client import Client
+from rasterio.crs import CRS
+from rasterio.enums import Resampling
+from rasterio.transform import from_bounds as transform_from_bounds
+from rasterio.vrt import WarpedVRT
+from rasterio.windows import from_bounds
+
+from dsi_demo.geo_utils import latlon_to_utm
+
+TILE_SIZE = 224
+PIXEL_RES = 10
+TILE_EXTENT = TILE_SIZE * PIXEL_RES
+BAND_KEYS = ["vv", "vh"]
+BAND_NAMES = ["VV", "VH"]
+
+
+def search_sentinel1(client, lat, lon, date_range):
+    """Search for the most recent Sentinel-1 GRD scene covering a point."""
+    point = {"type": "Point", "coordinates": [lon, lat]}
+    search = client.search(
+        collections=["sentinel-1-grd"], intersects=point, datetime=date_range, max_items=10,
+    )
+    items = list(search.items())
+    if not items:
+        print(f"  ERROR: No Sentinel-1 GRD scenes found for {date_range}.")
+        return None
+    best = max(items, key=lambda x: x.datetime)  # most recent
+    print(f"  Best scene: {best.id} | Date: {best.datetime}")
+    return best
+
+
+def download_s1_tile(item, lat, lon, output_path):
+    """
+    Download a 224x224 2-band (VV/VH) GeoTIFF centered on (lat, lon).
+
+    Element84's sentinel-1-grd assets are raw, un-orthorectified GRD products
+    georeferenced only by ground-control points (no embedded CRS/affine
+    transform) — unlike the Sentinel-2 COGs, which are already in a standard
+    CRS. Each asset is opened inside a GCP-based WarpedVRT to reproject it
+    into the site's UTM grid before the windowed read. The bucket is public
+    but requires AWS_NO_SIGN_REQUEST to avoid rasterio trying (and failing)
+    to sign the S3 request with absent credentials.
+    """
+    utm_epsg, center_x, center_y = latlon_to_utm(lat, lon)
+    half = TILE_EXTENT / 2.0
+    xmin, xmax = center_x - half, center_x + half
+    ymin, ymax = center_y - half, center_y + half
+
+    all_bands = np.zeros((len(BAND_KEYS), TILE_SIZE, TILE_SIZE), dtype=np.float32)
+    success_count = 0
+
+    with rasterio.Env(AWS_NO_SIGN_REQUEST="YES"):
+        for i, band_key in enumerate(BAND_KEYS):
+            asset = item.assets.get(band_key)
+            if asset is None:
+                print(f"    SKIP: Band '{band_key}' unavailable")
+                continue
+            with rasterio.open(asset.href) as src:
+                gcps, gcp_crs = src.get_gcps()
+                with WarpedVRT(
+                    src, src_crs=gcp_crs, crs=CRS.from_epsg(utm_epsg),
+                    resampling=Resampling.bilinear,
+                ) as vrt:
+                    window = from_bounds(xmin, ymin, xmax, ymax, vrt.transform)
+                    data = vrt.read(
+                        1, window=window, out_shape=(TILE_SIZE, TILE_SIZE),
+                        resampling=Resampling.bilinear,
+                    )
+                    all_bands[i] = data.astype(np.float32)
+                    success_count += 1
+                    print(f"    Band {BAND_NAMES[i]}: range=[{data.min():.4f}, {data.max():.4f}]")
+
+    if success_count == 0:
+        print("  FAILED: No SAR bands downloaded.")
+        return False
+
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    profile = {
+        "driver": "GTiff", "dtype": "float32", "width": TILE_SIZE, "height": TILE_SIZE,
+        "count": len(BAND_KEYS), "crs": CRS.from_epsg(utm_epsg),
+        "transform": transform_from_bounds(xmin, ymin, xmax, ymax, TILE_SIZE, TILE_SIZE),
+        "compress": "deflate", "tiled": True, "blockxsize": 256, "blockysize": 256,
+    }
+    with rasterio.open(output_path, "w", **profile) as dst:
+        dst.write(all_bands)
+        for idx, name in enumerate(BAND_NAMES, start=1):
+            dst.set_band_description(idx, name)
+    print(f"    SAVED: {output_path}")
+    return True
+
+
+def fetch_sar_tile(lat, lon, date_range, output_path):
+    """Convenience entrypoint used by download_dsi_data.py."""
+    client = Client.open("https://earth-search.aws.element84.com/v1")
+    item = search_sentinel1(client, lat, lon, date_range)
+    if item is None:
+        return False
+    return download_s1_tile(item, lat, lon, output_path)
