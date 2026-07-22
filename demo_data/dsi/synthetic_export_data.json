@@ -1,0 +1,160 @@
+{
+  "declared_volumes": {
+    "kideco_paser": 48000.0,
+    "adaro_tabalong": 61000.0
+  },
+  "historical_monthly_footprint_ha": {
+    "kideco_paser": [
+      {
+        "month": "2025-08",
+        "value": 4.07
+      },
+      {
+        "month": "2025-09",
+        "value": 4.31
+      },
+      {
+        "month": "2025-10",
+        "value": 4.37
+      },
+      {
+        "month": "2025-11",
+        "value": 4.19
+      },
+      {
+        "month": "2025-12",
+        "value": 4.78
+      },
+      {
+        "month": "2026-01",
+        "value": 4.84
+      },
+      {
+        "month": "2026-02",
+        "value": 4.79
+      },
+      {
+        "month": "2026-03",
+        "value": 5.17
+      },
+      {
+        "month": "2026-04",
+        "value": 5.27
+      },
+      {
+        "month": "2026-05",
+        "value": 5.41
+      },
+      {
+        "month": "2026-06",
+        "value": 5.51
+      },
+      {
+        "month": "2026-07",
+        "value": 5.76
+      }
+    ],
+    "adaro_tabalong": [
+      {
+        "month": "2025-08",
+        "value": 5.25
+      },
+      {
+        "month": "2025-09",
+        "value": 5.28
+      },
+      {
+        "month": "2025-10",
+        "value": 5.53
+      },
+      {
+        "month": "2025-11",
+        "value": 5.23
+      },
+      {
+        "month": "2025-12",
+        "value": 6.55
+      },
+      {
+        "month": "2026-01",
+        "value": 6.6
+      },
+      {
+        "month": "2026-02",
+        "value": 6.44
+      },
+      {
+        "month": "2026-03",
+        "value": 6.94
+      },
+      {
+        "month": "2026-04",
+        "value": 7.03
+      },
+      {
+        "month": "2026-05",
+        "value": 7.04
+      },
+      {
+        "month": "2026-06",
+        "value": 7.65
+      },
+      {
+        "month": "2026-07",
+        "value": 7.54
+      }
+    ]
+  },
+  "historical_monthly_stockpile_ha": {
+    "tarahan_terminal": [
+      {
+        "month": "2025-08",
+        "value": 8.82
+      },
+      {
+        "month": "2025-09",
+        "value": 6.93
+      },
+      {
+        "month": "2025-10",
+        "value": 8.07
+      },
+      {
+        "month": "2025-11",
+        "value": 7.62
+      },
+      {
+        "month": "2025-12",
+        "value": 7.62
+      },
+      {
+        "month": "2026-01",
+        "value": 7.66
+      },
+      {
+        "month": "2026-02",
+        "value": 6.89
+      },
+      {
+        "month": "2026-03",
+        "value": 7.56
+      },
+      {
+        "month": "2026-04",
+        "value": 7.25
+      },
+      {
+        "month": "2026-05",
+        "value": 8.88
+      },
+      {
+        "month": "2026-06",
+        "value": 7.59
+      },
+      {
+        "month": "2026-07",
+        "value": 7.31
+      }
+    ]
+  }
+}

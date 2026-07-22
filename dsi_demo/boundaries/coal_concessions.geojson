@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "coal_concessions",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "id": "kideco_paser", "name": "Kideco Coal Concession (Paser)" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 116.144604076821579, -1.638725432225987 ], [ 116.155391361504073, -1.638730038016075 ], [ 116.155395894241082, -1.62787453765335 ], [ 116.144608667433275, -1.627869962389386 ], [ 116.144604076821579, -1.638725432225987 ] ] ] } },
+{ "type": "Feature", "properties": { "id": "adaro_tabalong", "name": "Adaro Coal Concession (Tabalong)" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 115.461300485698729, -2.188720795124603 ], [ 115.472088513192702, -2.188731889759457 ], [ 115.472099475637449, -2.17787915748908 ], [ 115.461311525471132, -2.177868117917518 ], [ 115.461300485698729, -2.188720795124603 ] ] ] } }
+]
+}

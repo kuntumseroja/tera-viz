@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "cpo_estates",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "id": "rokan_hulu", "name": "Rokan Hulu CPO Estate" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 100.777906920809642, 0.977877153188229 ], [ 100.788687319190316, 0.977871387232375 ], [ 100.788693096578058, 0.988722805876735 ], [ 100.777912663421986, 0.988728635829409 ], [ 100.777906920809642, 0.977877153188229 ] ] ] } },
+{ "type": "Feature", "properties": { "id": "kotawaringin", "name": "Kotawaringin CPO Estate" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 111.66130546593979, -2.655430815953437 ], [ 111.67210034186445, -2.65542496336422 ], [ 111.672094487050373, -2.644569171908219 ], [ 111.661299705145424, -2.644575000538419 ], [ 111.66130546593979, -2.655430815953437 ] ] ] } }
+]
+}
