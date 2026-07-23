@@ -6,5 +6,16 @@ enableXsrfProtection = false
 [browser]
 gatherUsageStats = false
 
+[client]
+# Deployment already happens via the HF Spaces GitHub Action, not Streamlit
+# Cloud's Deploy button — hiding it also avoids its git-info subprocess call
+# (see OBJC_DISABLE_INITIALIZE_FORK_SAFETY in dsi_demo/app.py for why that
+# matters on macOS; harmless to hide on Linux too since it's unused here).
+toolbarMode = "minimal"
+
 [theme]
-primaryColor = "#1a5276"
+base = "light"
+primaryColor = "#0F62FE"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F4F4"
+textColor = "#161616"

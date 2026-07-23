@@ -12,3 +12,11 @@ textColor = "#161616"
 
 [browser]
 gatherUsageStats = false
+
+[client]
+# Hides the "Deploy" button. Its git-info check shells out to `git` via
+# fork()+exec(), which can crash the whole process on macOS once pyproj/GDAL
+# is loaded (see the OBJC_DISABLE_INITIALIZE_FORK_SAFETY workaround in
+# dsi_demo/app.py) — deployment here goes through the HF Spaces GitHub
+# Action anyway, not Streamlit Cloud, so the button has no use in this app.
+toolbarMode = "minimal"

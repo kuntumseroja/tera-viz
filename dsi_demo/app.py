@@ -10,6 +10,16 @@ Run with:
 import os
 import sys
 
+# Must be set before any subprocess is spawned in this process (e.g. Streamlit's
+# "Deploy" button shelling out to `git` for repo info). On macOS, once pyproj/GDAL
+# (via geopandas/rasterio, needed for the site map and boundary rasterization) is
+# loaded, PROJ's atfork cleanup handler touches macOS's os_log framework inside the
+# forked child — unsafe before exec() replaces it, causing a SIGSEGV crash dialog
+# ("Python quit unexpectedly") unrelated to model inference. This is the standard
+# workaround for that class of "system framework used right after fork()" crash;
+# safe here since the forked child immediately execs a separate `git` binary.
+os.environ.setdefault("OBJC_DISABLE_INITIALIZE_FORK_SAFETY", "YES")
+
 import streamlit as st
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

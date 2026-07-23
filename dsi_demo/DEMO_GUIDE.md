@@ -42,6 +42,19 @@ python -m dsi_demo.download_dsi_data   # requires network access
 streamlit run dsi_demo/app.py
 ```
 
+### macOS: "Python quit unexpectedly" crash dialog
+
+If you see a native macOS crash dialog rather than a normal Streamlit error,
+it's not related to model inference. Streamlit's "Deploy" button shells out
+to `git` (via `fork()`+`exec()`) to check repo info; once pyproj/GDAL is
+loaded (needed for the site map and boundary rasterization), PROJ's atfork
+cleanup handler touches macOS's `os_log` framework inside the forked child —
+unsafe before `exec()` replaces it, causing a `SIGSEGV`. `dsi_demo/app.py`
+sets `OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES` to work around this, and
+`.streamlit/config.toml` hides the Deploy button entirely (unused here since
+deployment goes through the HF Spaces GitHub Action). If you still hit this
+running some other entrypoint, apply the same fix there.
+
 ## Proposed next steps
 
 1. Replace synthetic boundaries/export volumes with real DSI concession,
