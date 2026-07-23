@@ -287,6 +287,8 @@ class DSITerraMindAnalyzer:
         )
         result["lulc_t0"] = generated_t0["LULC"]
         result["lulc_t1"] = generated_t1["LULC"]
+        result["s2_t0"] = input_t0
+        result["s2_t1"] = input_t1
         return result
 
     def analyze_concession_compliance(
@@ -302,6 +304,7 @@ class DSITerraMindAnalyzer:
             on_stage("Computing boundary excursion and compliance risk...")
         result = _score_concession_compliance(lulc_current, concession_boundary_mask, weights)
         result["lulc_current"] = generated["LULC"]
+        result["s2_current"] = input_current
         return result
 
     def analyze_deforestation_risk(
@@ -321,6 +324,8 @@ class DSITerraMindAnalyzer:
         result = _score_deforestation_risk(lulc_baseline, lulc_current, estate_boundary_mask)
         result["lulc_baseline"] = generated_baseline["LULC"]
         result["lulc_current"] = generated_current["LULC"]
+        result["s2_baseline"] = input_baseline
+        result["s2_current"] = input_current
         return result
 
     def analyze_stockpile_activity(self, input_t0, input_t1, port_boundary_mask, on_stage=None):
@@ -338,4 +343,6 @@ class DSITerraMindAnalyzer:
         result = _score_stockpile_activity(lulc_t0, lulc_t1, port_boundary_mask)
         result["lulc_t0"] = generated_t0["LULC"]
         result["lulc_t1"] = generated_t1["LULC"]
+        result["s2_t0"] = input_t0
+        result["s2_t1"] = input_t1
         return result

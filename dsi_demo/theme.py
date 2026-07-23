@@ -396,3 +396,31 @@ def sites_map(sites, height=460):
     m.fit_bounds([[min(lats), min(lons)], [max(lats), max(lons)]], padding=(40, 40))
 
     st_folium(m, width=None, height=height, use_container_width=True)
+
+
+def imagery_panel(pairs):
+    """
+    Render the real Sentinel-2 photo next to TerraMind's generated land-cover
+    classification for each date, clearly labeled as two different things.
+
+    The classification is a flat-colored map of 10 land-cover classes (Trees,
+    Water, Bare Ground, ...) — visually abstract, easy to mistake for a fake
+    or placeholder image if shown alone. Showing the real photo alongside it
+    lets you sanity-check the AI output against what's actually on the
+    ground, and confirms the analysis ran on genuine downloaded imagery
+    rather than canned output.
+
+    Args:
+        pairs: list of (label, s2_tensor, lulc_tensor) tuples
+    """
+    from dsi_demo.dsi_analysis import lulc_to_rgb, s2_to_rgb
+
+    st.caption(
+        "Left: the real downloaded Sentinel-2 satellite photo TerraMind was given as input. "
+        "Right: TerraMind's generated land-cover classification — a flat-colored map of 10 "
+        "classes (not a photo). Compare them to sanity-check the AI's output yourself."
+    )
+    for label, s2_tensor, lulc_tensor in pairs:
+        col_a, col_b = st.columns(2)
+        col_a.image(s2_to_rgb(s2_tensor), caption=f"Sentinel-2 satellite photo — {label}", use_container_width=True)
+        col_b.image(lulc_to_rgb(lulc_tensor), caption=f"AI land-cover classification — {label}", use_container_width=True)

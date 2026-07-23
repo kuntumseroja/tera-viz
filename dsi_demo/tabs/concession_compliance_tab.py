@@ -2,9 +2,8 @@
 import streamlit as st
 
 from dsi_demo.data_loader import load_bitemporal_tensors, load_boundary_mask
-from dsi_demo.dsi_analysis import lulc_to_rgb
 from dsi_demo.dsi_config import DSI_SITES
-from dsi_demo.theme import icon_header, notification
+from dsi_demo.theme import icon_header, imagery_panel, notification
 
 
 def render(analyzer):
@@ -52,4 +51,4 @@ def render(analyzer):
         else:
             notification("success", "No disturbance detected outside the licensed boundary.")
 
-        st.image(lulc_to_rgb(result["lulc_current"]), caption="Current land cover", use_container_width=True)
+        imagery_panel([("current", result["s2_current"], result["lulc_current"])])

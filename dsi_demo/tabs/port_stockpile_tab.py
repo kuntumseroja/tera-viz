@@ -3,7 +3,7 @@ import streamlit as st
 
 from dsi_demo.data_loader import load_bitemporal_tensors, load_boundary_mask
 from dsi_demo.dsi_config import DSI_SITES
-from dsi_demo.theme import icon_header, notification
+from dsi_demo.theme import icon_header, imagery_panel, notification
 
 
 def render(analyzer):
@@ -40,3 +40,8 @@ def render(analyzer):
         col2.metric("Stockpile area (T1)", f"{result['area_t1_ha']:.2f} ha")
         col3.metric("Change", f"{result['delta_ha']:+.2f} ha ({result['delta_pct']:+.1f}%)")
         st.markdown(f"**Activity signal:** {result['activity']}")
+
+        imagery_panel([
+            ("T0, baseline", result["s2_t0"], result["lulc_t0"]),
+            ("T1, current", result["s2_t1"], result["lulc_t1"]),
+        ])

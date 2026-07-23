@@ -2,9 +2,8 @@
 import streamlit as st
 
 from dsi_demo.data_loader import load_bitemporal_tensors, load_boundary_mask
-from dsi_demo.dsi_analysis import lulc_to_rgb
 from dsi_demo.dsi_config import DSI_SITES, EUDR_CUTOFF_DATE
-from dsi_demo.theme import icon_header, notification
+from dsi_demo.theme import icon_header, imagery_panel, notification
 
 
 def render(analyzer):
@@ -43,6 +42,7 @@ def render(analyzer):
         else:
             notification("success", "<strong>COMPLIANT</strong>: no forest loss detected within the estate boundary since baseline.")
 
-        col_a, col_b = st.columns(2)
-        col_a.image(lulc_to_rgb(result["lulc_baseline"]), caption="Baseline land cover", use_container_width=True)
-        col_b.image(lulc_to_rgb(result["lulc_current"]), caption="Current land cover", use_container_width=True)
+        imagery_panel([
+            ("baseline", result["s2_baseline"], result["lulc_baseline"]),
+            ("current", result["s2_current"], result["lulc_current"]),
+        ])

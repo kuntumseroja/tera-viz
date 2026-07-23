@@ -5,7 +5,7 @@ import streamlit as st
 from dsi_demo.data_loader import load_bitemporal_tensors
 from dsi_demo.dsi_analysis import lulc_to_rgb
 from dsi_demo.dsi_config import DSI_SITES
-from dsi_demo.theme import icon_header, notification
+from dsi_demo.theme import icon_header, imagery_panel, notification
 
 
 def render(analyzer):
@@ -59,9 +59,14 @@ def render(analyzer):
         else:
             notification("success", "Declared volume is plausible given observed footprint growth.")
 
+        imagery_panel([
+            ("T0, baseline", result["s2_t0"], result["lulc_t0"]),
+            ("T1, current", result["s2_t1"], result["lulc_t1"]),
+        ])
+
         disturbance_viz = result["new_disturbance_mask"].astype(np.uint8) * 8
         st.image(
             lulc_to_rgb(disturbance_viz),
-            caption="Newly disturbed area (T0 -> T1), shown in Bare Ground color",
+            caption="Derived: newly disturbed area (T0 -> T1) highlighted in Bare Ground color",
             use_container_width=True,
         )
