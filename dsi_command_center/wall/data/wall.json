@@ -162,13 +162,14 @@
  "built_at": "2026-07-27T06:00:00+07:00",
  "disclaimer": "Illustrative scenario \u00b7 not audited actual savings.",
  "headline": {
+  "scope_label": "across 12 monitored sites",
   "total_var_label": "USD 149-296M",
   "total_var_usd": [
    149003807.16093746,
    295783676.90156245
   ]
  },
- "registry_hash": "c614d16cde30",
+ "registry_hash": "c1e0934b8841",
  "scenes": [
   {
    "alerts": [
@@ -1769,6 +1770,7 @@
  "variants": [
   {
    "headline": {
+    "scope_label": "across 12 monitored sites",
     "total_var_label": "USD 169-336M",
     "total_var_usd": [
      169291629.09843746,
@@ -3376,6 +3378,7 @@
   },
   {
    "headline": {
+    "scope_label": "across 12 monitored sites",
     "total_var_label": "USD 154-305M",
     "total_var_usd": [
      153888107.16093746,
@@ -4983,6 +4986,7 @@
   },
   {
    "headline": {
+    "scope_label": "across 12 monitored sites",
     "total_var_label": "USD 169-336M",
     "total_var_usd": [
      169355057.16093746,

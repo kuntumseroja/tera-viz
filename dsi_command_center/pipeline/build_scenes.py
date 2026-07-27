@@ -326,7 +326,8 @@ def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site)
 
     return {
         "headline": {"total_var_usd": [total[0], total[1]],
-                     "total_var_label": format_range(total)},
+                     "total_var_label": format_range(total),
+                     "scope_label": f"across {len(registry.assets)} monitored sites"},
         "scenes": scenes,
     }
 

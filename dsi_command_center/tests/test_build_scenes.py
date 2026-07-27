@@ -94,6 +94,22 @@ def test_headline_total_is_the_sum_of_the_three_use_case_ranges():
         [8e8 + 4e8 + 6e8, 1.5e9 + 9e8 + 1.2e9])
 
 
+def test_headline_scope_label_reflects_the_real_registry_asset_count():
+    """The headline must say how many sites its figure covers, derived from
+    the registry itself -- not a hardcoded number -- so the label stays true
+    if the registry grows or shrinks."""
+    registry = _registry()
+    assert len(registry.assets) == 2
+    payload = _build()
+    assert payload["headline"]["scope_label"] == "across 2 monitored sites"
+
+    bigger_registry = _registry(corridors={})
+    bigger_registry.assets["mine_extra"] = _asset("mine_extra", lon=101.0)
+    scene_set = build_scenes.build_scene_set(
+        bigger_registry, UC1, UC2, UC3, TILES)
+    assert scene_set["headline"]["scope_label"] == "across 3 monitored sites"
+
+
 def test_overview_scene_has_exactly_three_numbered_panels():
     overview = _build()["scenes"][0]
     assert overview["id"] == "overview"

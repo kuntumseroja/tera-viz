@@ -4,6 +4,16 @@
 # range. Nothing here is audited. This file is displayed verbatim in the
 # wall's Assumptions panel, so treat the comments as user-facing copy.
 
+# WHAT SCOPE THIS FIGURE COVERS.
+# Every value-at-risk figure on this wall covers only the sites in this
+# registry -- it is not a national portfolio figure. This registry's four
+# coal mines are roughly 19% of Indonesia's national coal output, and its
+# coverage of CPO and ferro alloy production is thinner still. A
+# national-scope estimate would therefore be several times larger than what
+# this wall shows. No scaling factor is applied anywhere in this file or in
+# the model: what the wall reports is exactly what these sites produce, not
+# an extrapolation to the country as a whole.
+
 # Indicative export prices per tonne, USD. Wide ranges deliberately span
 # recent multi-year swings rather than pinning a spot price.
 price_usd_per_tonne:

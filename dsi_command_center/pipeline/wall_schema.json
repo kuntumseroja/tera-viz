@@ -15,11 +15,12 @@
     },
     "headline": {
       "type": "object",
-      "required": ["total_var_usd", "total_var_label"],
+      "required": ["total_var_usd", "total_var_label", "scope_label"],
       "additionalProperties": false,
       "properties": {
         "total_var_usd": {"$ref": "#/definitions/usd_range"},
-        "total_var_label": {"type": "string", "minLength": 1}
+        "total_var_label": {"type": "string", "minLength": 1},
+        "scope_label": {"type": "string", "minLength": 1}
       }
     },
     "kpi": {

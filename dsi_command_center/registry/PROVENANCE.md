@@ -46,3 +46,25 @@ Indicative price, disruption, and uplift assumptions with the basis for each
 named inline. `protection_uplift` is the least defensible figure in the system
 and is stated as a wide range for that reason. The whole file is rendered
 verbatim in the wall's Assumptions panel.
+
+## Scope: twelve sites, not a national portfolio
+
+Every value-at-risk figure this wall shows -- the headline total and every
+use-case and corridor figure beneath it -- covers only the twelve sites in
+this registry. It is not, and must not be presented as, a national headline
+figure for Indonesia.
+
+The four coal mines in this registry are roughly 19% of Indonesia's national
+coal output, so this sample carries real weight for coal. Its CPO and ferro
+alloy coverage is much thinner relative to national production in those
+commodities. Because the sample is a meaningful but partial slice of one
+commodity and a small slice of the others, a national-scope estimate covering
+all of Indonesia's coal, CPO, and ferro alloy operations would be several
+times larger than the figure this wall displays -- the two numbers are not
+the same quantity and should never be quoted interchangeably.
+
+No scaling or extrapolation factor is applied anywhere in the pipeline to
+project this sample up to national coverage. The wall's figure is exactly
+what these twelve sites produce, computed the same way regardless of how
+that sample compares to the national total. Anyone citing this wall's
+number alongside a national figure must say explicitly which one they mean.
