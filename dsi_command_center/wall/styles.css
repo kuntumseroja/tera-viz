@@ -332,16 +332,30 @@ body.is-cursor-hidden { cursor: none; }
 
 /* ---------- Right rail: locator demoted, watchlist ---------- */
 
+/* The locator and watchlist rows used to be "auto 1fr auto": the locator's
+   auto track sized itself to the SVG's full natural height (width-driven,
+   via its fixed 100:60 aspect ratio) with no ceiling, so on a rail this
+   narrow the locator alone could claim most of the column, and the 1fr
+   watchlist track -- which cannot shrink its own content, only clip it via
+   overflow: hidden -- was left with whatever pixels happened to remain.
+   Raising the watchlist and disclaimer text to the legibility floor (see
+   .rail-list__row, .var-footer__note below) made every track taller at
+   once, so that remainder could (and did) collapse to a sliver with the
+   watchlist rows clipped clean out of view -- the exact kind of silent
+   information loss this pass exists to close, just relocated to a new
+   element. The locator now has an explicit height cap (see .locator) so its
+   track is bounded instead of content-driven, and the watchlist gets a
+   guaranteed floor via minmax() so it always keeps room for a few rows. */
 .usecase-rail {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto minmax(11rem, 1fr) auto;
   gap: var(--space-2);
   min-height: 0;
 }
 
 .rail-label {
   margin: 0 0 var(--space-1);
-  font-size: var(--fs-tile);
+  font-size: var(--fs-body);
   letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--text-helper);
@@ -354,7 +368,12 @@ body.is-cursor-hidden { cursor: none; }
   min-height: 0;
 }
 
-.locator { width: 100%; height: auto; display: block; }
+/* A fixed height (not "auto") caps this track instead of letting the SVG's
+   width-driven 100:60 aspect ratio claim as much of the rail column as its
+   resolved width happens to demand -- see the .usecase-rail comment above.
+   preserveAspectRatio="xMidYMid meet" (set in renderers.js) letterboxes the
+   graticule within this fixed box rather than distorting it. */
+.locator { width: 100%; height: 6rem; display: block; }
 .locator__grid { stroke: var(--ui-03); stroke-width: 0.15; }
 .locator__point--high { fill: var(--status-high); }
 .locator__point--medium { fill: var(--status-medium); }
@@ -368,7 +387,7 @@ body.is-cursor-hidden { cursor: none; }
   gap: 0.3rem var(--space-2);
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--ui-03);
-  font-size: var(--fs-tile);
+  font-size: var(--fs-body);
 }
 
 .rail-list__name { color: var(--text-01); }
@@ -387,10 +406,17 @@ body.is-cursor-hidden { cursor: none; }
   font-variant-numeric: tabular-nums;
 }
 
+.var-footer__scope {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: var(--fs-body);
+  color: var(--text-02);
+}
+
 .var-footer__note {
   display: block;
   margin-top: 0.2rem;
-  font-size: var(--fs-tile);
+  font-size: var(--fs-body);
   color: var(--text-helper);
 }
 
@@ -482,7 +508,26 @@ body.is-cursor-hidden { cursor: none; }
 }
 
 .total-band__label { font-size: var(--fs-body); letter-spacing: 0.08em; }
+
+.total-band__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
 .total-band__value { font-size: var(--fs-headline); line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* The scope qualifier sits directly under the figure it qualifies -- e.g.
+   "across 12 monitored sites" under a USD figure that a national-scope deck
+   frames very differently. --fs-body, not --fs-tile: this is exactly the
+   caveat the legibility floor in the design exists to protect, sitting right
+   beside a headline-sized number on a wall read from 3-8 metres. */
+.total-band__scope {
+  font-size: var(--fs-body);
+  color: var(--ui-background);
+  opacity: 0.8;
+}
 
 /* ---------- Ticker, filmstrip, disclaimer ---------- */
 
@@ -530,7 +575,7 @@ body.is-cursor-hidden { cursor: none; }
 
 body.is-wall-mode .filmstrip__item { cursor: default; }
 
-.disclaimer { margin: 0; font-size: var(--fs-tile); color: var(--text-helper); text-align: right; }
+.disclaimer { margin: 0; font-size: var(--fs-body); color: var(--text-helper); text-align: right; }
 
 /* ---------- Overlays ---------- */
 
@@ -562,6 +607,39 @@ body.is-wall-mode .filmstrip__item { cursor: default; }
 .lightbox__figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); align-items: center; }
 .lightbox__figure img { max-width: 70vw; max-height: 72vh; border: 1px solid var(--ui-03); }
 .lightbox__figure figcaption { font-size: var(--fs-panel); color: var(--text-01); }
+
+/* tile.metrics is schema-required on every tile -- the full metric set, not
+   just the headline figure, so it must be reachable somewhere. The lightbox
+   is that place: label/value pairs render as a two-column definition list. */
+.lightbox__metrics {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.3rem var(--space-3);
+  margin: 0;
+  max-width: 70vw;
+  font-size: var(--fs-body);
+}
+
+.lightbox__metrics dt { color: var(--text-helper); }
+.lightbox__metrics dd { margin: 0; color: var(--text-02); font-variant-numeric: tabular-nums; }
+
+/* Proxy caveats (UC3's yard_change_note / queue_note) exist specifically so
+   an area proxy is never mistaken for a count -- they get their own
+   full-width paragraphs, not squeezed into the metrics grid as a value. */
+.lightbox__notes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-width: 60vw;
+  text-align: center;
+}
+
+.lightbox__note { margin: 0; font-size: var(--fs-body); color: var(--text-helper); }
+
+/* Every monetary figure on the wall carries the disclaimer. The lightbox is
+   a full-screen overlay that covers the page-level #disclaimer, so it needs
+   its own copy. */
+.lightbox__disclaimer { margin: 0; font-size: var(--fs-body); color: var(--text-helper); }
 
 .assumptions { align-items: stretch; justify-content: flex-start; }
 .assumptions h2 { margin: 0; font-size: var(--fs-panel); color: var(--text-01); }

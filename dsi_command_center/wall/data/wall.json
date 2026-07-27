@@ -142,6 +142,7 @@
   },
   "uncertainty_band": 0.33
  },
+ "assumptions_text": "# Value-at-risk assumptions for the DSI Geospatial Risk Command Center.\n#\n# Every entry is a [low, high] range, so every figure the wall shows is a\n# range. Nothing here is audited. This file is displayed verbatim in the\n# wall's Assumptions panel, so treat the comments as user-facing copy.\n\n# WHAT SCOPE THIS FIGURE COVERS.\n# Every value-at-risk figure on this wall covers only the sites in this\n# registry -- it is not a national portfolio figure. This registry's four\n# coal mines are roughly 19% of Indonesia's national coal output, and its\n# coverage of CPO and ferro alloy production is thinner still. A\n# national-scope estimate would therefore be several times larger than what\n# this wall shows. No scaling factor is applied anywhere in this file or in\n# the model: what the wall reports is exactly what these sites produce, not\n# an extrapolation to the country as a whole.\n\n# Indicative export prices per tonne, USD. Wide ranges deliberately span\n# recent multi-year swings rather than pinning a spot price.\nprice_usd_per_tonne:\n  coal: [85, 130]           # thermal coal, indicative FOB Indonesia range\n  cpo: [700, 1100]          # crude palm oil, indicative FOB range\n  ferro_alloy: [1200, 1800] # ferronickel, indicative contained-metal basis\n\n# Days of throughput lost when a corridor is exposed, by hazard and band.\n# Derived from typical disruption durations, not from DSI incident records.\ndisruption_days:\n  flood:\n    low: [0.5, 1]\n    medium: [1, 3]\n    high: [3, 7]\n  landslide:\n    low: [0.5, 1]\n    medium: [2, 5]\n    high: [5, 14]\n  wildfire:\n    low: [0.5, 1]\n    medium: [1, 4]\n    high: [4, 10]\n  volcanic:\n    low: [0.5, 2]\n    medium: [2, 6]\n    high: [6, 21]\n  seismic:\n    low: [1, 2]\n    medium: [3, 10]\n    high: [10, 30]\n\n# THE MOST CONTESTABLE NUMBER IN THIS SYSTEM.\n# The share of exposed value that earlier warning actually preserves --\n# through pre-positioning, rerouting, and contingency action. This is an\n# assumption, not a measurement, and the range is wide because of that.\nprotection_uplift: [0.15, 0.30]\n\n# THE SECOND MOST CONTESTABLE NUMBER IN THIS SYSTEM.\n# How many times a year an exposed corridor actually experiences a\n# disruption serious enough to count -- this is what turns a single-event\n# cost into the annual exposure figure the wall displays. Indonesia's supply\n# corridors carry three recurring hazard seasons that stack across a year:\n# a wet-season flood window (roughly Nov-Mar), a dry-season peat-fire and\n# haze window (roughly Jun-Oct), and background seismic risk along the\n# Sumatra and Sulawesi fault zones that is not seasonal at all. A corridor\n# sitting at meaningful exposure should reasonably clear one to a few\n# qualifying events across a year, not zero and not a monthly occurrence.\n# This is an assumption, not a measurement. This parameter does not close\n# the gap to the program's planning figures; that gap is one of scope --\n# this registry covers twelve sites, the program portfolio is national. See\n# PROVENANCE.md.\nevents_per_year: [1, 4]\n\n# How wide a band to display around the central value-at-risk estimate.\n# Rather than multiplying every factor's own [low, high] range straight\n# through -- which would require price, duration, and uplift to all be\n# simultaneously best-case just to produce a \"low\" figure -- each corridor's\n# range is now `central * (1 - band)` to `central * (1 + band)` around one\n# midpoint-based estimate. This is a single, stated uncertainty margin\n# instead of a compounded tail dressed up as a low estimate.\nuncertainty_band: 0.33\n\n# A corridor is only as good as its worst link, so peak segment exposure\n# dominates, with mean exposure carrying general degradation.\ncorridor_weights:\n  max_segment: 0.7\n  mean_segment: 0.3\n\n# How strongly an observed Earth-observation signal (standing water, fresh\n# disturbance near a segment) escalates that segment's static susceptibility.\n# This is what makes use case 1 satellite-driven rather than a GIS overlay.\neo_gain: 0.4\n\n# Weights for the use case 2 review-priority composite.\nuc2_weights:\n  growth: 0.4      # new disturbed footprint\n  pressure: 0.2    # spatial concentration of disturbance\n  excursion: 0.3   # change falling outside the licensed AOI\n  stress: 0.1      # vegetation stress and flood scarring\n\n# Weights for the use case 3 bottleneck composite.\nuc3_weights:\n  yard_change: 0.3    # stockpile/yard footprint change, an AREA PROXY\n  coastal_flood: 0.4  # observed water and coastal susceptibility\n  access: 0.3         # exposure of approach corridor segments\n\n# Use case 2: days of operational disruption implied by leaving an\n# environmental or operational change finding unmanaged, by review-priority\n# status. Keyed by status, not hazard band, because the driver is a change\n# finding rather than a hazard.\nchange_disruption_days:\n  clear: [0, 0.5]\n  medium: [0.5, 2]\n  high: [2, 6]\n\n# Use case 3: days to clear an export bottleneck, by bottleneck status.\nbottleneck_disruption_days:\n  clear: [0, 1]\n  medium: [1, 4]\n  high: [4, 12]\n\n# The wall shows a DATA STALE chip once the build is older than this.\nstale_after_hours: 36\n",
  "available_scenarios": [
   {
    "id": "barito_flood",
@@ -367,7 +368,7 @@
         "access_exposure": 0.0,
         "bottleneck_score": 42.3,
         "coastal_flood_pct": 30.8,
-        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
         "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
         "yard_change_pct": 100.0
        },
@@ -384,7 +385,7 @@
         "access_exposure": 0.0,
         "bottleneck_score": 41.0,
         "coastal_flood_pct": 27.5,
-        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
         "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
         "yard_change_pct": 100.0
        },
@@ -466,7 +467,7 @@
       "access_exposure": 0.0,
       "bottleneck_score": 42.3,
       "coastal_flood_pct": 30.8,
-      "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+      "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
       "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
       "yard_change_pct": 100.0
      },
@@ -483,7 +484,7 @@
       "access_exposure": 0.0,
       "bottleneck_score": 41.0,
       "coastal_flood_pct": 27.5,
-      "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+      "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
       "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
       "yard_change_pct": 100.0
      },
@@ -618,7 +619,7 @@
    "id": "uc1_disaster_corridor",
    "kpis": [
     {
-     "label": "Exposed value",
+     "label": "Value better protected",
      "status": "high",
      "value": "USD 119-236M"
     },
@@ -1653,7 +1654,7 @@
      "commodity": "coal",
      "days_to_clear": 2.5,
      "name": "Tarahan Coal Terminal",
-     "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+     "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
      "site_id": "tarahan_terminal",
      "status": "medium",
      "status_text": "Elevated",
@@ -1672,7 +1673,7 @@
      "commodity": "cpo",
      "days_to_clear": 2.5,
      "name": "Dumai Terminal",
-     "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+     "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
      "site_id": "dumai_terminal",
      "status": "medium",
      "status_text": "Elevated",
@@ -1691,7 +1692,7 @@
      "commodity": "coal",
      "days_to_clear": 2.5,
      "name": "Taboneo Anchorage",
-     "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+     "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
      "site_id": "taboneo_anchorage",
      "status": "medium",
      "status_text": "Elevated",
@@ -1715,7 +1716,7 @@
       "access_exposure": 0.0,
       "bottleneck_score": 42.3,
       "coastal_flood_pct": 30.8,
-      "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+      "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
       "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
       "yard_change_pct": 100.0
      },
@@ -1732,7 +1733,7 @@
       "access_exposure": 0.0,
       "bottleneck_score": 41.0,
       "coastal_flood_pct": 27.5,
-      "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+      "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
       "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
       "yard_change_pct": 100.0
      },
@@ -1749,7 +1750,7 @@
       "access_exposure": 0.0,
       "bottleneck_score": 41.0,
       "coastal_flood_pct": 27.5,
-      "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+      "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
       "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
       "yard_change_pct": 100.0
      },
@@ -1976,7 +1977,7 @@
           "access_exposure": 0.0,
           "bottleneck_score": 42.3,
           "coastal_flood_pct": 30.8,
-          "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+          "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
           "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
           "yard_change_pct": 100.0
          },
@@ -1993,7 +1994,7 @@
           "access_exposure": 0.0,
           "bottleneck_score": 41.0,
           "coastal_flood_pct": 27.5,
-          "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+          "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
           "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
           "yard_change_pct": 100.0
          },
@@ -2075,7 +2076,7 @@
         "access_exposure": 0.0,
         "bottleneck_score": 42.3,
         "coastal_flood_pct": 30.8,
-        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
         "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
         "yard_change_pct": 100.0
        },
@@ -2092,7 +2093,7 @@
         "access_exposure": 0.0,
         "bottleneck_score": 41.0,
         "coastal_flood_pct": 27.5,
-        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
         "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
         "yard_change_pct": 100.0
        },
@@ -2227,7 +2228,7 @@
      "id": "uc1_disaster_corridor",
      "kpis": [
       {
-       "label": "Exposed value",
+       "label": "Value better protected",
        "status": "high",
        "value": "USD 139-277M"
       },
@@ -3262,7 +3263,7 @@
        "commodity": "coal",
        "days_to_clear": 2.5,
        "name": "Tarahan Coal Terminal",
-       "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+       "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
        "site_id": "tarahan_terminal",
        "status": "medium",
        "status_text": "Elevated",
@@ -3281,7 +3282,7 @@
        "commodity": "cpo",
        "days_to_clear": 2.5,
        "name": "Dumai Terminal",
-       "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+       "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
        "site_id": "dumai_terminal",
        "status": "medium",
        "status_text": "Elevated",
@@ -3300,7 +3301,7 @@
        "commodity": "coal",
        "days_to_clear": 2.5,
        "name": "Taboneo Anchorage",
-       "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+       "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
        "site_id": "taboneo_anchorage",
        "status": "medium",
        "status_text": "Elevated",
@@ -3324,7 +3325,7 @@
         "access_exposure": 0.0,
         "bottleneck_score": 42.3,
         "coastal_flood_pct": 30.8,
-        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
         "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
         "yard_change_pct": 100.0
        },
@@ -3341,7 +3342,7 @@
         "access_exposure": 0.0,
         "bottleneck_score": 41.0,
         "coastal_flood_pct": 27.5,
-        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
         "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
         "yard_change_pct": 100.0
        },
@@ -3358,7 +3359,7 @@
         "access_exposure": 0.0,
         "bottleneck_score": 41.0,
         "coastal_flood_pct": 27.5,
-        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
         "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
         "yard_change_pct": 100.0
        },
@@ -3584,7 +3585,7 @@
           "access_exposure": 0.0,
           "bottleneck_score": 42.3,
           "coastal_flood_pct": 30.8,
-          "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+          "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
           "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
           "yard_change_pct": 100.0
          },
@@ -3601,7 +3602,7 @@
           "access_exposure": 0.0,
           "bottleneck_score": 41.0,
           "coastal_flood_pct": 27.5,
-          "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+          "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
           "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
           "yard_change_pct": 100.0
          },
@@ -3683,7 +3684,7 @@
         "access_exposure": 0.0,
         "bottleneck_score": 42.3,
         "coastal_flood_pct": 30.8,
-        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
         "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
         "yard_change_pct": 100.0
        },
@@ -3700,7 +3701,7 @@
         "access_exposure": 0.0,
         "bottleneck_score": 41.0,
         "coastal_flood_pct": 27.5,
-        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
         "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
         "yard_change_pct": 100.0
        },
@@ -3835,7 +3836,7 @@
      "id": "uc1_disaster_corridor",
      "kpis": [
       {
-       "label": "Exposed value",
+       "label": "Value better protected",
        "status": "high",
        "value": "USD 124-246M"
       },
@@ -4870,7 +4871,7 @@
        "commodity": "coal",
        "days_to_clear": 2.5,
        "name": "Tarahan Coal Terminal",
-       "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+       "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
        "site_id": "tarahan_terminal",
        "status": "medium",
        "status_text": "Elevated",
@@ -4889,7 +4890,7 @@
        "commodity": "cpo",
        "days_to_clear": 2.5,
        "name": "Dumai Terminal",
-       "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+       "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
        "site_id": "dumai_terminal",
        "status": "medium",
        "status_text": "Elevated",
@@ -4908,7 +4909,7 @@
        "commodity": "coal",
        "days_to_clear": 2.5,
        "name": "Taboneo Anchorage",
-       "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+       "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
        "site_id": "taboneo_anchorage",
        "status": "medium",
        "status_text": "Elevated",
@@ -4932,7 +4933,7 @@
         "access_exposure": 0.0,
         "bottleneck_score": 42.3,
         "coastal_flood_pct": 30.8,
-        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
         "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
         "yard_change_pct": 100.0
        },
@@ -4949,7 +4950,7 @@
         "access_exposure": 0.0,
         "bottleneck_score": 41.0,
         "coastal_flood_pct": 27.5,
-        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
         "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
         "yard_change_pct": 100.0
        },
@@ -4966,7 +4967,7 @@
         "access_exposure": 0.0,
         "bottleneck_score": 41.0,
         "coastal_flood_pct": 27.5,
-        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
         "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
         "yard_change_pct": 100.0
        },
@@ -5192,7 +5193,7 @@
           "access_exposure": 0.0,
           "bottleneck_score": 42.3,
           "coastal_flood_pct": 30.8,
-          "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+          "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
           "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
           "yard_change_pct": 100.0
          },
@@ -5209,7 +5210,7 @@
           "access_exposure": 0.0,
           "bottleneck_score": 41.0,
           "coastal_flood_pct": 27.5,
-          "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+          "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
           "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
           "yard_change_pct": 100.0
          },
@@ -5291,7 +5292,7 @@
         "access_exposure": 0.0,
         "bottleneck_score": 42.3,
         "coastal_flood_pct": 30.8,
-        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
         "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
         "yard_change_pct": 100.0
        },
@@ -5308,7 +5309,7 @@
         "access_exposure": 0.0,
         "bottleneck_score": 41.0,
         "coastal_flood_pct": 27.5,
-        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
         "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
         "yard_change_pct": 100.0
        },
@@ -5443,7 +5444,7 @@
      "id": "uc1_disaster_corridor",
      "kpis": [
       {
-       "label": "Exposed value",
+       "label": "Value better protected",
        "status": "high",
        "value": "USD 139-277M"
       },
@@ -6478,7 +6479,7 @@
        "commodity": "coal",
        "days_to_clear": 2.5,
        "name": "Tarahan Coal Terminal",
-       "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+       "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
        "site_id": "tarahan_terminal",
        "status": "medium",
        "status_text": "Elevated",
@@ -6497,7 +6498,7 @@
        "commodity": "cpo",
        "days_to_clear": 2.5,
        "name": "Dumai Terminal",
-       "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+       "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
        "site_id": "dumai_terminal",
        "status": "medium",
        "status_text": "Elevated",
@@ -6516,7 +6517,7 @@
        "commodity": "coal",
        "days_to_clear": 2.5,
        "name": "Taboneo Anchorage",
-       "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+       "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
        "site_id": "taboneo_anchorage",
        "status": "medium",
        "status_text": "Elevated",
@@ -6540,7 +6541,7 @@
         "access_exposure": 0.0,
         "bottleneck_score": 42.3,
         "coastal_flood_pct": 30.8,
-        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
         "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
         "yard_change_pct": 100.0
        },
@@ -6557,7 +6558,7 @@
         "access_exposure": 0.0,
         "bottleneck_score": 41.0,
         "coastal_flood_pct": 27.5,
-        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
         "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
         "yard_change_pct": 100.0
        },
@@ -6574,7 +6575,7 @@
         "access_exposure": 0.0,
         "bottleneck_score": 41.0,
         "coastal_flood_pct": 27.5,
-        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "queue_note": "Access-corridor exposure score, supplied per port rather than derived from vehicle or queue detection. Not a truck count or a measured queue length.",
         "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
         "yard_change_pct": 100.0
        },

@@ -262,7 +262,8 @@ def _load_economics(registry_dir, assets, hazards, scenarios):
     if not os.path.exists(path):
         raise RegistryError(f"registry file not found: {path}")
     with open(path, "rb") as fh:
-        economics = yaml.safe_load(fh.read().decode("utf-8")) or {}
+        raw_text = fh.read().decode("utf-8")
+    economics = yaml.safe_load(raw_text) or {}
 
     for key in ("price_usd_per_tonne", "disruption_days", "protection_uplift",
                 "events_per_year", "uncertainty_band", "corridor_weights",
@@ -298,7 +299,7 @@ def _load_economics(registry_dir, assets, hazards, scenarios):
                 band in disruption[hazard_type],
                 f"economics.yaml disruption_days.{hazard_type} is missing band {band!r}",
             )
-    return economics
+    return economics, raw_text
 
 
 def load_registry(registry_dir):
@@ -311,7 +312,7 @@ def load_registry(registry_dir):
     corridors = _load_corridors(registry_dir, assets)
     hazards = _load_hazards(registry_dir)
     scenarios = _load_scenarios(registry_dir)
-    economics = _load_economics(registry_dir, assets, hazards, scenarios)
+    economics, economics_text = _load_economics(registry_dir, assets, hazards, scenarios)
     return Registry(
         assets=assets,
         corridors=corridors,
@@ -319,4 +320,5 @@ def load_registry(registry_dir):
         scenarios=scenarios,
         economics=economics,
         hash=_hash_registry(registry_dir),
+        economics_text=economics_text,
     )

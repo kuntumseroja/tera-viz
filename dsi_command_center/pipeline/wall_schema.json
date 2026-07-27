@@ -3,8 +3,8 @@
   "title": "DSI Command Center wall payload",
   "type": "object",
   "required": ["built_at", "registry_hash", "active_scenario", "available_scenarios",
-               "headline", "assumptions", "stale_after_hours", "disclaimer",
-               "scenes", "variants"],
+               "headline", "assumptions", "assumptions_text", "stale_after_hours",
+               "disclaimer", "scenes", "variants"],
   "additionalProperties": false,
   "definitions": {
     "usd_range": {
@@ -155,6 +155,7 @@
     "stale_after_hours": {"type": "number", "exclusiveMinimum": 0},
     "disclaimer": {"type": "string", "minLength": 1},
     "assumptions": {"type": "object"},
+    "assumptions_text": {"type": "string", "minLength": 1},
     "headline": {"$ref": "#/definitions/headline"},
     "scenes": {
       "type": "array",

@@ -6,6 +6,8 @@ from dsi_command_center.core.status import status_text
 from dsi_command_center.pipeline import build_scenes
 
 ECONOMICS = {"stale_after_hours": 36, "protection_uplift": [0.15, 0.30]}
+ECONOMICS_TEXT = "# protection_uplift is sourced in this comment.\n" \
+    "protection_uplift: [0.15, 0.30]\n"
 BUILT_AT = "2026-07-27T06:00:00+07:00"
 
 
@@ -29,7 +31,8 @@ def _registry(corridors=None):
         assets={a.id: a for a in [_asset("mine_a"), _asset("port_a", asset_type="port")]},
         corridors=corridors if corridors is not None else {},
         hazards=[], scenarios={"barito_flood": scenario},
-        economics=ECONOMICS, hash="abc123def456")
+        economics=ECONOMICS, hash="abc123def456",
+        economics_text=ECONOMICS_TEXT)
 
 
 UC1 = {
@@ -76,7 +79,7 @@ def _scene_set(registry, tiles_by_site=TILES, uc1_result=UC1):
 def _build(tiles_by_site=TILES, variants=()):
     registry = _registry()
     return build_scenes.build(
-        registry, _scene_set(registry, tiles_by_site), tiles_by_site,
+        registry, _scene_set(registry, tiles_by_site),
         BUILT_AT, variants=variants)
 
 
@@ -140,6 +143,27 @@ def test_disclaimer_and_assumptions_reach_the_wall():
         "Illustrative scenario · not audited actual savings.")
     assert payload["assumptions"] == ECONOMICS
     assert payload["stale_after_hours"] == 36
+
+
+def test_assumptions_text_ships_the_raw_file_verbatim():
+    """economics.yaml says it is 'displayed verbatim in the wall's Assumptions
+    panel' -- the parsed dict alone cannot do that, since parsing throws every
+    comment away. assumptions_text is what actually gets rendered there, so it
+    must carry the comments (the uplift's provenance) through untouched."""
+    payload = _build()
+    assert payload["assumptions_text"] == ECONOMICS_TEXT
+    assert "sourced in this comment" in payload["assumptions_text"]
+
+
+def test_uc1_kpi_label_matches_its_sibling_use_cases():
+    """corridor_var's output is protected value (it is multiplied by
+    protection_uplift and events_per_year), the same quantity use cases 2 and
+    3 label 'Value better protected' -- so use case 1 must use the identical
+    label, not 'Exposed value', which names a different, larger quantity."""
+    scenes = {s["id"]: s for s in _build()["scenes"]}
+    uc1_kpi_labels = [k["label"] for k in scenes["uc1_disaster_corridor"]["kpis"]]
+    assert "Value better protected" in uc1_kpi_labels
+    assert "Exposed value" not in uc1_kpi_labels
 
 
 def test_registry_hash_and_build_time_are_carried_through():

@@ -73,3 +73,8 @@ class Registry:
     scenarios: Dict[str, Scenario]
     economics: Dict[str, Any]
     hash: str = ""
+    # The raw text of economics.yaml, comments and all. economics.yaml states
+    # that it is "displayed verbatim in the wall's Assumptions panel", so the
+    # parsed `economics` dict alone cannot satisfy that -- a dict has no
+    # comments left to show. This field is what the wall actually renders.
+    economics_text: str = ""

@@ -1,13 +1,15 @@
 """Use case 3 -- Port, coastal, and export corridor bottleneck early warning.
 
-Two of the three components are AREA PROXIES and are labelled as such in the
-payload that reaches the wall. Sentinel-2 at 10 m cannot resolve individual
-vessels, trucks, or stockpile piles. What it can measure is how much of the
-port's yard footprint changed and how much of the port's access ways show
-queue build-up. Presenting either as a vessel or truck count would be a lie,
-so the payload carries the caveat alongside the number. Coastal flooding is
-not a proxy -- open water on a port apron is directly visible at 10 m -- so it
-carries no such note.
+Two of the three components carry a caveat in the payload that reaches the
+wall, because neither is what its name might suggest. `yard_change_pct` is an
+AREA PROXY: Sentinel-2 at 10 m cannot resolve individual vessels, trucks, or
+stockpile piles, so what it measures is how much of the port's yard footprint
+changed, not a count of anything. `access_exposure` is not derived from
+imagery at all -- it is a scalar supplied by the caller (see `port_metrics` in
+pipeline/analyze.py), so presenting it as a measured queue length or a
+detected vehicle footprint would be fabricated provenance, not a caveat away
+from the truth. Coastal flooding is not a proxy -- open water on a port apron
+is directly visible at 10 m -- so it carries no such note.
 """
 from dsi_command_center.core.status import status_for, status_text
 from dsi_command_center.core.value_at_risk import (
@@ -20,8 +22,9 @@ YARD_CHANGE_NOTE = (
     "change percentage, not a vessel count."
 )
 QUEUE_NOTE = (
-    "Area proxy for queue build-up on port access ways, inferred from "
-    "stationary-vehicle footprint. Not a truck count."
+    "Access-corridor exposure score, supplied per port rather than derived "
+    "from vehicle or queue detection. Not a truck count or a measured queue "
+    "length."
 )
 
 COMPONENT_KEYS = {

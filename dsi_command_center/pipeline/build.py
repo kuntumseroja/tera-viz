@@ -134,8 +134,7 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
                 for scenario in registry.scenarios.values()]
     print(f"[build] {len(variants)} scenario variant(s) included")
 
-    payload = build_scenes.build(registry, baseline, tiles_by_site,
-                                 built_at, variants=variants)
+    payload = build_scenes.build(registry, baseline, built_at, variants=variants)
     build_scenes.validate(payload)
 
     os.makedirs(out_dir, exist_ok=True)

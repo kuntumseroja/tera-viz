@@ -99,6 +99,19 @@ def test_loads_valid_registry(tmp_path):
     assert len(registry.hash) == 12
 
 
+def test_economics_text_carries_the_raw_file_including_comments(tmp_path):
+    """economics.yaml is meant to be displayed verbatim in the wall's
+    Assumptions panel, so the loaded registry must keep the raw text
+    (comments included) alongside the parsed dict -- the dict alone has
+    already thrown every comment away."""
+    path = _write_registry(tmp_path)
+    registry = load_registry(path)
+    with open(os.path.join(path, "economics.yaml")) as fh:
+        raw = fh.read()
+    assert registry.economics_text == raw
+    assert "protection_uplift: [0.15, 0.30]" in registry.economics_text
+
+
 def test_hash_is_stable_and_content_sensitive(tmp_path):
     path_a = _write_registry(tmp_path / "a")
     path_b = _write_registry(tmp_path / "b")

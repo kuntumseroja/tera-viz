@@ -123,9 +123,17 @@
     return node;
   }
 
-  function varFooter(label, disclaimer) {
+  // scopeLabel qualifies the value figure (e.g. "across 12 monitored sites")
+  // -- it is optional because the overview's per-panel footers show a
+  // use-case slice of the total, not the registry-wide figure the scope
+  // label describes. It renders between the value and the disclaimer note so
+  // it reads as a qualifier on the figure, not a caption lost beside it.
+  function varFooter(label, disclaimer, scopeLabel) {
     var footer = el('div', 'var-footer');
     footer.appendChild(el('strong', 'var-footer__value', label));
+    if (scopeLabel) {
+      footer.appendChild(el('span', 'var-footer__scope', scopeLabel));
+    }
     footer.appendChild(el('span', 'var-footer__note', disclaimer));
     return footer;
   }
@@ -168,7 +176,8 @@
     });
     rail.appendChild(listBox);
 
-    rail.appendChild(varFooter(scene.var_label, data.disclaimer));
+    rail.appendChild(varFooter(scene.var_label, data.disclaimer,
+      data.headline.scope_label));
     main.appendChild(rail);
 
     root.appendChild(main);
@@ -214,8 +223,15 @@
     var band = el('div', 'total-band');
     band.appendChild(el('span', 'total-band__label',
       'Illustrative total value better protected'));
-    band.appendChild(el('strong', 'total-band__value',
+    // value and scope share one wrapper so the scope label reads as a
+    // qualifier sitting under the figure, not a caption pushed away from it
+    // by the band's own space-between justification.
+    var figure = el('div', 'total-band__figure');
+    figure.appendChild(el('strong', 'total-band__value',
       data.headline.total_var_label));
+    figure.appendChild(el('span', 'total-band__scope',
+      data.headline.scope_label));
+    band.appendChild(figure);
     root.appendChild(band);
 
     return root;

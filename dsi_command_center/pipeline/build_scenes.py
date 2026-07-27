@@ -260,7 +260,7 @@ def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site)
             "title": "Disaster Corridor Early Warning",
             "subtitle": "Supply corridor exposure and disruption assessment",
             "kpis": [
-                {"label": "Exposed value", "value": uc1_result["var_label"],
+                {"label": "Value better protected", "value": uc1_result["var_label"],
                  "status": "high" if uc1_result["var_usd"][1] > 0 else "clear"},
                 {"label": "High-exposure corridors",
                  "value": str(sum(1 for c in uc1_result["corridors"]
@@ -332,7 +332,7 @@ def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site)
     }
 
 
-def build(registry, baseline, tiles_by_site, built_at, variants=()):
+def build(registry, baseline, built_at, variants=()):
     """Assemble the complete wall payload from a baseline scene set and variants.
 
     `baseline` and each entry's scene set come from `build_scene_set`. Shipping
@@ -356,6 +356,11 @@ def build(registry, baseline, tiles_by_site, built_at, variants=()):
         "stale_after_hours": registry.economics.get("stale_after_hours", 36),
         "disclaimer": DISCLAIMER,
         "assumptions": registry.economics,
+        # economics.yaml states it is "displayed verbatim in the wall's
+        # Assumptions panel" -- the parsed dict above cannot do that on its
+        # own, since parsing throws every comment away. This is the raw file
+        # text, comments included, that the Assumptions panel actually renders.
+        "assumptions_text": registry.economics_text,
         "headline": baseline["headline"],
         "scenes": baseline["scenes"],
     }

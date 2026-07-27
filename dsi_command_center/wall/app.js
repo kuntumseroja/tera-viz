@@ -185,6 +185,53 @@
     $('assumptions').hidden = true;
   }
 
+  // Friendly labels for the tile.metrics keys that show up across the three
+  // use cases. Anything not listed here still renders (falls back to the raw
+  // key) rather than being silently dropped -- an unlabelled metric beats a
+  // missing one.
+  var METRIC_LABELS = {
+    commodity: 'Commodity',
+    asset_type: 'Asset type',
+    review_priority: 'Review priority',
+    growth_pct: 'Growth (%)',
+    excursion_pct: 'Excursion (%)',
+    bottleneck_score: 'Bottleneck score',
+    yard_change_pct: 'Yard change (%)',
+    coastal_flood_pct: 'Coastal flood (%)',
+    access_exposure: 'Access exposure'
+  };
+
+  function metricLabel(key) { return METRIC_LABELS[key] || key; }
+
+  // tile.metrics is schema-required and carries caveats (e.g. UC3's
+  // yard_change_note / queue_note) that exist specifically so a proxy value
+  // is never read as a count. Keys ending "_note" are prose, not a
+  // label/value pair, so they render as their own caveat paragraphs instead
+  // of a "Yard Change Note: ..." row.
+  function renderLightboxMetrics(tile) {
+    var dl = $('lightbox-metrics');
+    var notesBox = $('lightbox-notes');
+    dl.textContent = '';
+    notesBox.textContent = '';
+
+    var metrics = tile.metrics || {};
+    Object.keys(metrics).forEach(function (key) {
+      if (/_note$/.test(key)) {
+        notesBox.appendChild(el('p', 'lightbox__note', metrics[key]));
+        return;
+      }
+      dl.appendChild(el('dt', null, metricLabel(key)));
+      dl.appendChild(el('dd', null, String(metrics[key])));
+    });
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) { node.className = className; }
+    if (text !== undefined && text !== null) { node.textContent = text; }
+    return node;
+  }
+
   function openLightbox(tile) {
     if (!tile || !tile.img) { return; }
     // tile.img is a path relative to data/wall.json ("tiles/...png"), not to
@@ -194,14 +241,26 @@
     $('lightbox-img').alt = tile.label;
     $('lightbox-caption').textContent =
       tile.label + ' - ' + tile.status_text + ' - ' + (tile.headline_metric || '');
+    renderLightboxMetrics(tile);
+    // The lightbox is a full-screen overlay that covers the page-level
+    // #disclaimer -- every monetary figure on the wall carries the
+    // disclaimer, and tile.headline_metric above is a USD range for every
+    // use-case-1 tile, so the disclaimer must be repeated here rather than
+    // left behind under the overlay.
+    $('lightbox-disclaimer').textContent = state.data.disclaimer;
     $('lightbox').hidden = false;
   }
 
   function toggleAssumptions() {
     var panel = $('assumptions');
     if (panel.hidden) {
-      $('assumptions-body').textContent =
-        JSON.stringify(state.data.assumptions, null, 2);
+      // registry/economics.yaml states it is "displayed verbatim in the
+      // wall's Assumptions panel, so treat the comments as user-facing
+      // copy" -- protection_uplift's provenance and the scope paragraph both
+      // live only in those comments. JSON.stringify(state.data.assumptions)
+      // would throw every comment away, so assumptions_text (the raw file
+      // text) is what actually renders here, not the parsed dict.
+      $('assumptions-body').textContent = state.data.assumptions_text;
       panel.hidden = false;
     } else {
       panel.hidden = true;

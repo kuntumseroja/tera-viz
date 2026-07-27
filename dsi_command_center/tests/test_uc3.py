@@ -71,11 +71,23 @@ def test_a_clear_port_has_no_value_at_risk():
     assert entry["var_usd"] == [0.0, 0.0]
 
 
-def test_proxy_metrics_are_labelled_as_proxies_in_the_payload():
+def test_yard_change_is_labelled_as_an_area_proxy_in_the_payload():
     """The wall must never present an area proxy as a vessel or truck count."""
     entry = uc3.score_port(_port(), _metrics(yard_change_pct=30.0), ECONOMICS)
     assert "proxy" in entry["yard_change_note"].lower()
-    assert "proxy" in entry["queue_note"].lower()
+    assert "vessel" in entry["yard_change_note"].lower()
+
+
+def test_queue_note_does_not_claim_a_measurement_that_was_never_made():
+    """access_exposure is a caller-supplied scalar (see port_metrics in
+    pipeline/analyze.py) -- nothing resembling a vehicle or laydown-zone
+    footprint is computed anywhere. The note must not claim otherwise: that
+    would be fabricated provenance on screen, worse than no note at all."""
+    entry = uc3.score_port(_port(), _metrics(access_exposure=30.0), ECONOMICS)
+    note = entry["queue_note"].lower()
+    assert "stationary-vehicle" not in note
+    assert "inferred from" not in note
+    assert "truck count" in note
 
 
 def test_ports_are_ranked_worst_first_with_a_clear_count():
