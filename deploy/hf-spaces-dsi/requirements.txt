@@ -17,3 +17,5 @@ pyproj>=3.5.0
 pystac-client>=0.7.0
 Pillow>=10.0.0
 pytest>=8.0.0
+PyYAML>=6.0
+jsonschema>=4.20.0
