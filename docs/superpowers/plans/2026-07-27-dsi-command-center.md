@@ -26,7 +26,9 @@
 - **Pure scorers do no I/O.** Modules under `dsi_command_center/core/` and `dsi_command_center/usecases/` must not read files, call the network, or import `torch`/`terratorch`.
 - **Never import `dsi_demo` from `dsi_command_center`,** and never the reverse. Shared code lives in `geo_core/`.
 - `wall/data/` **is committed to git.** It is the demo artifact.
-- Run tests with `python -m pytest` from the repo root so the repo root is on `sys.path`.
+- **Use the repo's virtualenv interpreter: `venv/bin/python`.** The bare `python` on this machine is Homebrew 3.14 and has none of the geospatial dependencies. Every command in this plan written as `python ...` means `venv/bin/python ...`, and every `pip install` means `venv/bin/pip install`.
+- Run tests from the repo root so the repo root is on `sys.path`: `venv/bin/python -m pytest <paths> -q`.
+- **Baseline before any work: `venv/bin/python -m pytest dsi_demo/tests -q` reports 28 passed.** That count must never drop.
 
 ---
 
@@ -80,8 +82,8 @@
 
 - [ ] **Step 1: Record the current test baseline**
 
-Run: `python -m pytest dsi_demo/tests -q`
-Expected: all tests pass. Note the count — it must not drop.
+Run: `venv/bin/python -m pytest dsi_demo/tests -q`
+Expected: `28 passed`. That count must not drop.
 
 - [ ] **Step 2: Create the package directories**
 
@@ -104,7 +106,7 @@ git mv dsi_demo/tests/test_boundary_utils.py geo_core/tests/test_boundary_utils.
 
 - [ ] **Step 4: Run the tests to verify they now fail**
 
-Run: `python -m pytest geo_core/tests dsi_demo/tests -q`
+Run: `venv/bin/python -m pytest geo_core/tests dsi_demo/tests -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_demo.change_detection'` (and similar for the others) — the imports still point at the old locations.
 
 - [ ] **Step 5: Rewrite every import of the moved modules**
@@ -141,12 +143,12 @@ Domain-free: callers supply the component maps and their weights.
 
 - [ ] **Step 7: Run the full test suite to verify it passes**
 
-Run: `python -m pytest geo_core/tests dsi_demo/tests -q`
+Run: `venv/bin/python -m pytest geo_core/tests dsi_demo/tests -q`
 Expected: PASS, with the same test count as Step 1.
 
 - [ ] **Step 8: Verify the Streamlit app still imports**
 
-Run: `python -c "import dsi_demo.dsi_analysis, dsi_demo.data_loader, dsi_demo.download_dsi_data; print('ok')"`
+Run: `venv/bin/python -c "import dsi_demo.dsi_analysis, dsi_demo.data_loader, dsi_demo.download_dsi_data; print('ok')"`
 Expected: `ok`
 
 - [ ] **Step 9: Add `geo_core/` to the existing DSI Docker build**
@@ -317,7 +319,7 @@ def test_rejects_missing_price_for_present_commodity(tmp_path):
 
 - [ ] **Step 2: Run the test to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_registry.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_registry.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center'`
 
 - [ ] **Step 3: Add the two new dependencies**
@@ -329,7 +331,7 @@ PyYAML>=6.0
 jsonschema>=4.20.0
 ```
 
-Then install them: `pip install "PyYAML>=6.0" "jsonschema>=4.20.0"`
+Then install them: `venv/bin/pip install "PyYAML>=6.0" "jsonschema>=4.20.0"`
 
 - [ ] **Step 4: Create the package files**
 
@@ -694,7 +696,7 @@ def load_registry(registry_dir):
 
 - [ ] **Step 7: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_registry.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_registry.py -q`
 Expected: PASS, 5 tests.
 
 - [ ] **Step 8: Commit**
@@ -798,7 +800,7 @@ def test_hazard_layer_covers_all_five_types():
 
 - [ ] **Step 2: Run the test to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_registry_data.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_registry_data.py -q`
 Expected: FAIL with `RegistryError: registry file not found: .../registry/assets.geojson`
 
 - [ ] **Step 3: Write the authoring script**
@@ -976,14 +978,14 @@ if __name__ == "__main__":
 
 ```bash
 touch dsi_command_center/registry/__init__.py
-python -m dsi_command_center.registry.build_registry
+venv/bin/python -m dsi_command_center.registry.build_registry
 ```
 
 Expected: three `wrote .../registry/*.geojson` lines.
 
 - [ ] **Step 5: Run the tests — they will still fail on the missing economics and scenarios**
 
-Run: `python -m pytest dsi_command_center/tests/test_registry_data.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_registry_data.py -q`
 Expected: FAIL with `RegistryError: registry file not found: .../registry/economics.yaml`. That is the correct failure; Task 4 supplies it.
 
 - [ ] **Step 6: Commit**
@@ -1067,7 +1069,7 @@ def test_weight_sets_sum_to_one():
 
 - [ ] **Step 2: Run the test to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_registry_data.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_registry_data.py -q`
 Expected: FAIL with `RegistryError: registry file not found: .../registry/economics.yaml`
 
 - [ ] **Step 3: Write `dsi_command_center/registry/economics.yaml`**
@@ -1274,7 +1276,7 @@ verbatim in the wall's Assumptions panel.
 
 - [ ] **Step 6: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests -q`
 Expected: PASS, 18 tests (5 from Task 2, 7 from Task 3, 6 added here).
 
 - [ ] **Step 7: Commit**
@@ -1344,7 +1346,7 @@ def test_status_text_rejects_unknown_status():
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_status.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_status.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.core.status'`
 
 - [ ] **Step 3: Write `dsi_command_center/core/status.py`**
@@ -1383,7 +1385,7 @@ def status_text(status):
 
 - [ ] **Step 4: Run it to verify it passes**
 
-Run: `python -m pytest dsi_command_center/tests/test_status.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_status.py -q`
 Expected: PASS, 9 tests.
 
 - [ ] **Step 5: Write the failing corridor-graph test**
@@ -1533,7 +1535,7 @@ def test_unknown_scenario_id_is_ignored_rather_than_crashing_the_wall():
 
 - [ ] **Step 6: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_corridor_graph.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_corridor_graph.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.core.corridor_graph'`
 
 - [ ] **Step 7: Write `dsi_command_center/core/corridor_graph.py`**
@@ -1660,7 +1662,7 @@ def corridor_exposure(corridor, hazards, eo_signals, weights, eo_gain):
 
 - [ ] **Step 8: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_corridor_graph.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_corridor_graph.py -q`
 Expected: PASS, 13 tests.
 
 - [ ] **Step 9: Commit**
@@ -1798,7 +1800,7 @@ def test_disclaimer_is_the_exact_required_string():
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_value_at_risk.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_value_at_risk.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.core.value_at_risk'`
 
 - [ ] **Step 3: Write `dsi_command_center/core/value_at_risk.py`**
@@ -1917,12 +1919,12 @@ def format_range(range_tuple):
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_value_at_risk.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_value_at_risk.py -q`
 Expected: PASS, 18 tests.
 
 - [ ] **Step 5: Run the whole suite so far**
 
-Run: `python -m pytest geo_core dsi_command_center -q`
+Run: `venv/bin/python -m pytest geo_core dsi_command_center -q`
 Expected: PASS, no failures.
 
 - [ ] **Step 6: Commit**
@@ -2141,7 +2143,7 @@ def test_empty_eo_signals_and_no_hazards_is_a_fully_clear_board():
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_uc1.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_uc1.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.usecases'`
 
 - [ ] **Step 3: Create the package and write the scorer**
@@ -2248,7 +2250,7 @@ def score(registry, eo_signals, active_scenario_ids=()):
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_uc1.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_uc1.py -q`
 Expected: PASS, 11 tests.
 
 - [ ] **Step 5: Commit**
@@ -2381,7 +2383,7 @@ def test_score_of_no_sites_is_an_empty_but_valid_payload():
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_uc2.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_uc2.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.usecases.uc2_landuse_change'`
 
 - [ ] **Step 3: Write `dsi_command_center/usecases/uc2_landuse_change.py`**
@@ -2466,7 +2468,7 @@ def score(site_entries):
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_uc2.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_uc2.py -q`
 Expected: PASS, 9 tests.
 
 - [ ] **Step 5: Commit**
@@ -2596,7 +2598,7 @@ def test_score_of_no_ports_is_an_empty_but_valid_payload():
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_uc3.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_uc3.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.usecases.uc3_port_bottleneck'`
 
 - [ ] **Step 3: Write `dsi_command_center/usecases/uc3_port_bottleneck.py`**
@@ -2689,12 +2691,12 @@ def score(port_entries):
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_uc3.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_uc3.py -q`
 Expected: PASS, 9 tests.
 
 - [ ] **Step 5: Run the full suite**
 
-Run: `python -m pytest geo_core dsi_command_center -q`
+Run: `venv/bin/python -m pytest geo_core dsi_command_center -q`
 Expected: PASS, no failures.
 
 - [ ] **Step 6: Commit**
@@ -2820,7 +2822,7 @@ def test_default_date_ranges_are_bitemporal_and_ordered():
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_fetch_imagery.py -q`
+Run: `venv/bin/venv/bin/python -m pytest dsi_command_center/tests/test_fetch_imagery.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.pipeline'`
 
 - [ ] **Step 3: Move `geo_utils.py` into `geo_core`**
@@ -2889,10 +2891,10 @@ Remove any now-unused imports from `dsi_demo/download_dsi_data.py` (`numpy`, `ra
 
 - [ ] **Step 5: Verify both modules still import cleanly**
 
-Run: `python -c "import geo_core.s2_ingest, geo_core.geo_utils, dsi_demo.download_dsi_data; print('ok')"`
+Run: `venv/bin/python -c "import geo_core.s2_ingest, geo_core.geo_utils, dsi_demo.download_dsi_data; print('ok')"`
 Expected: `ok`
 
-Run: `python -m pytest geo_core dsi_demo -q`
+Run: `venv/bin/python -m pytest geo_core dsi_demo -q`
 Expected: PASS, same count as before.
 
 - [ ] **Step 6: Write `dsi_command_center/pipeline/fetch_imagery.py`**
@@ -3124,7 +3126,7 @@ def test_disturbance_classes_match_the_documented_proxy_set():
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_analyze_metrics.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_analyze_metrics.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.core.lulc'`
 
 - [ ] **Step 3: Write `dsi_command_center/core/lulc.py`**
@@ -3321,12 +3323,12 @@ def port_metrics(lulc_t0, lulc_t1, coastal_susceptibility, access_exposure):
 
 - [ ] **Step 5: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_analyze_metrics.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_analyze_metrics.py -q`
 Expected: PASS, 14 tests.
 
 - [ ] **Step 6: Smoke-check the analyzer imports without loading a model**
 
-Run: `python -c "from dsi_command_center.pipeline.analyze import CommandCenterAnalyzer; print('ok')"`
+Run: `venv/bin/python -c "from dsi_command_center.pipeline.analyze import CommandCenterAnalyzer; print('ok')"`
 Expected: `ok` — `terratorch` is imported lazily inside `_get_model`, so this must not download anything.
 
 - [ ] **Step 7: Commit**
@@ -3469,7 +3471,7 @@ def test_render_site_tiles_omits_kinds_whose_source_is_missing(tmp_path):
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_render_tiles.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_render_tiles.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.pipeline.render_tiles'`
 
 - [ ] **Step 3: Write `dsi_command_center/pipeline/render_tiles.py`**
@@ -3591,7 +3593,7 @@ def render_site_tiles(asset_id, arrays, tiles_dir):
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_render_tiles.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_render_tiles.py -q`
 Expected: PASS, 11 tests.
 
 - [ ] **Step 5: Commit**
@@ -3928,7 +3930,7 @@ def test_validate_rejects_an_unknown_status_value():
 
 - [ ] **Step 3: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_build_scenes.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_build_scenes.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.pipeline.build_scenes'`
 
 - [ ] **Step 4: Write `dsi_command_center/pipeline/build_scenes.py`**
@@ -4215,7 +4217,7 @@ def build(registry, baseline, tiles_by_site, built_at, variants=()):
 
 - [ ] **Step 6: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_build_scenes.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_build_scenes.py -q`
 Expected: PASS, 14 tests.
 
 - [ ] **Step 7: Commit**
@@ -4365,7 +4367,7 @@ def test_cli_runs_end_to_end_in_synthetic_mode(tmp_path):
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_build_golden.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_build_golden.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.pipeline.synthetic'`
 
 - [ ] **Step 3: Write `dsi_command_center/pipeline/synthetic.py`**
@@ -4603,20 +4605,20 @@ if __name__ == "__main__":
 
 - [ ] **Step 5: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_build_golden.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_build_golden.py -q`
 Expected: PASS, 12 tests.
 
 - [ ] **Step 6: Generate the committed demo artifact**
 
 ```bash
-python -m dsi_command_center.pipeline.build --synthetic --built-at "2026-07-27T06:00:00+07:00"
+venv/bin/python -m dsi_command_center.pipeline.build --synthetic --built-at "2026-07-27T06:00:00+07:00"
 ```
 
 Expected: `[build] wrote .../dsi_command_center/wall/data/wall.json` and a headline line reading `USD` followed by a range.
 
 - [ ] **Step 7: Run the whole suite**
 
-Run: `python -m pytest geo_core dsi_command_center -q`
+Run: `venv/bin/python -m pytest geo_core dsi_command_center -q`
 Expected: PASS, no failures.
 
 - [ ] **Step 8: Commit**
@@ -4677,7 +4679,7 @@ def test_locator_point_status_matches_the_tile_status_for_that_site():
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_build_scenes.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_build_scenes.py -q`
 Expected: FAIL with `KeyError: 'locator'`
 
 - [ ] **Step 3: Add the locator builder to `dsi_command_center/pipeline/build_scenes.py`**
@@ -4738,7 +4740,7 @@ Add `"locator"` to the scene's `required` array.
 
 - [ ] **Step 5: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_build_scenes.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_build_scenes.py -q`
 Expected: PASS, 17 tests.
 
 - [ ] **Step 6: Write `dsi_command_center/wall/tokens.css`**
@@ -6369,7 +6371,7 @@ Expected: an empty list — the staged copy must work with no repo around it.
 
 - [ ] **Step 7: Run the full test suite one final time**
 
-Run: `python -m pytest geo_core dsi_demo dsi_command_center -q`
+Run: `venv/bin/python -m pytest geo_core dsi_demo dsi_command_center -q`
 Expected: PASS, no failures. This includes the untouched `dsi_demo` suite, which is the guard on the `geo_core` refactor.
 
 - [ ] **Step 8: Commit**
