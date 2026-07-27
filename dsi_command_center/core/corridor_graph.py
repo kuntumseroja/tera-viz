@@ -66,6 +66,22 @@ def asset_exposure(asset, hazards):
     return {"score": score, "band": band, "hazard_types": hazard_types}
 
 
+def coastal_susceptibility_score(asset, hazards):
+    """Static flood-hazard susceptibility of one port's AOI, 0-100.
+
+    Feeds use case 3's `coastal_susceptibility` input (see `port_metrics` in
+    pipeline/analyze.py), replacing a hardcoded 55.0 with a real read of
+    hazard_susceptibility.geojson. Restricted to `hazard_type == "flood"`
+    specifically: a port's AOI can equally intersect a wildfire or seismic
+    band (see riau_haze, sulawesi_seismic), and neither implies anything
+    about coastal/flood exposure. Reuses `asset_exposure`'s worst-band
+    scoring, so this reacts to an activated flood scenario exactly like a
+    corridor's static susceptibility does in `corridor_exposure`.
+    """
+    flood_hazards = [h for h in hazards if h.hazard_type == "flood"]
+    return asset_exposure(asset, flood_hazards)["score"]
+
+
 def segment_exposure(segment, hazards):
     """Static hazard exposure of one corridor segment.
 

@@ -1,3 +1,5 @@
+import copy
+
 import jsonschema
 import pytest
 
@@ -47,6 +49,7 @@ UC1 = {
 UC2 = {
     "sites": [{"site_id": "mine_a", "name": "Mine A", "commodity": "coal",
                "changed_ha": 412.0, "growth_pct": 22.0, "excursion_pct": 4.0,
+               "excursion_note": "Boundary excursion caveat.",
                "stress_pct": 2.0, "review_priority": 71.0, "status": "high",
                "status_text": "High exposure", "var_usd": [4e8, 9e8],
                "var_label": "USD 0.4-0.9B"}],
@@ -229,6 +232,31 @@ def test_validate_rejects_a_tile_with_a_missing_img_key():
     """img must always be present -- null for missing imagery, never absent."""
     payload = _build()
     del payload["scenes"][1]["tiles"][0]["img"]
+    with pytest.raises(jsonschema.ValidationError):
+        build_scenes.validate(payload)
+
+
+def test_validate_rejects_a_watchlist_row_with_an_out_of_vocabulary_status():
+    """renderers.js reads row.status straight into a status__dot--<status>
+    CSS class name (wall/renderers.js). Renaming a field or shipping a status
+    outside the three-value vocabulary must fail validation loudly, not render
+    a blank row or an invisible dot."""
+    # build_scene_set carries uc1_result["corridors"] through by reference
+    # (not a copy), so a plain _build() call here would mutate the shared
+    # module-level UC1 fixture and bleed into later tests.
+    payload = copy.deepcopy(_build())
+    payload["scenes"][1]["corridors"][0]["status"] = "critical"
+    with pytest.raises(jsonschema.ValidationError):
+        build_scenes.validate(payload)
+
+
+def test_validate_rejects_a_watchlist_row_missing_the_fields_the_wall_reads():
+    """wall/renderers.js's watchlist rail reads row.name, row.status_text, and
+    row.var_label off every corridor/site/port entry -- the bare {"type":
+    "array"} schema used to let any of those go missing without a validation
+    error."""
+    payload = copy.deepcopy(_build())
+    del payload["scenes"][2]["sites"][0]["var_label"]
     with pytest.raises(jsonschema.ValidationError):
         build_scenes.validate(payload)
 

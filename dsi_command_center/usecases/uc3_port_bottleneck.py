@@ -4,12 +4,21 @@ Two of the three components carry a caveat in the payload that reaches the
 wall, because neither is what its name might suggest. `yard_change_pct` is an
 AREA PROXY: Sentinel-2 at 10 m cannot resolve individual vessels, trucks, or
 stockpile piles, so what it measures is how much of the port's yard footprint
-changed, not a count of anything. `access_exposure` is not derived from
-imagery at all -- it is a scalar supplied by the caller (see `port_metrics` in
-pipeline/analyze.py), so presenting it as a measured queue length or a
-detected vehicle footprint would be fabricated provenance, not a caveat away
-from the truth. Coastal flooding is not a proxy -- open water on a port apron
-is directly visible at 10 m -- so it carries no such note.
+changed, not a count of anything. `access_exposure` currently has no
+measurement source at all -- there is no vehicle, queue, or approach-corridor
+detection anywhere in this pipeline (see `port_metrics` in
+pipeline/analyze.py) -- so it is absent (`None`) rather than a fabricated
+scalar, is dropped from the weighted composite, and its caveat says so
+plainly rather than presenting it as a measured queue length or a detected
+vehicle footprint. Coastal flooding is not a proxy -- open water on a port
+apron is directly visible at 10 m -- so it carries no such note.
+
+An absent component's weight is not simply zeroed: that would make "high"
+mathematically unreachable for a port maxed out on the components that ARE
+measured. Instead the remaining weights are renormalised over what's left,
+the same active-weight pattern `geo_core.composite_score.compute_composite_risk`
+uses when a caller drops a component. A component that WAS measured, even at
+a genuine 0.0, is never dropped -- it still counts at its full weight.
 """
 from dsi_command_center.core.status import status_for, status_text
 from dsi_command_center.core.value_at_risk import (
@@ -22,9 +31,12 @@ YARD_CHANGE_NOTE = (
     "change percentage, not a vessel count."
 )
 QUEUE_NOTE = (
-    "Access-corridor exposure score, supplied per port rather than derived "
-    "from vehicle or queue detection. Not a truck count or a measured queue "
-    "length."
+    "Access-corridor exposure. Not derived from vehicle or queue detection "
+    "-- there is no such model anywhere in this pipeline. When unavailable "
+    "(the case for every port in this build) it is excluded from the "
+    "bottleneck composite (the remaining components are reweighted to still "
+    "sum to full weight) rather than scored as a measured, clear queue. Not "
+    "a truck count or a measured queue length."
 )
 
 COMPONENT_KEYS = {
@@ -39,12 +51,27 @@ def _clamp(value):
 
 
 def bottleneck_score(metrics, weights):
-    """Weighted 0-100 fusion of yard change, coastal flooding, and access."""
-    total = sum(
-        weights[name] * _clamp(metrics.get(key, 0.0))
-        for name, key in COMPONENT_KEYS.items()
-    )
-    return round(_clamp(total), 1)
+    """Weighted 0-100 fusion of whichever bottleneck components are present.
+
+    A component is ABSENT when its metric value is `None` (currently always
+    true for `access_exposure` -- see the module docstring) and is dropped
+    from the sum, with the remaining weights renormalised over what's left. A
+    component that was measured, even at a genuine 0.0, is always included at
+    its full weight.
+    """
+    active_weight = 0.0
+    total = 0.0
+    for name, key in COMPONENT_KEYS.items():
+        value = metrics.get(key)
+        if value is None:
+            continue
+        weight = weights[name]
+        active_weight += weight
+        total += weight * _clamp(value)
+
+    if active_weight <= 0:
+        return 0.0
+    return round(_clamp(total / active_weight), 1)
 
 
 def score_port(asset, metrics, economics):
@@ -68,7 +95,12 @@ def score_port(asset, metrics, economics):
         "yard_change_pct": round(_clamp(metrics.get("yard_change_pct", 0.0)), 1),
         "yard_change_note": YARD_CHANGE_NOTE,
         "coastal_flood_pct": round(_clamp(metrics.get("coastal_flood_pct", 0.0)), 1),
-        "access_exposure": round(_clamp(metrics.get("access_exposure", 0.0)), 1),
+        # 0.0 when access_exposure is None means "excluded from the
+        # bottleneck composite, not measured" -- see QUEUE_NOTE, always
+        # attached alongside so the figure is never read as a measured,
+        # clear queue.
+        "access_exposure": (0.0 if metrics.get("access_exposure") is None
+                            else round(_clamp(metrics.get("access_exposure")), 1)),
         "queue_note": QUEUE_NOTE,
         "days_to_clear": round((float(days_lo) + float(days_hi)) / 2, 1),
         "var_usd": [var[0], var[1]],

@@ -107,7 +107,15 @@ def _fraction_pct(mask):
 
 
 def site_change_metrics(lulc_t0, lulc_t1, boundary_mask=None):
-    """Extract the four use case 2 components from a classified date pair."""
+    """Extract the four use case 2 components from a classified date pair.
+
+    `excursion_pct` is `None`, not `0.0`, when `boundary_mask` is `None` --
+    that is this function's signal that the component is ABSENT (no licensed
+    boundary polygon was supplied to measure against), not that excursion was
+    MEASURED at zero. `usecases.uc2_landuse_change.review_priority` reads
+    that `None` and drops the component from the weighted composite instead
+    of treating a missing measurement as a clean bill of health.
+    """
     growth = compute_footprint_growth(
         lulc_t0, lulc_t1, PIXEL_AREA_HA, DISTURBANCE_CLASSES)
     new_mask = growth["new_disturbance_mask"]
@@ -116,7 +124,7 @@ def site_change_metrics(lulc_t0, lulc_t1, boundary_mask=None):
     pressure_mean = round(float(pressure.mean()), 1)
 
     if boundary_mask is None:
-        excursion_pct = 0.0
+        excursion_pct = None
     else:
         excursion_pct = compute_boundary_excursion(
             new_mask, boundary_mask, PIXEL_AREA_HA)["outside_pct"]
@@ -152,6 +160,13 @@ def port_metrics(lulc_t0, lulc_t1, coastal_susceptibility, access_exposure):
     vessel count. `coastal_flood_pct` fuses observed water with the registry's
     coastal susceptibility band, so a dry port in a high-susceptibility zone
     still registers, and an observed flood dominates regardless of band.
+
+    `access_exposure` is `None`, not a fabricated scalar, when no
+    access-corridor exposure measurement exists for this build -- there is
+    currently no vehicle, queue, or approach-corridor detection anywhere in
+    this pipeline. `usecases.uc3_port_bottleneck.bottleneck_score` reads that
+    `None` and drops the component from the weighted composite instead of
+    treating an unmeasured corridor as a clear one.
     """
     growth = compute_footprint_growth(
         lulc_t0, lulc_t1, PIXEL_AREA_HA, DISTURBANCE_CLASSES)
@@ -164,5 +179,6 @@ def port_metrics(lulc_t0, lulc_t1, coastal_susceptibility, access_exposure):
     return {
         "yard_change_pct": round(yard_change_pct, 1),
         "coastal_flood_pct": round(coastal_flood_pct, 1),
-        "access_exposure": round(float(access_exposure), 1),
+        "access_exposure": (None if access_exposure is None
+                            else round(float(access_exposure), 1)),
     }

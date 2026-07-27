@@ -98,10 +98,14 @@ def test_change_outside_the_boundary_is_reported_as_excursion():
 
 
 def test_no_boundary_supplied_means_no_excursion_claim():
-    """Absent a licensed boundary, the scorer must not invent a violation."""
+    """Absent a licensed boundary, the scorer must not invent a violation --
+    and must not silently report a measured zero either. `None` signals
+    ABSENT, distinct from an actual zero excursion, so
+    uc2.review_priority can drop the component instead of scoring it as if
+    it had been checked and found clean."""
     t0 = _uniform(TREES_CLASS)
     t1 = _with_patch(TREES_CLASS, 8, rows=5, cols=SIZE)
-    assert site_change_metrics(t0, t1, None)["excursion_pct"] == 0.0
+    assert site_change_metrics(t0, t1, None)["excursion_pct"] is None
 
 
 def test_flooded_vegetation_appearing_raises_the_stress_signal():
@@ -148,6 +152,18 @@ def test_flooded_port_scores_higher_than_a_dry_one():
     dry = port_metrics(t0, dry_t1, coastal_susceptibility=55.0, access_exposure=0.0)
     wet = port_metrics(t0, wet_t1, coastal_susceptibility=55.0, access_exposure=0.0)
     assert wet["coastal_flood_pct"] > dry["coastal_flood_pct"]
+
+
+def test_port_metrics_reports_access_exposure_as_absent_when_none_is_supplied():
+    """No access-corridor exposure measurement exists anywhere in this
+    pipeline yet. `port_metrics` must pass that absence through as `None`,
+    not silently fabricate a zero, so uc3.bottleneck_score can drop the
+    component from the composite instead of scoring an unmeasured corridor
+    as a clear one."""
+    t0 = _uniform(TREES_CLASS)
+    t1 = _with_patch(TREES_CLASS, 8, rows=2, cols=SIZE)
+    metrics = port_metrics(t0, t1, coastal_susceptibility=55.0, access_exposure=None)
+    assert metrics["access_exposure"] is None
 
 
 def test_disturbance_classes_match_the_documented_proxy_set():

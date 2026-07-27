@@ -6,8 +6,9 @@ import pytest
 from dsi_command_center.core.registry import load_registry
 from dsi_command_center.pipeline import build, build_scenes, synthetic
 
-REGISTRY_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "registry")
+PACKAGE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REGISTRY_DIR = os.path.join(PACKAGE_ROOT, "registry")
+COMMITTED_WALL_JSON = os.path.join(PACKAGE_ROOT, "wall", "data", "wall.json")
 BUILT_AT = "2026-07-27T06:00:00+07:00"
 
 
@@ -117,6 +118,27 @@ def test_variant_scenes_reference_the_same_tiles_as_the_baseline(tmp_path):
     for variant in payload["variants"]:
         variant_imgs = {t["img"] for s in variant["scenes"] for t in s["tiles"]}
         assert variant_imgs == baseline_imgs
+
+
+def test_rebuild_matches_the_committed_wall_json(tmp_path):
+    """test_the_build_is_reproducible only proves two fresh builds agree with
+    each other -- it never checks either one against wall/data/wall.json, the
+    file the deployed wall actually serves. Change a weight, a component, or
+    the synthetic seed and that test stays green while the shipped artifact
+    silently stops matching the code that produced it. This test closes that
+    gap by rebuilding with the committed build's own --built-at and diffing
+    the result against the committed file."""
+    rebuilt = _run(tmp_path)
+    with open(COMMITTED_WALL_JSON) as fh:
+        committed = json.load(fh)
+
+    assert rebuilt == committed, (
+        "the rebuilt payload no longer matches the committed "
+        f"{COMMITTED_WALL_JSON}. If this change to the scorer, registry, or "
+        "synthetic data is intentional, regenerate and commit the artifact:\n"
+        "  venv/bin/python -m dsi_command_center.pipeline.build --synthetic "
+        f'--built-at "{BUILT_AT}"'
+    )
 
 
 def test_cli_runs_end_to_end_in_synthetic_mode(tmp_path):

@@ -49,6 +49,16 @@
         "metrics": {"type": "object"}
       }
     },
+    "watchlist_row": {
+      "type": "object",
+      "required": ["name", "status", "status_text", "var_label"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "status": {"enum": ["high", "medium", "clear"]},
+        "status_text": {"type": "string", "minLength": 1},
+        "var_label": {"type": "string", "minLength": 1}
+      }
+    },
     "locator_point": {
       "type": "object",
       "required": ["site_id", "lon", "lat", "status"],
@@ -109,9 +119,9 @@
         "var_label": {"type": "string", "minLength": 1},
         "locator": {"$ref": "#/definitions/locator"},
         "panels": {"type": "array", "items": {"$ref": "#/definitions/panel"}},
-        "corridors": {"type": "array"},
-        "sites": {"type": "array"},
-        "ports": {"type": "array"}
+        "corridors": {"type": "array", "items": {"$ref": "#/definitions/watchlist_row"}},
+        "sites": {"type": "array", "items": {"$ref": "#/definitions/watchlist_row"}},
+        "ports": {"type": "array", "items": {"$ref": "#/definitions/watchlist_row"}}
       }
     },
     "scenario_ref": {

@@ -162,6 +162,10 @@ def _uc2_tiles(uc2_result, tiles_by_site):
     """Four kinds per site -- optical before, optical after, SAR, change."""
     tiles = []
     for site in uc2_result["sites"]:
+        metrics = {"review_priority": site["review_priority"],
+                   "growth_pct": site["growth_pct"],
+                   "excursion_pct": site["excursion_pct"],
+                   "excursion_note": site["excursion_note"]}
         for kind, label_suffix in (
             ("optical_before", "optical before"),
             ("optical_after", "optical after"),
@@ -171,10 +175,7 @@ def _uc2_tiles(uc2_result, tiles_by_site):
             tiles.append(_tile(
                 site["site_id"], f"{site['name']} - {label_suffix}",
                 site["status"], site["status_text"], tiles_by_site, kind,
-                f"{site['changed_ha']} ha changed",
-                {"review_priority": site["review_priority"],
-                 "growth_pct": site["growth_pct"],
-                 "excursion_pct": site["excursion_pct"]},
+                f"{site['changed_ha']} ha changed", metrics,
             ))
     return tiles
 
@@ -229,9 +230,11 @@ def _overview_scene(uc1_result, uc2_result, uc3_result, uc1_tiles, uc2_tiles,
 def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site):
     """The four scenes and their combined headline for one scenario state.
 
-    Called once for the baseline and once per scenario variant. Only use case
-    1 differs between them -- hazards drive corridor exposure, and nothing
-    else reads the hazard layer -- so callers reuse the same uc2/uc3 results.
+    Called once for the baseline and once per scenario variant. Use cases 1
+    and 3 both read the hazard layer (corridor exposure and a port's coastal
+    susceptibility respectively), so callers pass a freshly-scored
+    `uc3_result` per scenario; use case 2 has no hazard dependency, so
+    callers reuse the same `uc2_result` across every call.
 
     Use case 1's tile *grid* is capped at eight (screen space, not data): the
     full, uncapped list still backs the locator pins and the registry-wide

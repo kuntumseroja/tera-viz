@@ -100,13 +100,37 @@ def synthetic_site_arrays(asset_id):
     lulc_t0[:40, :] = WATER_CLASS
     lulc_t0[rng.rand(TILE_SIZE, TILE_SIZE) < 0.12] = 5  # scattered crops
 
+    # An existing pit, yard, or cleared patch, so baseline_disturbed_ha is
+    # never zero. Without this, every site's t0 land cover is water/trees/
+    # crops only, compute_footprint_growth's baseline_ha is 0 for all twelve
+    # sites, and it falls back to its "no baseline" sentinel of growth_pct =
+    # 100.0 -- a constant, not a measurement. Sized (comparable to the new
+    # clearing below, not a token few pixels) and placed per site, seeded
+    # from the asset id like everything else here, so growth_pct becomes a
+    # genuine site-varying ratio instead of a universal ceiling.
+    #
+    # Confined to the left half of the tile while the new clearing below is
+    # confined to the right half: two independently-sized random rectangles
+    # would otherwise sometimes land on top of each other, and a new clearing
+    # that lands entirely inside the existing patch reports zero growth --
+    # not wrong, but it would make several of the twelve sites zero for no
+    # reason a reader could see. The column split guarantees every site gets
+    # a genuine, nonzero, site-varying ratio.
+    existing_h = 20 + rng.randint(0, 70)
+    existing_w = 20 + rng.randint(0, 70)
+    existing_top = 40 + rng.randint(0, TILE_SIZE - existing_h - 40)
+    existing_left = rng.randint(0, TILE_SIZE // 2 - existing_w)
+    lulc_t0[existing_top:existing_top + existing_h,
+            existing_left:existing_left + existing_w] = sorted(DISTURBANCE_CLASSES)[-1]
+
     lulc_t1 = lulc_t0.copy()
 
-    # A rectangular clearing whose size and position vary by site.
+    # A rectangular clearing whose size and position vary by site, confined
+    # to the right half of the tile (see the existing-patch comment above).
     height = 20 + rng.randint(0, 70)
     width = 20 + rng.randint(0, 70)
     top = 40 + rng.randint(0, TILE_SIZE - height - 40)
-    left = rng.randint(0, TILE_SIZE - width)
+    left = TILE_SIZE // 2 + rng.randint(0, TILE_SIZE // 2 - width)
     lulc_t1[top:top + height, left:left + width] = sorted(DISTURBANCE_CLASSES)[-1]
 
     # Occasional flooding, deterministic per site.

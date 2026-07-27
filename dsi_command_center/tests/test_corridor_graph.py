@@ -2,7 +2,7 @@ import pytest
 
 from dsi_command_center.core.corridor_graph import (
     BAND_SCORE, active_hazards, apply_eo_modulation, asset_exposure,
-    corridor_exposure, segment_exposure,
+    coastal_susceptibility_score, corridor_exposure, segment_exposure,
 )
 from dsi_command_center.core.models import (
     Asset, Corridor, HazardBand, Scenario, Segment,
@@ -137,6 +137,40 @@ def test_active_scenario_is_appended_as_an_extra_hazard_band():
 def test_unknown_scenario_id_is_ignored_rather_than_crashing_the_wall():
     baseline = [_hazard()]
     assert active_hazards(baseline, {}, ["does_not_exist"]) == baseline
+
+
+def test_coastal_susceptibility_reads_the_flood_band_the_port_sits_in():
+    port = _asset("port_a")
+    assert coastal_susceptibility_score(port, [_hazard(band="medium")]) == BAND_SCORE["medium"]
+
+
+def test_coastal_susceptibility_ignores_non_flood_hazards():
+    """A port's AOI can intersect a wildfire or seismic band (riau_haze,
+    sulawesi_seismic in the real registry) without that implying anything
+    about coastal/flood exposure."""
+    port = _asset("port_a")
+    hazards = [_hazard(hazard_type="seismic", band="high"),
+               _hazard(hazard_type="wildfire", band="high")]
+    assert coastal_susceptibility_score(port, hazards) == 0.0
+
+
+def test_coastal_susceptibility_reacts_to_an_activated_flood_scenario():
+    """Activating a flood scenario over a port must be able to raise its
+    coastal susceptibility above the static baseline band -- the same way an
+    activated scenario raises a corridor's exposure."""
+    port = _asset("port_a")
+    baseline = [_hazard(band="medium")]
+    scenarios = {"s1": Scenario(id="s1", name="S1", hazard_type="flood", band="high",
+                                window="", geometry=_box(99.5, -0.5, 100.5, 0.5))}
+    escalated = active_hazards(baseline, scenarios, ["s1"])
+
+    assert coastal_susceptibility_score(port, baseline) == BAND_SCORE["medium"]
+    assert coastal_susceptibility_score(port, escalated) == BAND_SCORE["high"]
+
+
+def test_coastal_susceptibility_is_zero_outside_every_flood_band():
+    port = _asset("port_a", lon=130.0, lat=-8.0)
+    assert coastal_susceptibility_score(port, [_hazard(band="high")]) == 0.0
 
 
 def test_corridor_score_float_noise_is_rounded_to_two_decimals():

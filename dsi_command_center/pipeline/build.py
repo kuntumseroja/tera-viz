@@ -15,6 +15,9 @@ import sys
 
 import numpy as np
 
+from dsi_command_center.core.corridor_graph import (
+    active_hazards, coastal_susceptibility_score,
+)
 from dsi_command_center.core.registry import load_registry
 from dsi_command_center.pipeline import build_scenes, fetch_imagery, render_tiles
 from dsi_command_center.pipeline.analyze import (
@@ -57,9 +60,20 @@ def _load_real_arrays(asset, paths, analyzer):
 
 # Registry AOIs are 2.4 km squares matched to the tile footprint, so no change
 # can fall outside one. Passing None rather than an all-True mask keeps that
-# honest: the scorer reports no excursion claim rather than a computed zero.
-# Supply real concession polygons here to make the metric meaningful.
+# honest: site_change_metrics reports excursion_pct as None (absent), and
+# uc2.review_priority drops it from the weighted composite and renormalises
+# the remaining weights, rather than pinning it to a computed zero that would
+# make "high" mathematically unreachable. Supply real concession polygons
+# here to make the metric measurable.
 BOUNDARY_MASK = None
+
+# There is no vehicle, queue, or approach-corridor detection anywhere in this
+# pipeline. Passing None rather than a plausible-looking scalar keeps that
+# honest: port_metrics reports access_exposure as None (absent), and
+# uc3.bottleneck_score drops it from the weighted composite and renormalises
+# the remaining weights. Supply a real access-exposure measurement here to
+# make the component measurable.
+ACCESS_EXPOSURE = None
 
 
 def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
@@ -81,7 +95,7 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
     tiles_by_site = {}
     eo_signals_by_asset = {}
     uc2_entries = []
-    uc3_entries = []
+    port_lulc_by_asset = {}
 
     for asset in registry.assets.values():
         if synthetic:
@@ -98,11 +112,10 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
             eo_signals_by_asset[asset.id] = eo_signal_for_site(lulc_t1)
 
             if asset.asset_type == "port":
-                uc3_entries.append(uc3.score_port(
-                    asset,
-                    port_metrics(lulc_t0, lulc_t1,
-                                 coastal_susceptibility=55.0, access_exposure=0.0),
-                    registry.economics))
+                # Deferred to uc3_result_for below: coastal_susceptibility
+                # depends on which scenario (if any) is active, so a port
+                # can't be scored until we know that.
+                port_lulc_by_asset[asset.id] = (lulc_t0, lulc_t1)
             else:
                 uc2_entries.append(uc2.score_site(asset, metrics, registry.economics))
 
@@ -119,16 +132,35 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
         eo_signals[corridor.id] = max(signals) if signals else 0.0
 
     uc2_result = uc2.score(uc2_entries)
-    uc3_result = uc3.score(uc3_entries)
+
+    def uc3_result_for(scenario_ids):
+        """Score every port against the hazard picture active_scenario_ids
+        implies. Cheap (array boolean ops on tiles already classified above,
+        no model inference), so unlike use case 1's neighbours it is safe to
+        recompute once per scenario rather than sharing one result across
+        every variant."""
+        hazards = active_hazards(registry.hazards, registry.scenarios, scenario_ids)
+        entries = []
+        for asset_id, (lulc_t0, lulc_t1) in port_lulc_by_asset.items():
+            asset = registry.assets[asset_id]
+            susceptibility = coastal_susceptibility_score(asset, hazards)
+            metrics = port_metrics(
+                lulc_t0, lulc_t1,
+                coastal_susceptibility=susceptibility,
+                access_exposure=ACCESS_EXPOSURE,
+            )
+            entries.append(uc3.score_port(asset, metrics, registry.economics))
+        return uc3.score(entries)
 
     def scene_set_for(scenario_ids):
         return build_scenes.build_scene_set(
             registry, uc1.score(registry, eo_signals, scenario_ids),
-            uc2_result, uc3_result, tiles_by_site)
+            uc2_result, uc3_result_for(scenario_ids), tiles_by_site)
 
     # Every scenario ships in the payload so the wall can switch between them
-    # instantly. Only use case 1 reads the hazard layer, so a variant costs one
-    # cheap re-score -- the expensive TerraMind pass above is shared by all.
+    # instantly. Use cases 1 and 3 both read the hazard layer and are rescored
+    # per scenario; use case 2 has no hazard dependency and is shared, exactly
+    # like the expensive TerraMind pass above.
     baseline = scene_set_for(())
     variants = [(scenario, scene_set_for([scenario.id]))
                 for scenario in registry.scenarios.values()]

@@ -32,6 +32,16 @@ def _metrics(growth_pct=0.0, growth_ha=0.0, pressure_mean=0.0,
             "stress_pct": stress_pct}
 
 
+def _metrics_no_excursion(growth_pct=0.0, growth_ha=0.0, pressure_mean=0.0,
+                          stress_pct=0.0):
+    """Same shape as `_metrics`, but excursion_pct is ABSENT (None) rather
+    than measured at zero -- e.g. no licensed boundary polygon was supplied
+    for this site (see BOUNDARY_MASK in pipeline/build.py)."""
+    return {"growth_pct": growth_pct, "growth_ha": growth_ha,
+            "pressure_mean": pressure_mean, "excursion_pct": None,
+            "stress_pct": stress_pct}
+
+
 def test_a_site_with_no_change_scores_zero_priority():
     assert uc2.review_priority(_metrics(), WEIGHTS) == 0.0
 
@@ -100,6 +110,48 @@ def test_score_of_no_sites_is_an_empty_but_valid_payload():
     assert result["total_changed_ha"] == 0.0
     assert result["sites_for_review"] == 0
     assert result["var_usd"] == [0.0, 0.0]
+
+
+def test_an_absent_component_is_dropped_and_the_rest_reweighted():
+    """excursion_pct absent (no boundary polygon) must not behave like a
+    hardcoded zero pinned at 0.3 of the composite -- it must be excluded, and
+    the other three weights (0.4 + 0.2 + 0.1 = 0.7) renormalised to sum to
+    1.0 over what's left."""
+    metrics = _metrics_no_excursion(growth_pct=100.0, pressure_mean=100.0,
+                                    stress_pct=100.0)
+    assert uc2.review_priority(metrics, WEIGHTS) == pytest.approx(100.0)
+
+
+def test_a_measured_zero_still_counts_unlike_an_absent_component():
+    """Distinguish 'absent' from 'measured zero': a genuine 0.0 excursion
+    must still pull the composite down by its full 0.3 weight, unlike an
+    absent (None) excursion, which is dropped and renormalised away."""
+    maxed_elsewhere = dict(growth_pct=100.0, pressure_mean=100.0, stress_pct=100.0)
+    absent = uc2.review_priority(_metrics_no_excursion(**maxed_elsewhere), WEIGHTS)
+    measured_zero = uc2.review_priority(_metrics(excursion_pct=0.0, **maxed_elsewhere),
+                                        WEIGHTS)
+    assert absent > measured_zero
+    assert measured_zero == pytest.approx(70.0)  # 0.4+0.2+0.1 of 100, 0.3 of 0
+
+
+def test_a_site_maxed_on_every_available_component_reaches_high_status():
+    """With excursion absent (the state of every site in this build today,
+    since no licensed boundary polygon exists), a site maxed on growth,
+    pressure, and stress must still be able to reach 'high' -- the
+    renormalised composite, not a structural 70-point ceiling."""
+    metrics = _metrics_no_excursion(growth_pct=100.0, growth_ha=500.0,
+                                    pressure_mean=100.0, stress_pct=100.0)
+    entry = uc2.score_site(_asset(), metrics, ECONOMICS)
+    assert entry["review_priority"] == pytest.approx(100.0)
+    assert entry["status"] == "high"
+    assert entry["status_text"] == "High exposure"
+
+
+def test_score_site_reports_excursion_as_zero_and_notes_it_when_absent():
+    entry = uc2.score_site(_asset(), _metrics_no_excursion(), ECONOMICS)
+    assert entry["excursion_pct"] == 0.0
+    assert "excursion_note" in entry
+    assert "licensed boundary polygon" in entry["excursion_note"]
 
 
 def test_ranking_breaks_ties_on_site_id_regardless_of_input_order():

@@ -5,8 +5,19 @@ on:
     branches:
       - main
     paths:
-      - 'dsi_command_center/wall/**'
+      # dsi_command_center/** covers the whole pipeline (core/, usecases/,
+      # pipeline/, registry/), not just wall/ -- a scorer or registry change
+      # can silently stop matching the committed wall.json artifact, and the
+      # test job must run to catch that (see test_build_golden.py's
+      # test_rebuild_matches_the_committed_wall_json). geo_core/** is included
+      # because the scorer's composite-risk and change-detection helpers live
+      # there. The workflow file itself is included so a change to these
+      # triggers is exercised immediately rather than on the next unrelated
+      # push.
+      - 'dsi_command_center/**'
+      - 'geo_core/**'
       - 'deploy/hf-spaces-dsi-cc/**'
+      - '.github/workflows/deploy-hf-spaces-dsi-cc.yml'
   workflow_dispatch:
 
 jobs:
