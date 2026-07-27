@@ -65,7 +65,9 @@ def score(registry, eo_signals, active_scenario_ids=()):
             "var_label": format_range(var),
         })
 
-    corridor_entries.sort(key=lambda entry: entry["score"], reverse=True)
+    # Worst-first, with corridor id as a deterministic tiebreak: ties must not
+    # rank in whatever order the registry happened to iterate them.
+    corridor_entries.sort(key=lambda entry: (-entry["score"], entry["id"]))
 
     by_commodity = {}
     for entry in corridor_entries:

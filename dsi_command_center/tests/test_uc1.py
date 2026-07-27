@@ -53,6 +53,10 @@ EXPOSED = _asset("exposed_mine", 100.0, 0.0)
 SAFE = _asset("safe_mine", 130.0, -8.0)
 FLOOD = HazardBand(hazard_type="flood", band="high",
                    geometry=_box(99.0, -1.0, 101.0, 1.0))
+LOW_FLOOD = HazardBand(hazard_type="flood", band="low",
+                       geometry=_box(99.0, -1.0, 101.0, 1.0))
+MEDIUM_FLOOD = HazardBand(hazard_type="flood", band="medium",
+                          geometry=_box(99.0, -1.0, 101.0, 1.0))
 
 
 def test_corridors_are_ranked_worst_first():
@@ -94,6 +98,24 @@ def test_clear_corridor_contributes_no_value_at_risk():
     assert result["corridors"][0]["var_usd"] == [0.0, 0.0]
 
 
+def test_clear_status_with_low_band_hazard_still_carries_value_at_risk():
+    """'Clear' means no elevated concern, not zero exposure. A corridor that
+    intersects only a low-band hazard scores below MEDIUM_THRESHOLD and
+    displays as 'clear', but BAND_FOR_STATUS still maps 'clear' to the 'low'
+    disruption band, so var_usd must still be nonzero. If BAND_FOR_STATUS
+    were ever "simplified" to zero out 'clear', only a test like this one
+    -- with an actual low-band hazard in play -- would catch it; the
+    no-hazard case above would not, since it short-circuits before the band
+    mapping is ever consulted."""
+    registry = _registry([LOW_FLOOD],
+                         [_corridor("r", ["exposed_mine"], [[99.9, 0.0], [100.1, 0.0]])],
+                         [EXPOSED])
+    entry = uc1.score(registry, eo_signals={})["corridors"][0]
+    print(f"finding2 fixture: status={entry['status']!r} var_usd={entry['var_usd']!r}")
+    assert entry["status"] == "clear"
+    assert entry["var_usd"][1] > 0
+
+
 def test_total_var_is_the_sum_of_corridor_vars():
     registry = _registry(
         [FLOOD],
@@ -119,6 +141,22 @@ def test_exposure_by_commodity_groups_and_takes_the_worst():
     by_commodity = uc1.score(registry, eo_signals={})["exposure_by_commodity"]
     assert by_commodity["coal"]["status"] == "high"
     assert by_commodity["cpo"]["status"] == "clear"
+
+
+def test_exposure_by_commodity_takes_the_worst_of_two_same_commodity_corridors():
+    """An average would hide a single critical route behind a healthy
+    sibling: (85 + 0) / 2 = 42.5 would read as 'medium', masking the fact
+    that one of the two coal corridors is genuinely at high exposure. Two
+    coal corridors of differing severity -- one high, one clear -- must
+    report the worse one, not a blended figure."""
+    registry = _registry(
+        [FLOOD],
+        [_corridor("coal_hot", ["exposed_mine"], [[99.9, 0.0], [100.1, 0.0]]),
+         _corridor("coal_clear", ["safe_mine"], [[130.0, -8.0], [131.0, -8.0]])],
+        [EXPOSED, SAFE])
+
+    by_commodity = uc1.score(registry, eo_signals={})["exposure_by_commodity"]
+    assert by_commodity["coal"]["status"] == "high"
 
 
 def test_alerts_are_generated_only_for_non_clear_corridors():
@@ -161,6 +199,25 @@ def test_eo_signal_raises_value_at_risk_without_any_hazard_change():
     assert with_signal["var_usd"][1] > without["var_usd"][1]
 
 
+def test_eo_signal_escalates_status_band_from_medium_to_high():
+    """The EO signal is what makes this use case react to imagery rather
+    than being a static GIS overlay, so escalating a status band -- not
+    merely nudging the dollar figure within the same band -- is the
+    behaviour that matters. The fixture sits in the 'medium' band on
+    hazard alone (a medium-band flood scores 55, between MEDIUM_THRESHOLD
+    and HIGH_THRESHOLD) and the EO signal must push it into 'high'."""
+    registry = _registry([MEDIUM_FLOOD],
+                         [_corridor("r", ["exposed_mine"], [[99.9, 0.0], [100.1, 0.0]])],
+                         [EXPOSED])
+
+    without = uc1.score(registry, eo_signals={})
+    with_signal = uc1.score(registry, eo_signals={"r": 100.0})
+
+    assert without["corridors"][0]["status"] == "medium"
+    assert with_signal["corridors"][0]["status"] == "high"
+    assert with_signal["corridors"][0]["score"] > without["corridors"][0]["score"]
+
+
 def test_mean_disruption_days_averages_across_corridors():
     registry = _registry(
         [FLOOD],
@@ -182,3 +239,49 @@ def test_empty_eo_signals_and_no_hazards_is_a_fully_clear_board():
     assert result["alerts"] == []
     assert result["assets_in_hazard"] == 0
     assert result["mean_disruption_days"] == 0.0
+
+
+def test_ranking_breaks_ties_on_corridor_id_regardless_of_registry_order():
+    """Two corridors with identical scores must rank in a fixed order --
+    id ascending -- regardless of what order the registry happens to iterate
+    them in. On a wall, "worst first" must not depend on upstream registry
+    construction order; only the score and, as a tiebreak, the corridor id
+    may determine display order."""
+    registry_forward = _registry([], [
+        _corridor("zebra_route", ["safe_mine"], [[130.0, -8.0], [131.0, -8.0]]),
+        _corridor("alpha_route", ["safe_mine"], [[130.0, -8.0], [131.0, -8.0]]),
+    ], [SAFE])
+    registry_reversed = _registry([], [
+        _corridor("alpha_route", ["safe_mine"], [[130.0, -8.0], [131.0, -8.0]]),
+        _corridor("zebra_route", ["safe_mine"], [[130.0, -8.0], [131.0, -8.0]]),
+    ], [SAFE])
+
+    result_forward = uc1.score(registry_forward, eo_signals={})
+    result_reversed = uc1.score(registry_reversed, eo_signals={})
+
+    assert [c["id"] for c in result_forward["corridors"]] == ["alpha_route", "zebra_route"]
+    assert [c["id"] for c in result_reversed["corridors"]] == ["alpha_route", "zebra_route"]
+
+
+def test_registry_with_no_corridors_returns_a_zeroed_scene_without_error():
+    """An empty registry is a legitimate boot state (e.g. before any
+    corridors have loaded) and must render a zeroed, alert-free scene
+    rather than raising."""
+    registry = _registry([], [], [])
+    result = uc1.score(registry, eo_signals={})
+    assert result["var_usd"] == [0.0, 0.0]
+    assert result["mean_disruption_days"] == 0.0
+    assert result["alerts"] == []
+    assert result["corridors"] == []
+
+
+def test_eo_signal_for_unknown_corridor_id_is_silently_ignored():
+    """An eo_signals dict may name a corridor id that no longer exists (a
+    stale pipeline output referencing a decommissioned route, say); it must
+    be silently ignored rather than affecting the result."""
+    registry = _registry([FLOOD],
+                         [_corridor("r", ["exposed_mine"], [[99.9, 0.0], [100.1, 0.0]])],
+                         [EXPOSED])
+    without = uc1.score(registry, eo_signals={})
+    with_unknown_id = uc1.score(registry, eo_signals={"does_not_exist": 100.0})
+    assert with_unknown_id == without
