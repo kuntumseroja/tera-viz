@@ -1,0 +1,69 @@
+name: Deploy DSI Command Center to Hugging Face Spaces
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'dsi_command_center/wall/**'
+      - 'deploy/hf-spaces-dsi-cc/**'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: |
+          pip install numpy scipy rasterio geopandas shapely pyproj \
+                      Pillow PyYAML jsonschema pytest
+      - name: Run the pure test suite
+        run: python -m pytest geo_core dsi_command_center -q
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GitHub repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Setup deployment files
+        run: |
+          mkdir -p /tmp/hf-deploy-dsi-cc
+          cp deploy/hf-spaces-dsi-cc/README.md /tmp/hf-deploy-dsi-cc/
+          cp -r dsi_command_center/wall/. /tmp/hf-deploy-dsi-cc/
+
+          if [ ! -f /tmp/hf-deploy-dsi-cc/data/wall.json ]; then
+            echo "ERROR: wall/data/wall.json is missing. Run the build and commit it."
+            exit 1
+          fi
+
+          echo "=== Deployment staging ready ==="
+          find /tmp/hf-deploy-dsi-cc -type f | wc -l | xargs echo "Total files:"
+
+      - name: Push to Hugging Face Spaces
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install huggingface_hub
+          python - <<'PYEOF'
+          import os
+          from huggingface_hub import HfApi
+
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          api.upload_folder(
+              folder_path="/tmp/hf-deploy-dsi-cc",
+              repo_id="kuntumseroja/dsi-command-center",
+              repo_type="space",
+              commit_message=f"Auto-deploy from GitHub (commit: {os.environ.get('GITHUB_SHA', 'unknown')[:8]})",
+              delete_patterns=["*"],
+          )
+          print("Deployed to https://huggingface.co/spaces/kuntumseroja/dsi-command-center")
+          PYEOF
