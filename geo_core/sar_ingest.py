@@ -51,6 +51,8 @@ def download_s1_tile(item, lat, lon, output_path):
     into the site's UTM grid before the windowed read. The bucket is public
     but requires AWS_NO_SIGN_REQUEST to avoid rasterio trying (and failing)
     to sign the S3 request with absent credentials.
+
+    Returns the output path on success, or None if no bands could be read.
     """
     utm_epsg, center_x, center_y = latlon_to_utm(lat, lon)
     half = TILE_EXTENT / 2.0
@@ -83,7 +85,7 @@ def download_s1_tile(item, lat, lon, output_path):
 
     if success_count == 0:
         print("  FAILED: No SAR bands downloaded.")
-        return False
+        return None
 
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     profile = {
@@ -97,13 +99,18 @@ def download_s1_tile(item, lat, lon, output_path):
         for idx, name in enumerate(BAND_NAMES, start=1):
             dst.set_band_description(idx, name)
     print(f"    SAVED: {output_path}")
-    return True
+    return output_path
 
 
 def fetch_sar_tile(lat, lon, date_range, output_path):
-    """Convenience entrypoint: search for and download the best-matching Sentinel-1 tile."""
+    """Search, download, and write one 2-band Sentinel-1 tile.
+
+    Returns the output path, or None when no usable scene exists for the
+    point and date range. Returning None rather than raising lets a batch
+    run lose one site without losing the others.
+    """
     client = Client.open("https://earth-search.aws.element84.com/v1")
     item = search_sentinel1(client, lat, lon, date_range)
     if item is None:
-        return False
+        return None
     return download_s1_tile(item, lat, lon, output_path)
