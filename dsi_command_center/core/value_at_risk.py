@@ -66,20 +66,29 @@ def aggregate(ranges):
 def _scale(value):
     """Pick the display unit and divisor for a magnitude.
 
-    Anything at or above a billion reads as "B"; everything else -- however
-    small -- reads as "M". There is no unitless bucket: a wall figure like
-    940,000 must read as "0.9M", not as a bare six-digit number.
+    Anything at or above a billion reads as "B"; from 100,000 up to a billion
+    reads as "M" -- 100,000 is the smallest value that still reads as a
+    nonzero "0.1M" rather than rounding away to "0.0M". Below 100,000 there
+    is no unit that reads honestly, so the value renders as a plain,
+    thousands-separated figure instead: a double- or triple-digit corridor
+    value must not be visually indistinguishable from nothing at risk.
     """
     if value >= 1_000_000_000:
         return 1_000_000_000, "B"
-    return 1_000_000, "M"
+    if value >= 100_000:
+        return 1_000_000, "M"
+    return 1, ""
 
 
 def _digits(scaled, unit):
-    """Billions read better with one decimal; millions read better whole."""
+    """Billions read better with one decimal; millions read better whole
+    (or with one decimal below ten); plain figures get thousands separators
+    and no decimal at all."""
     if unit == "B":
         return f"{scaled:.1f}"
-    return f"{scaled:.0f}" if scaled >= 10 else f"{scaled:.1f}"
+    if unit == "M":
+        return f"{scaled:.0f}" if scaled >= 10 else f"{scaled:.1f}"
+    return f"{scaled:,.0f}"
 
 
 def format_usd(value):
@@ -97,10 +106,21 @@ def format_range(range_tuple):
 
     Both bounds are always displayed in the unit determined by the high
     bound's magnitude. This is safe because these ranges are built from
-    bounded multiplicative factors in registry/economics.yaml (price ~1.5x,
-    disruption days ~2-3x, uplift 2x), so the widest achievable spread is
-    roughly 9x -- nowhere near wide enough for the low bound to round away
-    to nearly zero in the shared unit. The result reads cleanly at distance.
+    bounded multiplicative factors in registry/economics.yaml: disruption
+    days reach at most a 4x ratio (wildfire medium 4/1, volcanic low 2/0.5),
+    cpo's price ratio is 1100/700 = 1.571x, and protection_uplift is a fixed
+    2x, for a true worst case of roughly 12.6x -- e.g.
+    corridor_var(1_000_000, "cpo", 100.0, disruption_days_range(ECON,
+    ["wildfire"], "medium"), ECON) == (105_000_000.0, 1_320_000_000.0), which
+    renders as "USD 0.1-1.3B". Legibility holds until roughly 20x, so this
+    ~12.6x ceiling is comfortably inside the safe zone -- nowhere near wide
+    enough for the low bound to round away to nearly zero in the shared unit.
+    The result reads cleanly at distance.
+
+    A range can also never straddle the plain and "M" buckets in a way that
+    hides the low bound: when the high bound sits below the 100,000 M
+    threshold, both bounds fall in the plain bucket together and render with
+    thousands separators, with no unit to round either one away in.
     """
     low, high = range_tuple
     if high <= 0:

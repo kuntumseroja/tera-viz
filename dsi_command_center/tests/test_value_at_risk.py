@@ -65,8 +65,12 @@ def test_var_scales_linearly_with_exposure():
 
 
 def test_unknown_commodity_raises_rather_than_silently_scoring_zero():
-    with pytest.raises(KeyError):
+    """A KeyError from any unrelated cause (a broken hazard lookup, a bad
+    days_range unpack) must not satisfy this test -- it has to be the
+    unknown commodity itself that failed the lookup."""
+    with pytest.raises(KeyError) as exc_info:
         corridor_var(1000.0, "unobtainium", 50.0, (1.0, 2.0), ECONOMICS)
+    assert exc_info.value.args[0] == "unobtainium"
 
 
 def test_aggregate_sums_lows_and_highs_independently():
@@ -88,6 +92,23 @@ def test_format_usd(value, expected):
     assert format_usd(value) == expected
 
 
+@pytest.mark.parametrize("value,expected", [
+    (500, "USD 500"),
+    (63.75, "USD 64"),
+    (94_000, "USD 94,000"),
+    (100_000, "USD 0.1M"),
+    (940_000, "USD 0.9M"),
+    (210_000_000, "USD 210M"),
+    (1_100_000_000, "USD 1.1B"),
+])
+def test_format_usd_below_the_scaling_threshold_renders_as_a_plain_figure(value, expected):
+    """A double- or triple-digit corridor value must not silently round to
+    'USD 0.0M' -- that would be visually indistinguishable from nothing at
+    risk. Below 100,000 it renders as a plain, comma-separated figure; at or
+    above 100,000 the existing M/B behaviour is unchanged."""
+    assert format_usd(value) == expected
+
+
 def test_format_range_collapses_a_shared_unit():
     assert format_range((800_000_000.0, 1_500_000_000.0)) == "USD 0.8-1.5B"
     assert format_range((210_000_000.0, 340_000_000.0)) == "USD 210-340M"
@@ -99,13 +120,37 @@ def test_format_range_renders_both_bounds_in_the_higher_unit():
 
 
 def test_format_range_widest_realistic_spread():
-    """The widest ratio the economics assumptions can produce still reads cleanly.
+    """The widest ratio the registry's own assumptions can produce still reads
+    cleanly.
 
-    This is roughly the widest spread realistically achievable from bounded
-    multiplicative factors in the economics (price ~1.5x, disruption days ~2-3x,
-    uplift 2x), and the low bound must still be legible in the shared unit.
+    This is the true worst case from registry/economics.yaml: wildfire
+    medium / volcanic low disruption-day ratios reach 4x, cpo's price ratio
+    is 1100/700 = 1.571x, and protection_uplift is a fixed 2x, for a ~12.6x
+    spread (corridor_var(1_000_000, "cpo", 100.0, disruption_days_range(ECON,
+    ["wildfire"], "medium"), ECON) == (105_000_000.0, 1_320_000_000.0)). The
+    low bound must still be legible in the shared unit -- legibility holds
+    until roughly 20x, so this is comfortably inside the safe zone.
     """
-    assert format_range((400_000_000.0, 3_600_000_000.0)) == "USD 0.4-3.6B"
+    assert format_range((105_000_000.0, 1_320_000_000.0)) == "USD 0.1-1.3B"
+
+
+def test_format_range_both_bounds_below_the_scaling_threshold():
+    """When the high bound itself is under 100,000, both bounds render in the
+    plain bucket -- there is no unit to round either one away to zero in, so
+    the plain/M boundary can never hide a low bound for a range like this."""
+    assert format_range((5_000.0, 94_000.0)) == "USD 5,000-94,000"
+
+
+def test_format_range_zero_low_bound():
+    assert format_range((0.0, 1_500_000_000.0)) == "USD 0-1.5B"
+
+
+def test_format_range_equal_bounds():
+    assert format_range((1_500_000_000.0, 1_500_000_000.0)) == "USD 1.5-1.5B"
+
+
+def test_format_range_both_bounds_zero():
+    assert format_range((0.0, 0.0)) == "USD 0"
 
 
 def test_disclaimer_is_the_exact_required_string():
