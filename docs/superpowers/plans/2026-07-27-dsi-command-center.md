@@ -1300,7 +1300,7 @@ git commit -m "feat(dsi-cc): economics assumptions, scenario events, and provena
 **Interfaces:**
 - Consumes: `core.models.Asset`, `Corridor`, `Segment`, `HazardBand`, `Scenario`; `shapely.geometry.shape`, `LineString`.
 - Produces:
-  - `core.status.status_for(score: float) -> str` returning `"high" | "medium" | "clear"`; `core.status.status_text(status: str) -> str` returning `"High exposure" | "Elevated" | "Clear"`; constants `HIGH_THRESHOLD = 65.0`, `MEDIUM_THRESHOLD = 40.0`.
+  - `core.status.status_for(score: float) -> str` returning `"high" | "medium" | "clear"`; `core.status.status_text(status: str) -> str` returning `"High exposure" | "Elevated" | "Baseline"`; constants `HIGH_THRESHOLD = 65.0`, `MEDIUM_THRESHOLD = 40.0`.
   - `core.corridor_graph.BAND_SCORE` dict mapping `low/medium/high` to `25.0/55.0/85.0`.
   - `core.corridor_graph.active_hazards(hazards, scenarios, active_scenario_ids) -> list[HazardBand]`
   - `core.corridor_graph.asset_exposure(asset, hazards) -> dict` with keys `score`, `hazard_types`, `band`
@@ -1336,7 +1336,7 @@ def test_thresholds_are_exposed_for_reuse():
 def test_status_text_never_returns_a_bare_colour_word():
     assert status_text("high") == "High exposure"
     assert status_text("medium") == "Elevated"
-    assert status_text("clear") == "Clear"
+    assert status_text("clear") == "Baseline"
 
 
 def test_status_text_rejects_unknown_status():
@@ -1365,7 +1365,7 @@ MEDIUM_THRESHOLD = 40.0
 STATUS_TEXT = {
     "high": "High exposure",
     "medium": "Elevated",
-    "clear": "Clear",
+    "clear": "Baseline",
 }
 
 
@@ -2357,6 +2357,7 @@ def test_score_site_carries_a_text_status_and_the_raw_hectares():
 def test_a_quiet_site_produces_no_value_at_risk():
     entry = uc2.score_site(_asset(), _metrics(), ECONOMICS)
     assert entry["status"] == "clear"
+    assert entry["status_text"] == "Baseline"
     assert entry["var_usd"] == [0.0, 0.0]
 
 
@@ -3776,7 +3777,7 @@ UC2 = {
 }
 UC3 = {
     "ports": [{"site_id": "port_a", "name": "Port A", "commodity": "coal",
-               "bottleneck_score": 30.0, "status": "clear", "status_text": "Clear",
+               "bottleneck_score": 30.0, "status": "clear", "status_text": "Baseline",
                "yard_change_pct": 5.0, "yard_change_note": "Area proxy.",
                "coastal_flood_pct": 10.0, "access_exposure": 0.0,
                "queue_note": "Area proxy.", "days_to_clear": 0.5,
@@ -3927,6 +3928,7 @@ import os
 
 import jsonschema
 
+from dsi_command_center.core.status import status_text
 from dsi_command_center.core.value_at_risk import DISCLAIMER, aggregate, format_range
 
 SCHEMA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wall_schema.json")
@@ -3994,10 +3996,10 @@ def _uc1_tiles(uc1_result, registry, tiles_by_site):
     for asset in registry.assets.values():
         entry = corridor_status.get(asset.id)
         status = entry["status"] if entry else "clear"
-        status_text = entry["status_text"] if entry else "Clear"
+        label = entry["status_text"] if entry else status_text("clear")
         headline = entry["var_label"] if entry else "No corridor exposure"
         tiles.append(_tile(
-            asset.id, asset.name, status, status_text, tiles_by_site,
+            asset.id, asset.name, status, label, tiles_by_site,
             "optical_after", headline,
             {"commodity": asset.commodity, "asset_type": asset.asset_type},
         ))
