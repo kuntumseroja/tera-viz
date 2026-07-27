@@ -92,11 +92,21 @@ def _digits(scaled, unit):
 
 
 def format_usd(value):
-    """Render one figure for the wall, e.g. 'USD 1.1B'."""
+    """Render one figure for the wall, e.g. 'USD 1.1B'.
+
+    Invariant: a genuinely nonzero figure never renders as 'USD 0'.
+    Sub-dollar amounts render as 'USD <1' instead, preserving the signal
+    that risk exists even when the magnitude is below display precision.
+    """
     if value <= 0:
         return "USD 0"
     divisor, unit = _scale(value)
-    return f"USD {_digits(value / divisor, unit)}{unit}"
+    # A value smaller than 1 dollar in the plain figure bucket must render as "<1",
+    # not rounding up to a displayed unit. This prevents overstating sub-dollar risk.
+    if value < 1 and unit == "":
+        return "USD <1"
+    digits = _digits(value / divisor, unit)
+    return f"USD {digits}{unit}"
 
 
 def format_range(range_tuple):
@@ -113,24 +123,25 @@ def format_range(range_tuple):
     days reach at most a 4x ratio (wildfire medium 4/1, volcanic low 2/0.5),
     cpo's price ratio is 1100/700 = 1.571x, and protection_uplift is a fixed
     2x, for a true worst case of roughly 12.6x -- e.g.
-    corridor_var(1_000_000, "cpo", 100.0, disruption_days_range(ECON,
-    ["wildfire"], "medium"), ECON) == (105_000_000.0, 1_320_000_000.0), which
+    corridor_var(1_000_000, "cpo", 100.0, disruption_days_range(ECONOMICS,
+    ["wildfire"], "medium"), ECONOMICS) == (105_000_000.0, 1_320_000_000.0), which
     renders as "USD 0.1-1.3B". Legibility holds until roughly 20x, so this
     ~12.6x ceiling is comfortably inside the safe zone -- nowhere near wide
     enough for the low bound to round away to nearly zero in the shared unit.
     The result reads cleanly at distance.
 
-    But the high bound's unit is only a default, not a guarantee: a nonzero
-    low bound must never render as "0.0" -- on a wall, that reads as nothing
-    at risk, which is exactly the failure format_usd's own plain-figure
-    bucket exists to prevent for a single figure. When the high bound sits
-    just above the 100,000 M threshold and the range is wide (e.g. the
-    smallest corridor in the registry, riau_cpo at 2400 tpd, under low
-    exposure), scaling the low bound by the high bound's unit can round it
-    away to zero even though it is a real, nonzero figure. In that case both
-    bounds fall back to the low bound's own unit instead -- here, that means
-    both bounds render in the low bound's plain bucket, with thousands
-    separators and no unit suffix.
+    Invariant: a genuinely nonzero low bound must never render as "0.0" or "0" --
+    on a wall, that reads as nothing at risk, which is exactly the failure
+    format_usd's own plain-figure bucket exists to prevent for a single figure.
+    When the high bound sits just above the 100,000 M threshold and the range
+    is wide (e.g. the smallest corridor in the registry, riau_cpo at 2400 tpd,
+    under low exposure), scaling the low bound by the high bound's unit can
+    round it away to zero even though it is a real, nonzero figure. In that
+    case both bounds fall back to the low bound's own unit instead -- here, that
+    means both bounds render in the low bound's plain bucket, with thousands
+    separators and no unit suffix. If the low bound still rounds to "0" in its
+    own plain unit, it renders as "<1" to maintain the invariant that no
+    genuinely nonzero figure reads as nothing at risk.
 
     A range can also never straddle the plain and "M" buckets in a way that
     hides the low bound: when the high bound sits below the 100,000 M
@@ -149,8 +160,15 @@ def format_range(range_tuple):
         return format_usd(low)
 
     high_divisor, high_unit = _scale(high)
-    if _digits(low / high_divisor, high_unit) == "0.0":
-        high_divisor, high_unit = _scale(low)
+    low_formatted = _digits(low / high_divisor, high_unit)
 
-    return (f"USD {_digits(low / high_divisor, high_unit)}"
+    # If low would round to 0.0 or 0 in the high's unit, fall back to low's unit
+    if low_formatted in ("0.0", "0"):
+        high_divisor, high_unit = _scale(low)
+        low_formatted = _digits(low / high_divisor, high_unit)
+        # If now it's "0" in the plain bucket, replace with "<1" to maintain invariant
+        if low_formatted == "0" and high_unit == "":
+            low_formatted = "<1"
+
+    return (f"USD {low_formatted}"
             f"-{_digits(high / high_divisor, high_unit)}{high_unit}")

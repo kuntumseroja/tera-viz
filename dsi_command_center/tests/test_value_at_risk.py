@@ -126,8 +126,8 @@ def test_format_range_widest_realistic_spread():
     This is the true worst case from registry/economics.yaml: wildfire
     medium / volcanic low disruption-day ratios reach 4x, cpo's price ratio
     is 1100/700 = 1.571x, and protection_uplift is a fixed 2x, for a ~12.6x
-    spread (corridor_var(1_000_000, "cpo", 100.0, disruption_days_range(ECON,
-    ["wildfire"], "medium"), ECON) == (105_000_000.0, 1_320_000_000.0)). The
+    spread (corridor_var(1_000_000, "cpo", 100.0, disruption_days_range(ECONOMICS,
+    ["wildfire"], "medium"), ECONOMICS) == (105_000_000.0, 1_320_000_000.0)). The
     low bound must still be legible in the shared unit -- legibility holds
     until roughly 20x, so this is comfortably inside the safe zone.
     """
@@ -168,3 +168,44 @@ def test_format_range_both_bounds_zero():
 
 def test_disclaimer_is_the_exact_required_string():
     assert DISCLAIMER == "Illustrative scenario · not audited actual savings."
+
+
+@pytest.mark.parametrize("value,expected", [
+    (0.0, "USD 0"),
+    (-5.0, "USD 0"),
+    (0.001, "USD <1"),
+    (0.3, "USD <1"),
+    (0.5, "USD <1"),
+    (0.9, "USD <1"),
+    (1.0, "USD 1"),
+    (500.0, "USD 500"),
+    (94_000.0, "USD 94,000"),
+    (100_000.0, "USD 0.1M"),
+    (940_000.0, "USD 0.9M"),
+    (210_000_000.0, "USD 210M"),
+    (1_100_000_000.0, "USD 1.1B"),
+])
+def test_format_usd_sub_dollar_figures_render_as_less_than_one(value, expected):
+    """A nonzero value that would round to 'USD 0' instead renders as 'USD <1'.
+
+    On an executive wall, 'USD 0' reads as nothing at risk, which is wrong for
+    a genuinely nonzero but sub-dollar figure. This invariant must hold for
+    all inputs, and it holds whether the value comes from the direct caller or
+    through continuous exposure scores."""
+    assert format_usd(value) == expected
+
+
+@pytest.mark.parametrize("range_tuple,expected", [
+    ((0.3, 1_000_000_000.0), "USD <1-1,000,000,000"),
+    ((0.0, 500_000.0), "USD 0-0.5M"),
+    ((11_933.0, 150_000.0), "USD 11,933-150,000"),
+    ((105_000_000.0, 1_320_000_000.0), "USD 0.1-1.3B"),
+    ((800_000_000.0, 1_500_000_000.0), "USD 0.8-1.5B"),
+    ((210_000_000.0, 340_000_000.0), "USD 210-340M"),
+    ((1_500_000_000.0, 1_500_000_000.0), "USD 1.5B"),
+])
+def test_format_range_sub_dollar_low_bound_renders_as_less_than_one(range_tuple, expected):
+    """A range with a nonzero low bound that would round to zero in the shared
+    unit must render the low bound as '<1' instead, maintaining the invariant
+    that no genuinely nonzero figure reads as nothing at risk."""
+    assert format_range(range_tuple) == expected
