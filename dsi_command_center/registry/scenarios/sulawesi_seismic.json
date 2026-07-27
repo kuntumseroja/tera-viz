@@ -1,0 +1,14 @@
+{
+  "id": "sulawesi_seismic",
+  "name": "Central Sulawesi Seismic Event",
+  "hazard_type": "seismic",
+  "band": "high",
+  "window": "2026-04-11/2026-04-25",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [[
+      [121.50, -4.30], [122.70, -4.30], [122.70, -2.00],
+      [121.50, -2.00], [121.50, -4.30]
+    ]]
+  }
+}

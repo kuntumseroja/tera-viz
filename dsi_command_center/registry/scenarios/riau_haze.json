@@ -1,0 +1,14 @@
+{
+  "id": "riau_haze",
+  "name": "Riau Peat Fire and Haze",
+  "hazard_type": "wildfire",
+  "band": "high",
+  "window": "2026-08-01/2026-09-15",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [[
+      [100.30, -0.60], [102.40, -0.60], [102.40, 1.95],
+      [100.30, 1.95], [100.30, -0.60]
+    ]]
+  }
+}

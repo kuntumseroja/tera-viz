@@ -1,0 +1,14 @@
+{
+  "id": "barito_flood",
+  "name": "Barito Basin Flood",
+  "hazard_type": "flood",
+  "band": "high",
+  "window": "2026-02-01/2026-02-28",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [[
+      [114.10, -3.95], [115.70, -3.95], [115.70, -1.95],
+      [114.10, -1.95], [114.10, -3.95]
+    ]]
+  }
+}

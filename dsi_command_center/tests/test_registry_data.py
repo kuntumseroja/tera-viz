@@ -67,3 +67,58 @@ def test_hazard_layer_covers_all_five_types():
     registry = load_registry(REGISTRY_DIR)
     assert {h.hazard_type for h in registry.hazards} == {
         "flood", "landslide", "wildfire", "volcanic", "seismic"}
+
+
+EXPECTED_SCENARIOS = {"barito_flood", "sulawesi_seismic", "riau_haze"}
+
+
+def test_scenarios_are_present():
+    registry = load_registry(REGISTRY_DIR)
+    assert set(registry.scenarios) == EXPECTED_SCENARIOS
+
+
+def test_every_economics_range_is_ordered_low_to_high():
+    """A [hi, lo] range would silently invert every value-at-risk figure."""
+    registry = load_registry(REGISTRY_DIR)
+    econ = registry.economics
+
+    for commodity, bounds in econ["price_usd_per_tonne"].items():
+        assert bounds[0] <= bounds[1], f"price range for {commodity} is inverted"
+        assert bounds[0] > 0, f"price range for {commodity} must be positive"
+
+    for hazard_type, bands in econ["disruption_days"].items():
+        for band, bounds in bands.items():
+            assert bounds[0] <= bounds[1], f"disruption_days.{hazard_type}.{band} is inverted"
+            assert bounds[0] >= 0
+
+    for key in ("change_disruption_days", "bottleneck_disruption_days"):
+        for status, bounds in econ[key].items():
+            assert bounds[0] <= bounds[1], f"{key}.{status} is inverted"
+            assert bounds[0] >= 0
+
+    assert econ["protection_uplift"][0] <= econ["protection_uplift"][1]
+    assert 0 < econ["protection_uplift"][0] < 1
+    assert 0 < econ["protection_uplift"][1] <= 1
+
+
+def test_status_keyed_disruption_tables_increase_with_severity():
+    registry = load_registry(REGISTRY_DIR)
+    for key in ("change_disruption_days", "bottleneck_disruption_days"):
+        table = registry.economics[key]
+        assert table["clear"][1] <= table["medium"][1] <= table["high"][1], (
+            f"{key} is not monotonic across statuses")
+
+
+def test_disruption_days_increase_with_band_severity():
+    registry = load_registry(REGISTRY_DIR)
+    for hazard_type, bands in registry.economics["disruption_days"].items():
+        assert bands["low"][1] <= bands["medium"][1] <= bands["high"][1], (
+            f"disruption_days.{hazard_type} is not monotonic across bands")
+
+
+def test_weight_sets_sum_to_one():
+    registry = load_registry(REGISTRY_DIR)
+    econ = registry.economics
+    for key in ("corridor_weights", "uc2_weights", "uc3_weights"):
+        total = sum(econ[key].values())
+        assert abs(total - 1.0) < 1e-9, f"{key} sums to {total}, expected 1.0"
