@@ -1,0 +1,228 @@
+/* Scene renderers for the DSI wall.
+ *
+ * Direction D+ -- imagery first. In every use-case scene the satellite tile
+ * wall is the dominant element and the map is a small locator, not a basemap.
+ * The overview scene is the source infographic, alive: same three numbered
+ * panels, same value-at-risk footers, same total band.
+ *
+ * Every status indicator renders a colour AND a text label. Never one alone.
+ */
+(function () {
+  'use strict';
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) { node.className = className; }
+    if (text !== undefined && text !== null) { node.textContent = text; }
+    return node;
+  }
+
+  function svgEl(tag, attributes) {
+    var node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.keys(attributes || {}).forEach(function (name) {
+      node.setAttribute(name, attributes[name]);
+    });
+    return node;
+  }
+
+  // wall.json is fetched from "data/wall.json" (see app.js), and every tile
+  // path it carries (e.g. "tiles/berau_coal_optical_after.png") is relative
+  // to that data/ directory, not to index.html. index.html is the document
+  // serving this script, so an <img> src must be re-rooted through "data/"
+  // or every tile and the lightbox would 404 against the page's own URL.
+  function tileImgSrc(tile) {
+    return tile.img ? 'data/' + tile.img : null;
+  }
+
+  /* A deliberately abstract locator: a graticule and status-coloured points
+     over fixed national bounds. Not a basemap -- D+ demoted the map, and an
+     honest abstract locator beats a fake coastline. */
+  function locatorSvg(locator) {
+    var width = 100;
+    var height = 60;
+    var bounds = locator.bounds;
+    var svg = svgEl('svg', {
+      viewBox: '0 0 ' + width + ' ' + height,
+      class: 'locator', preserveAspectRatio: 'xMidYMid meet',
+      role: 'img', 'aria-label': 'Locator map of monitored sites in Indonesia'
+    });
+
+    for (var gx = 0; gx <= width; gx += 10) {
+      svg.appendChild(svgEl('line', {
+        x1: gx, y1: 0, x2: gx, y2: height, class: 'locator__grid' }));
+    }
+    for (var gy = 0; gy <= height; gy += 10) {
+      svg.appendChild(svgEl('line', {
+        x1: 0, y1: gy, x2: width, y2: gy, class: 'locator__grid' }));
+    }
+
+    (locator.points || []).forEach(function (point) {
+      var x = (point.lon - bounds[0]) / (bounds[2] - bounds[0]) * width;
+      // SVG y grows downward, so the northern (higher-latitude) edge of the
+      // bounds must map to y=0 and the southern edge to y=height -- invert
+      // the fraction, do not just scale it.
+      var y = height - (point.lat - bounds[1]) / (bounds[3] - bounds[1]) * height;
+      svg.appendChild(svgEl('circle', {
+        cx: x.toFixed(2), cy: y.toFixed(2), r: point.status === 'clear' ? 1.1 : 1.6,
+        class: 'locator__point locator__point--' + point.status
+      }));
+    });
+
+    return svg;
+  }
+
+  function statusDot(status, statusText) {
+    var wrap = el('span', 'status');
+    wrap.appendChild(el('span', 'status__dot status__dot--' + status));
+    wrap.appendChild(el('span', 'status__text', statusText));
+    return wrap;
+  }
+
+  function tileEl(tile) {
+    var figure = el('figure', 'tile tile--' + tile.status);
+    figure.setAttribute('tabindex', '0');
+    figure.setAttribute('role', 'button');
+    figure.setAttribute('aria-label', tile.label + ', ' + tile.status_text);
+
+    var src = tileImgSrc(tile);
+    if (src) {
+      var img = el('img', 'tile__img');
+      img.src = src;
+      img.alt = tile.label;
+      img.loading = 'eager';
+      figure.appendChild(img);
+    } else {
+      var placeholder = el('div', 'tile__unavailable');
+      placeholder.appendChild(el('span', null, 'Imagery unavailable'));
+      placeholder.appendChild(el('span', 'tile__unavailable-note',
+        'No usable scene for this site in the build window'));
+      figure.appendChild(placeholder);
+    }
+
+    var caption = el('figcaption', 'tile__caption');
+    caption.appendChild(el('span', 'tile__label', tile.label));
+    caption.appendChild(statusDot(tile.status, tile.status_text));
+    if (tile.headline_metric) {
+      caption.appendChild(el('span', 'tile__metric', tile.headline_metric));
+    }
+    figure.appendChild(caption);
+
+    function open() { window.wallApp.openLightbox(tile); }
+    figure.addEventListener('click', open);
+    figure.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); }
+    });
+
+    return figure;
+  }
+
+  function kpiEl(kpi) {
+    var node = el('div', 'kpi kpi--' + kpi.status);
+    node.appendChild(el('span', 'kpi__value', kpi.value));
+    node.appendChild(el('span', 'kpi__label', kpi.label));
+    return node;
+  }
+
+  function varFooter(label, disclaimer) {
+    var footer = el('div', 'var-footer');
+    footer.appendChild(el('strong', 'var-footer__value', label));
+    footer.appendChild(el('span', 'var-footer__note', disclaimer));
+    return footer;
+  }
+
+  /* ---------- Use-case scene: tile wall dominant, locator demoted ---------- */
+
+  function useCase(scene, data) {
+    var root = el('div', 'scene scene--usecase');
+
+    var kpis = el('div', 'kpi-rail');
+    (scene.kpis || []).forEach(function (kpi) { kpis.appendChild(kpiEl(kpi)); });
+    root.appendChild(kpis);
+
+    var main = el('div', 'usecase-main');
+
+    var wall = el('div', 'tile-wall');
+    wall.setAttribute('data-count', String((scene.tiles || []).length));
+    (scene.tiles || []).forEach(function (tile) { wall.appendChild(tileEl(tile)); });
+    main.appendChild(wall);
+
+    var rail = el('aside', 'usecase-rail');
+
+    var locatorBox = el('div', 'locator-box');
+    locatorBox.appendChild(el('p', 'rail-label', 'Locator'));
+    locatorBox.appendChild(locatorSvg(scene.locator));
+    rail.appendChild(locatorBox);
+
+    var listBox = el('div', 'rail-list');
+    var rows = scene.corridors || scene.sites || scene.ports || [];
+    listBox.appendChild(el('p', 'rail-label',
+      scene.corridors ? 'Corridor watchlist'
+        : scene.ports ? 'Terminal status' : 'Sites for review'));
+
+    rows.slice(0, 6).forEach(function (row) {
+      var item = el('div', 'rail-list__row');
+      item.appendChild(el('span', 'rail-list__name', row.name));
+      item.appendChild(statusDot(row.status, row.status_text));
+      item.appendChild(el('span', 'rail-list__value', row.var_label || ''));
+      listBox.appendChild(item);
+    });
+    rail.appendChild(listBox);
+
+    rail.appendChild(varFooter(scene.var_label, data.disclaimer));
+    main.appendChild(rail);
+
+    root.appendChild(main);
+    return root;
+  }
+
+  /* ---------- Overview scene: the infographic, alive ---------- */
+
+  function panelEl(panel, disclaimer) {
+    var node = el('section', 'panel');
+
+    var head = el('header', 'panel__head');
+    head.appendChild(el('span', 'panel__number', String(panel.number)));
+    var titles = el('div', 'panel__titles');
+    titles.appendChild(el('h2', 'panel__title', panel.title));
+    titles.appendChild(el('p', 'panel__subtitle', panel.subtitle));
+    head.appendChild(titles);
+    node.appendChild(head);
+
+    var tiles = el('div', 'panel__tiles');
+    (panel.tiles || []).forEach(function (tile) { tiles.appendChild(tileEl(tile)); });
+    node.appendChild(tiles);
+
+    var list = el('ul', 'panel__bullets');
+    (panel.bullets || []).forEach(function (bullet) {
+      list.appendChild(el('li', null, bullet));
+    });
+    node.appendChild(list);
+
+    node.appendChild(varFooter(panel.var_label, disclaimer));
+    return node;
+  }
+
+  function overview(scene, data) {
+    var root = el('div', 'scene scene--overview');
+
+    var panels = el('div', 'panels');
+    (scene.panels || []).forEach(function (panel) {
+      panels.appendChild(panelEl(panel, data.disclaimer));
+    });
+    root.appendChild(panels);
+
+    var band = el('div', 'total-band');
+    band.appendChild(el('span', 'total-band__label',
+      'Illustrative total value better protected'));
+    band.appendChild(el('strong', 'total-band__value',
+      data.headline.total_var_label));
+    root.appendChild(band);
+
+    return root;
+  }
+
+  window.wallRenderers = {
+    overview: overview, useCase: useCase,
+    locatorSvg: locatorSvg, tileEl: tileEl
+  };
+}());
