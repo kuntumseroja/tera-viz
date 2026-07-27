@@ -17,7 +17,7 @@ from rasterio.transform import from_bounds as transform_from_bounds
 from rasterio.vrt import WarpedVRT
 from rasterio.windows import from_bounds
 
-from dsi_demo.geo_utils import latlon_to_utm
+from geo_core.geo_utils import latlon_to_utm
 
 TILE_SIZE = 224
 PIXEL_RES = 10

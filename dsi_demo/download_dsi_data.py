@@ -18,7 +18,7 @@ from rasterio.transform import from_bounds as transform_from_bounds
 from rasterio.windows import from_bounds
 
 from dsi_demo.dsi_config import DSI_SITES, DSI_SITE_SLUGS
-from dsi_demo.geo_utils import latlon_to_utm
+from geo_core.geo_utils import latlon_to_utm
 from geo_core.sar_ingest import fetch_sar_tile
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))

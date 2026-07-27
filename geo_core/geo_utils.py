@@ -1,9 +1,4 @@
-"""Shared lon/lat <-> local UTM projection helper for DSI site tiles.
-
-Ported from pln_demo/download_indonesia_data.py:83-89, generalized into a
-shared util since both the downloader and the synthetic-boundary generator
-need it.
-"""
+"""Shared lon/lat <-> local UTM projection helper for satellite tiles."""
 from pyproj import Transformer
 
 

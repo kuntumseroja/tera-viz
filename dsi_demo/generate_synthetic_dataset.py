@@ -18,7 +18,7 @@ from pyproj import Transformer
 from shapely.geometry import Polygon
 
 from dsi_demo.dsi_config import DSI_SITES, DSI_SITE_SLUGS
-from dsi_demo.geo_utils import latlon_to_utm
+from geo_core.geo_utils import latlon_to_utm
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 BOUNDARIES_DIR = os.path.join(SCRIPT_DIR, "boundaries")
