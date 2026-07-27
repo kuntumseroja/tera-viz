@@ -11,7 +11,7 @@ MEDIUM_THRESHOLD = 40.0
 STATUS_TEXT = {
     "high": "High exposure",
     "medium": "Elevated",
-    "clear": "Clear",
+    "clear": "Baseline",
 }
 
 
