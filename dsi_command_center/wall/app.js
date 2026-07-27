@@ -112,14 +112,24 @@
     body.classList.remove('scene-body--entering');
     body.textContent = '';
 
-    var rendered = scene.id === 'overview'
-      ? renderers.overview(scene, data)
-      : renderers.useCase(scene, data);
-    body.appendChild(rendered);
+    // The scene body renderer is isolated from the rest of the chrome: it is
+    // the piece most likely to fail (missing renderer script, a scenario's
+    // data shape the renderer does not expect, and so on), and none of
+    // renderHeader/renderTicker/renderFilmstrip depend on its output. A
+    // throw here should cost the scene body, not the header, ticker, and
+    // filmstrip that a presenter or wall viewer relies on to stay oriented.
+    try {
+      var rendered = scene.id === 'overview'
+        ? renderers.overview(scene, data)
+        : renderers.useCase(scene, data);
+      body.appendChild(rendered);
 
-    // Force a reflow so the entry transition replays on every scene change.
-    void body.offsetWidth;
-    body.classList.add('scene-body--entering');
+      // Force a reflow so the entry transition replays on every scene change.
+      void body.offsetWidth;
+      body.classList.add('scene-body--entering');
+    } catch (renderError) {
+      window.console.error('wall scene body render failed:', renderError);
+    }
 
     renderHeader();
     renderTicker();
@@ -132,7 +142,7 @@
 
   function goTo(index) {
     var count = activeSceneSet().length;
-    state.sceneIndex = clampIndex(index, count);
+    state.sceneIndex = count ? clampIndex(index, count) : 0;
     renderScene();
     restartTimer();
   }
@@ -230,6 +240,11 @@
     state.sceneIndex = sceneCount ? clampIndex(state.sceneIndex, sceneCount) : 0;
 
     renderScene();
+    // renderFilmstrip() rebuilds the progress element from scratch on every
+    // render (fresh animationDuration, restarted CSS animation), so the
+    // underlying setTimeout must restart with it -- otherwise the visible bar
+    // and the real advance timer disagree about how much time is left.
+    restartTimer();
   }
 
   function onKeyDown(event) {
@@ -278,14 +293,25 @@
     $('wall').hidden = false;
     $('setup-error').hidden = true;
 
-    setMode(modeFromUrl());
-    goTo(0);
-    startBurnInShift();
-
+    // Input handling and burn-in protection must survive a broken first
+    // render, so they are wired up before that render is attempted -- not
+    // after it. renderScene() already isolates the renderer call (see
+    // above), so goTo(0) should not throw in practice; the try/catch here is
+    // a second line of defense so that even an unanticipated throw during
+    // setMode()/goTo() cannot skip the rest of setup, on a display where
+    // "no keyboard for days" is the failure mode, not a stack trace.
     document.addEventListener('keydown', onKeyDown);
     document.addEventListener('mousemove', resetCursor);
     Array.prototype.forEach.call(document.querySelectorAll('[data-close]'),
       function (button) { button.addEventListener('click', closeOverlays); });
+    startBurnInShift();
+
+    try {
+      setMode(modeFromUrl());
+      goTo(0);
+    } catch (renderError) {
+      window.console.error('wall initial render failed:', renderError);
+    }
   }
 
   window.wallApp = {
