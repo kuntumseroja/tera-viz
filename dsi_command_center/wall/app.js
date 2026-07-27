@@ -188,8 +188,9 @@
   function openLightbox(tile) {
     if (!tile || !tile.img) { return; }
     // tile.img is a path relative to data/wall.json ("tiles/...png"), not to
-    // this document -- see renderers.js's tileImgSrc() for the same fix.
-    $('lightbox-img').src = 'data/' + tile.img;
+    // this document. window.wallRenderers.tileImgSrc() is the one canonical
+    // definition of that path convention -- see renderers.js.
+    $('lightbox-img').src = window.wallRenderers.tileImgSrc(tile);
     $('lightbox-img').alt = tile.label;
     $('lightbox-caption').textContent =
       tile.label + ' - ' + tile.status_text + ' - ' + (tile.headline_metric || '');

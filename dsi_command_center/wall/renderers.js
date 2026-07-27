@@ -223,6 +223,6 @@
 
   window.wallRenderers = {
     overview: overview, useCase: useCase,
-    locatorSvg: locatorSvg, tileEl: tileEl
+    locatorSvg: locatorSvg, tileEl: tileEl, tileImgSrc: tileImgSrc
   };
 }());

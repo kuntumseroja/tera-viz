@@ -1,0 +1,606 @@
+/* Layout for the DSI wall. Read from 3-8 metres: large type, high contrast,
+   generous spacing, and no element below the 20px floor set in tokens.css.
+
+   Font stacks are local only -- no web font, no CDN, no @font-face. The wall
+   must render identically offline. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* The HTML `hidden` attribute is used throughout (#wall, #setup-error,
+   #lightbox, #assumptions, chips, ticker) to gate visibility. Several of
+   those elements also carry a class that sets an explicit `display` value
+   (flex/grid) for when they ARE shown. Per the CSS cascade, an author rule
+   of equal specificity to the UA stylesheet's `[hidden] { display: none }`
+   wins regardless of source order, so without this override every one of
+   those elements renders visible even while `hidden` is set. This must stay
+   first so nothing later in the file can out-specificity it back open. */
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--ui-background);
+  color: var(--text-02);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: var(--fs-body);
+  overflow: hidden;
+}
+
+body.is-cursor-hidden { cursor: none; }
+
+.wall {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto auto;
+  gap: var(--space-2);
+  height: 100vh;
+  padding: var(--space-3) var(--space-4);
+  transition: transform 1s linear;  /* burn-in shift, imperceptible */
+}
+
+/* ---------- Header ---------- */
+
+.wall-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--ui-03);
+  padding-bottom: var(--space-2);
+}
+
+.wall-header__title {
+  margin: 0;
+  font-size: var(--fs-panel);
+  font-weight: 600;
+  color: var(--text-01);
+  letter-spacing: 0.01em;
+}
+
+.wall-header__subtitle {
+  margin: 0.2rem 0 0;
+  font-size: var(--fs-body);
+  color: var(--text-helper);
+}
+
+.wall-header__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-body);
+  color: var(--text-helper);
+  white-space: nowrap;
+}
+
+.chip {
+  border: 1px solid var(--ui-03);
+  border-radius: 1rem;
+  padding: 0.2rem 0.8rem;
+  font-size: var(--fs-body);
+  letter-spacing: 0.08em;
+  color: var(--text-02);
+}
+
+.chip--stale {
+  border-color: var(--support-warning);
+  color: var(--support-warning);
+}
+
+.chip--scenario {
+  border-color: var(--interactive);
+  color: var(--interactive);
+}
+
+/* ---------- Scene transition ---------- */
+
+.scene-body { min-height: 0; }
+
+.scene-body--entering .scene {
+  animation: scene-enter var(--transition-scene) ease-out both;
+}
+
+@keyframes scene-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.scene { height: 100%; }
+
+/* ---------- Use-case scene: tile wall dominant ---------- */
+
+.scene--usecase {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.kpi-rail {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+}
+
+.kpi {
+  background: var(--ui-01);
+  border-left: 4px solid var(--interactive);
+  padding: var(--space-2) var(--space-3);
+}
+
+.kpi--high { border-left-color: var(--status-high); }
+.kpi--medium { border-left-color: var(--status-medium); }
+.kpi--clear { border-left-color: var(--status-clear); }
+.kpi--neutral { border-left-color: var(--ui-03); }
+
+.kpi__value {
+  display: block;
+  font-size: var(--fs-kpi);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--text-01);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi__label {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: var(--fs-body);
+  color: var(--text-helper);
+  letter-spacing: 0.06em;
+}
+
+/* D+ : imagery takes roughly three quarters of the width. */
+.usecase-main {
+  display: grid;
+  grid-template-columns: 3.2fr 1fr;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.tile-wall {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 1fr;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tile-wall[data-count="1"],
+.tile-wall[data-count="2"] { grid-template-columns: repeat(2, 1fr); }
+.tile-wall[data-count="3"] { grid-template-columns: repeat(3, 1fr); }
+.tile-wall[data-count="4"],
+.tile-wall[data-count="6"] { grid-template-columns: repeat(3, 1fr); }
+
+/* Large tile counts (e.g. the land-use scene's 36 sites) need more columns,
+   not more rows: with only 4 columns, 36 tiles would stack into 9 rows and
+   grid-auto-rows: 1fr would divide the fixed-height tile wall into slivers
+   too short to read from across the room.
+
+   Columns are capped at 6 regardless of count, rows grow instead. A square
+   per-tile aspect was tried first (e.g. 9 columns for 36 tiles) and
+   rejected: the tile-wall is a fixed ~1400px-wide box at 1920 width, so
+   spreading it over 9 columns leaves each tile only ~140px wide -- too
+   narrow for a legible label fragment even after the caption is reduced to
+   a single line (see .tile__caption below). Height is the cheaper axis to
+   spend here: the caption is guaranteed single-line, so even a short,
+   wide-aspect tile has plenty of room for it, whereas a narrow tile does
+   not have room for the label at all. */
+.tile-wall[data-count="8"] { grid-template-columns: repeat(4, 1fr); }
+.tile-wall[data-count="9"],
+.tile-wall[data-count="10"],
+.tile-wall[data-count="11"],
+.tile-wall[data-count="12"] { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(2, 1fr); }
+.tile-wall[data-count="16"],
+.tile-wall[data-count="17"],
+.tile-wall[data-count="18"] { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(3, 1fr); }
+.tile-wall[data-count="20"],
+.tile-wall[data-count="21"],
+.tile-wall[data-count="22"],
+.tile-wall[data-count="23"],
+.tile-wall[data-count="24"] { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(4, 1fr); }
+.tile-wall[data-count="25"],
+.tile-wall[data-count="26"],
+.tile-wall[data-count="27"],
+.tile-wall[data-count="28"],
+.tile-wall[data-count="29"],
+.tile-wall[data-count="30"] { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(5, 1fr); }
+/* The land-use scene's real, exercised case: 36 sites. */
+.tile-wall[data-count="31"],
+.tile-wall[data-count="32"],
+.tile-wall[data-count="33"],
+.tile-wall[data-count="34"],
+.tile-wall[data-count="35"],
+.tile-wall[data-count="36"] { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(6, 1fr); }
+
+/* Above a handful of tiles, the per-tile metric duplicates a figure the KPI
+   rail already sums above the tile wall, so it is dropped rather than
+   fought over pixel by pixel -- freeing width for the label and status,
+   which cannot be dropped (site identity, and "status is colour PLUS text,
+   always"). */
+.tile-wall[data-count="9"] .tile__metric,
+.tile-wall[data-count="10"] .tile__metric,
+.tile-wall[data-count="11"] .tile__metric,
+.tile-wall[data-count="12"] .tile__metric,
+.tile-wall[data-count="16"] .tile__metric,
+.tile-wall[data-count="17"] .tile__metric,
+.tile-wall[data-count="18"] .tile__metric,
+.tile-wall[data-count="20"] .tile__metric,
+.tile-wall[data-count="21"] .tile__metric,
+.tile-wall[data-count="22"] .tile__metric,
+.tile-wall[data-count="23"] .tile__metric,
+.tile-wall[data-count="24"] .tile__metric,
+.tile-wall[data-count="25"] .tile__metric,
+.tile-wall[data-count="26"] .tile__metric,
+.tile-wall[data-count="27"] .tile__metric,
+.tile-wall[data-count="28"] .tile__metric,
+.tile-wall[data-count="29"] .tile__metric,
+.tile-wall[data-count="30"] .tile__metric,
+.tile-wall[data-count="31"] .tile__metric,
+.tile-wall[data-count="32"] .tile__metric,
+.tile-wall[data-count="33"] .tile__metric,
+.tile-wall[data-count="34"] .tile__metric,
+.tile-wall[data-count="35"] .tile__metric,
+.tile-wall[data-count="36"] .tile__metric { display: none; }
+
+.tile {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--ui-01);
+  border: 1px solid var(--ui-03);
+  border-top-width: 4px;
+  min-height: 0;
+}
+
+.tile--high { border-top-color: var(--status-high); }
+.tile--medium { border-top-color: var(--status-medium); }
+.tile--clear { border-top-color: var(--status-clear); }
+
+.tile:focus-visible { outline: 3px solid var(--interactive); outline-offset: 2px; }
+
+.tile__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.tile__unavailable {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 100%;
+  padding: var(--space-2);
+  text-align: center;
+  color: var(--text-helper);
+  background: repeating-linear-gradient(
+    45deg, var(--ui-01), var(--ui-01) 10px, var(--ui-02) 10px, var(--ui-02) 20px);
+}
+
+.tile__unavailable-note { font-size: var(--fs-tile); }
+
+/* Fixed single-line height, always: a caption that is allowed to wrap grows
+   taller with tile count (more columns, narrower tiles, longer wraps), and
+   that growth has no natural ceiling -- a long enough label can still need
+   a 3rd line even after the metric is dropped (see the land-use scene's
+   "Pelalawan Estate and Mill - changed areas"). Truncating the label with
+   ellipsis instead means the caption's height never depends on label length
+   or tile width at all. The full label is still on the figure's aria-label
+   for anyone who needs the untruncated text. */
+.tile__caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.5rem 0.8rem;
+  background: rgba(22, 22, 22, 0.88);
+  font-size: var(--fs-tile);
+}
+
+.tile__label {
+  color: var(--text-01);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.tile__metric {
+  margin-left: auto;
+  color: var(--text-02);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex: none;
+}
+
+/* Status is colour PLUS text, always -- and inside the tile caption it must
+   never be the thing that shrinks: flex: none keeps it at its own content
+   width so only the label (which truncates) gives up space. */
+.status { display: inline-flex; align-items: center; gap: 0.4rem; flex: none; }
+
+.status__dot {
+  width: 0.7rem; height: 0.7rem;
+  border-radius: 50%;
+  flex: none;
+}
+
+.status__dot--high { background: var(--status-high); }
+.status__dot--medium { background: var(--status-medium); }
+.status__dot--clear { background: var(--status-clear); }
+
+.status__text { color: var(--text-02); white-space: nowrap; }
+
+/* ---------- Right rail: locator demoted, watchlist ---------- */
+
+.usecase-rail {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+.rail-label {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-tile);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--text-helper);
+}
+
+.locator-box, .rail-list {
+  background: var(--ui-01);
+  border: 1px solid var(--ui-03);
+  padding: var(--space-2);
+  min-height: 0;
+}
+
+.locator { width: 100%; height: auto; display: block; }
+.locator__grid { stroke: var(--ui-03); stroke-width: 0.15; }
+.locator__point--high { fill: var(--status-high); }
+.locator__point--medium { fill: var(--status-medium); }
+.locator__point--clear { fill: var(--status-clear); }
+
+.rail-list { overflow: hidden; }
+
+.rail-list__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem var(--space-2);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--ui-03);
+  font-size: var(--fs-tile);
+}
+
+.rail-list__name { color: var(--text-01); }
+.rail-list__value { grid-column: 1 / -1; color: var(--text-helper); font-variant-numeric: tabular-nums; }
+
+.var-footer {
+  background: var(--ui-01);
+  border-left: 4px solid var(--interactive);
+  padding: var(--space-2);
+}
+
+.var-footer__value {
+  display: block;
+  font-size: var(--fs-panel);
+  color: var(--text-01);
+  font-variant-numeric: tabular-nums;
+}
+
+.var-footer__note {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: var(--fs-tile);
+  color: var(--text-helper);
+}
+
+/* ---------- Overview scene: the reference triptych ---------- */
+
+.scene--overview {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+/* tiles and bullets both get an explicit fr share of whatever height is left
+   after the head and footer. An "auto" row sized from the tiles' own
+   aspect-ratio content was tried and rejected: the row's auto-track size and
+   the aspect-ratio content's rendered size were computed from two different
+   passes and disagreed, so the tile image overflowed into the bullet list
+   below it. Explicit fr rows on both, with height:100% + object-fit: cover
+   doing the cropping (the same pattern the tile-wall already uses), can
+   never disagree with their own container by construction. */
+.panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1.4fr) auto;
+  gap: var(--space-2);
+  background: var(--ui-01);
+  border: 1px solid var(--ui-03);
+  padding: var(--space-3);
+  min-height: 0;
+}
+
+.panel__head { display: flex; gap: var(--space-2); align-items: flex-start; }
+
+.panel__number {
+  flex: none;
+  width: 2.2rem; height: 2.2rem;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--interactive);
+  color: var(--ui-background);
+  font-weight: 600;
+  font-size: var(--fs-body);
+}
+
+.panel__title {
+  margin: 0;
+  font-size: var(--fs-panel);
+  font-weight: 600;
+  color: var(--text-01);
+  line-height: 1.15;
+}
+
+.panel__subtitle { margin: 0.2rem 0 0; font-size: var(--fs-body); color: var(--text-helper); }
+
+.panel__tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+/* Each overview panel is only two tiles wide inside a three-panel triptych,
+   which makes these the narrowest tiles anywhere on the wall -- narrower
+   even than the land-use scene's 36-wide grid. The status text alone (e.g.
+   "High exposure") plus the metric already exceeds that width before the
+   label gets a single pixel, which crushes the label to zero width instead
+   of a readable truncation. The per-tile metric duplicates the panel's own
+   var-footer total immediately below it, so drop it here the same way the
+   dense tile-wall grids do, freeing the width for the label and status. */
+.panel__tiles .tile__metric { display: none; }
+
+.panel__bullets { margin: 0; padding-left: 1.2rem; color: var(--text-02); line-height: 1.6; }
+.panel__bullets li { margin-bottom: 0.4rem; }
+
+.total-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  background: var(--interactive);
+  color: var(--ui-background);
+  padding: var(--space-2) var(--space-4);
+}
+
+.total-band__label { font-size: var(--fs-body); letter-spacing: 0.08em; }
+.total-band__value { font-size: var(--fs-headline); line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* ---------- Ticker, filmstrip, disclaimer ---------- */
+
+.ticker {
+  background: #2d0709;
+  border: 1px solid #5c1f24;
+  border-left: 4px solid var(--support-error);
+  color: #ff8389;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.filmstrip { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-2); }
+
+.filmstrip__item {
+  position: relative;
+  overflow: hidden;
+  background: var(--ui-01);
+  border: 1px solid var(--ui-03);
+  color: var(--text-helper);
+  font: inherit;
+  font-size: var(--fs-body);
+  padding: var(--space-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.filmstrip__item--active { border-color: var(--interactive); color: var(--interactive); }
+
+.filmstrip__progress {
+  position: absolute;
+  left: 0; bottom: 0; height: 3px;
+  background: var(--interactive);
+  animation: filmstrip-progress linear both;
+}
+
+@keyframes filmstrip-progress { from { width: 0; } to { width: 100%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .filmstrip__progress { animation: none; width: 100%; }
+}
+
+body.is-wall-mode .filmstrip__item { cursor: default; }
+
+.disclaimer { margin: 0; font-size: var(--fs-tile); color: var(--text-helper); text-align: right; }
+
+/* ---------- Overlays ---------- */
+
+.lightbox, .assumptions {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(22, 22, 22, 0.96);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.lightbox__close, .assumptions__close {
+  position: absolute;
+  top: var(--space-3); right: var(--space-3);
+  background: var(--ui-01);
+  border: 1px solid var(--ui-03);
+  color: var(--text-01);
+  font: inherit;
+  font-size: var(--fs-body);
+  padding: var(--space-1) var(--space-3);
+  cursor: pointer;
+}
+
+.lightbox__figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); align-items: center; }
+.lightbox__figure img { max-width: 70vw; max-height: 72vh; border: 1px solid var(--ui-03); }
+.lightbox__figure figcaption { font-size: var(--fs-panel); color: var(--text-01); }
+
+.assumptions { align-items: stretch; justify-content: flex-start; }
+.assumptions h2 { margin: 0; font-size: var(--fs-panel); color: var(--text-01); }
+.assumptions__lede { margin: 0; color: var(--text-helper); }
+
+.assumptions pre {
+  margin: 0;
+  overflow: auto;
+  background: var(--ui-01);
+  border: 1px solid var(--ui-03);
+  padding: var(--space-3);
+  font-family: 'Courier New', Consolas, monospace;
+  font-size: var(--fs-body);
+  color: var(--text-02);
+  line-height: 1.6;
+}
+
+/* ---------- Setup error ---------- */
+
+.setup-error {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: var(--space-4);
+  text-align: center;
+}
+
+.setup-error h1 { margin: 0; font-size: var(--fs-panel); color: var(--text-01); }
+
+.setup-error pre {
+  background: var(--ui-01);
+  border: 1px solid var(--ui-03);
+  padding: var(--space-3);
+  font-family: 'Courier New', Consolas, monospace;
+  font-size: var(--fs-body);
+  color: var(--text-02);
+  max-width: 90vw;
+  overflow-x: auto;
+}
