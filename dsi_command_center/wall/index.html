@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSI Geospatial Risk Command</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="setup-error" class="setup-error" hidden>
+    <h1>No wall data found</h1>
+    <p>The wall renders <code>data/wall.json</code>, which has not been built yet.</p>
+    <p>Run the build, then reload this page:</p>
+    <pre>python -m dsi_command_center.pipeline.build --synthetic --built-at "$(date -Iseconds)"</pre>
+  </div>
+
+  <main id="wall" class="wall" hidden>
+    <header class="wall-header">
+      <div class="wall-header__titles">
+        <h1 id="scene-title" class="wall-header__title"></h1>
+        <p id="scene-subtitle" class="wall-header__subtitle"></p>
+      </div>
+      <div class="wall-header__meta">
+        <span id="stale-chip" class="chip chip--stale" hidden>DATA STALE</span>
+        <span id="scenario-chip" class="chip chip--scenario" hidden></span>
+        <span id="built-at" class="wall-header__built"></span>
+        <span id="mode-chip" class="chip"></span>
+      </div>
+    </header>
+
+    <section id="scene-body" class="scene-body"></section>
+
+    <div id="ticker" class="ticker" hidden></div>
+
+    <nav id="filmstrip" class="filmstrip"></nav>
+
+    <p class="disclaimer" id="disclaimer"></p>
+  </main>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lightbox__close" data-close aria-label="Close">Close</button>
+    <figure class="lightbox__figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <aside id="assumptions" class="assumptions" hidden>
+    <button class="assumptions__close" data-close aria-label="Close">Close</button>
+    <h2>Assumptions</h2>
+    <p class="assumptions__lede">
+      Every figure on this wall is computed from the values below. Nothing here
+      is audited.
+    </p>
+    <pre id="assumptions-body"></pre>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
