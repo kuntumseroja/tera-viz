@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from dsi_demo.change_detection import (
+from geo_core.change_detection import (
     compute_footprint_growth,
     compute_forest_loss,
     compute_class_area_delta,

@@ -13,12 +13,12 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import hex2color, LinearSegmentedColormap
 from terratorch.registry import FULL_MODEL_REGISTRY
 
-from dsi_demo.change_detection import (
+from geo_core.change_detection import (
     compute_class_area_delta,
     compute_footprint_growth,
     compute_forest_loss,
 )
-from dsi_demo.composite_score import (
+from geo_core.composite_score import (
     compute_boundary_excursion,
     compute_composite_risk,
     compute_disturbance_pressure,

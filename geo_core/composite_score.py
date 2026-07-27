@@ -1,7 +1,7 @@
 """
 Composite risk-score fusion, generalized from terragrid/iri.py's weighted
-multi-component pattern (see `git show feature/terragrid-challenge:terragrid/iri.py`)
-for DSI's fraud-detection and compliance use cases.
+multi-component pattern (see `git show feature/terragrid-challenge:terragrid/iri.py`).
+Domain-free: callers supply the component maps and their weights.
 """
 import numpy as np
 from scipy.ndimage import distance_transform_edt

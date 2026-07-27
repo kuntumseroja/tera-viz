@@ -6,7 +6,7 @@ import numpy as np
 import rasterio
 import torch
 
-from dsi_demo.boundary_utils import rasterize_boundary_mask
+from geo_core.boundary_utils import rasterize_boundary_mask
 from dsi_demo.dsi_config import DSI_SITES, DSI_SITE_SLUGS
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

@@ -19,7 +19,7 @@ from rasterio.windows import from_bounds
 
 from dsi_demo.dsi_config import DSI_SITES, DSI_SITE_SLUGS
 from dsi_demo.geo_utils import latlon_to_utm
-from dsi_demo.sar_ingest import fetch_sar_tile
+from geo_core.sar_ingest import fetch_sar_tile
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 OUTPUT_DIR = os.path.join(os.path.dirname(SCRIPT_DIR), "demo_data", "dsi")

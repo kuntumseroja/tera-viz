@@ -3,7 +3,7 @@ import pytest
 from rasterio.transform import from_origin
 from shapely.geometry import Polygon
 
-from dsi_demo.boundary_utils import rasterize_boundary_mask
+from geo_core.boundary_utils import rasterize_boundary_mask
 
 
 def _write_test_boundary(tmp_path):

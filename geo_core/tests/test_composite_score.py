@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from dsi_demo.composite_score import (
+from geo_core.composite_score import (
     compute_disturbance_pressure,
     compute_boundary_excursion,
     compute_composite_risk,
