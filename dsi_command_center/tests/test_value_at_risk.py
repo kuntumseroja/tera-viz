@@ -145,8 +145,21 @@ def test_format_range_zero_low_bound():
     assert format_range((0.0, 1_500_000_000.0)) == "USD 0-1.5B"
 
 
-def test_format_range_equal_bounds():
-    assert format_range((1_500_000_000.0, 1_500_000_000.0)) == "USD 1.5-1.5B"
+def test_format_range_falls_back_to_the_low_bound_unit_to_avoid_rounding_it_to_zero():
+    """The high bound (150,000) sits just above the M threshold, but scaling
+    the nonzero low bound (11,933) by that unit rounds it to 'USD 0.0M' --
+    visually indistinguishable from nothing at risk. This is reachable with
+    real data: the smallest corridor in the registry (riau_cpo, 2400 tpd) at
+    low exposure produces four-figure values, and the registry's own
+    assumptions allow a spread up to ~12.6x. The fix must fall back to the
+    low bound's own (plain) unit instead."""
+    assert format_range((11_933.0, 150_000.0)) == "USD 11,933-150,000"
+
+
+def test_format_range_equal_bounds_reads_as_a_single_figure():
+    """A range whose ends are identical is not a range -- it should read as
+    one figure via format_usd, not as 'USD 1.5-1.5B'."""
+    assert format_range((1_500_000_000.0, 1_500_000_000.0)) == "USD 1.5B"
 
 
 def test_format_range_both_bounds_zero():

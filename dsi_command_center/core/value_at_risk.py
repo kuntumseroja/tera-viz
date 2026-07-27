@@ -100,11 +100,14 @@ def format_usd(value):
 
 
 def format_range(range_tuple):
-    """Render a range with both bounds in the high bound's unit.
+    """Render a range with both bounds in a shared unit.
 
     'USD 0.8-1.5B' with a single unit suffix.
 
-    Both bounds are always displayed in the unit determined by the high
+    A collapsed range -- low == high -- is not a range at all, so it renders
+    as a single figure via format_usd instead of a degenerate "X-X" pair.
+
+    Both bounds are normally displayed in the unit determined by the high
     bound's magnitude. This is safe because these ranges are built from
     bounded multiplicative factors in registry/economics.yaml: disruption
     days reach at most a 4x ratio (wildfire medium 4/1, volcanic low 2/0.5),
@@ -117,6 +120,18 @@ def format_range(range_tuple):
     enough for the low bound to round away to nearly zero in the shared unit.
     The result reads cleanly at distance.
 
+    But the high bound's unit is only a default, not a guarantee: a nonzero
+    low bound must never render as "0.0" -- on a wall, that reads as nothing
+    at risk, which is exactly the failure format_usd's own plain-figure
+    bucket exists to prevent for a single figure. When the high bound sits
+    just above the 100,000 M threshold and the range is wide (e.g. the
+    smallest corridor in the registry, riau_cpo at 2400 tpd, under low
+    exposure), scaling the low bound by the high bound's unit can round it
+    away to zero even though it is a real, nonzero figure. In that case both
+    bounds fall back to the low bound's own unit instead -- here, that means
+    both bounds render in the low bound's plain bucket, with thousands
+    separators and no unit suffix.
+
     A range can also never straddle the plain and "M" buckets in a way that
     hides the low bound: when the high bound sits below the 100,000 M
     threshold, both bounds fall in the plain bucket together and render with
@@ -126,10 +141,16 @@ def format_range(range_tuple):
     if high <= 0:
         return "USD 0"
 
-    high_divisor, high_unit = _scale(high)
-
     if low <= 0:
+        high_divisor, high_unit = _scale(high)
         return f"USD 0-{_digits(high / high_divisor, high_unit)}{high_unit}"
+
+    if low == high:
+        return format_usd(low)
+
+    high_divisor, high_unit = _scale(high)
+    if _digits(low / high_divisor, high_unit) == "0.0":
+        high_divisor, high_unit = _scale(low)
 
     return (f"USD {_digits(low / high_divisor, high_unit)}"
             f"-{_digits(high / high_divisor, high_unit)}{high_unit}")
