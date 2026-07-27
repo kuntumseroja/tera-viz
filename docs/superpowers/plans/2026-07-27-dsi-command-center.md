@@ -3614,7 +3614,8 @@ git commit -m "feat(dsi-cc): imagery tile rendering"
 - Consumes: all three use-case payloads, `core.value_at_risk.{aggregate, format_range, DISCLAIMER}`, `jsonschema`.
 - Produces:
   - `pipeline.build_scenes.SCENE_IDS = ["overview", "uc1_disaster_corridor", "uc2_landuse_change", "uc3_port_bottleneck"]`
-  - `pipeline.build_scenes.build(registry, uc1_result, uc2_result, uc3_result, tiles_by_site, built_at, active_scenario_ids=()) -> dict`
+  - `pipeline.build_scenes.build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site) -> dict` with keys `headline`, `scenes`
+  - `pipeline.build_scenes.build(registry, baseline, tiles_by_site, built_at, variants=()) -> dict`, where `variants` is a sequence of `(Scenario, scene_set)` pairs
   - `pipeline.build_scenes.validate(payload) -> None`, raising `jsonschema.ValidationError`
   - `pipeline.build_scenes.SCHEMA_PATH`
 
@@ -3628,7 +3629,7 @@ This is the contract. Writing it first means the assembler is built against a fi
   "title": "DSI Command Center wall payload",
   "type": "object",
   "required": ["built_at", "registry_hash", "headline", "assumptions",
-               "stale_after_hours", "disclaimer", "scenes"],
+               "stale_after_hours", "disclaimer", "scenes", "variants"],
   "additionalProperties": false,
   "properties": {
     "built_at": {"type": "string"},
@@ -3641,6 +3642,19 @@ This is the contract. Writing it first means the assembler is built against a fi
         "required": ["id", "name"],
         "properties": {"id": {"type": "string"}, "name": {"type": "string"},
                        "window": {"type": "string"}}
+      }
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scenario_id", "name", "headline", "scenes"],
+        "properties": {
+          "scenario_id": {"type": "string"},
+          "name": {"type": "string"},
+          "headline": {"type": "object"},
+          "scenes": {"type": "array", "minItems": 4}
+        }
       }
     },
     "stale_after_hours": {"type": "number", "exclusiveMinimum": 0},
@@ -3796,11 +3810,15 @@ TILES = {
 }
 
 
-def _build(**overrides):
-    kwargs = dict(registry=_registry(), uc1_result=UC1, uc2_result=UC2,
-                  uc3_result=UC3, tiles_by_site=TILES, built_at=BUILT_AT)
-    kwargs.update(overrides)
-    return build_scenes.build(**kwargs)
+def _scene_set(registry, tiles_by_site=TILES, uc1_result=UC1):
+    return build_scenes.build_scene_set(registry, uc1_result, UC2, UC3, tiles_by_site)
+
+
+def _build(tiles_by_site=TILES, variants=()):
+    registry = _registry()
+    return build_scenes.build(
+        registry, _scene_set(registry, tiles_by_site), tiles_by_site,
+        BUILT_AT, variants=variants)
 
 
 def test_payload_validates_against_the_schema():
@@ -3862,9 +3880,36 @@ def test_available_scenarios_are_listed_for_the_briefing_toggle():
     assert payload["active_scenario"] is None
 
 
-def test_active_scenario_is_recorded_when_one_is_applied():
-    payload = _build(active_scenario_ids=["barito_flood"])
-    assert payload["active_scenario"] == "barito_flood"
+def test_baseline_ships_with_no_scenario_active_and_no_variants_by_default():
+    payload = _build()
+    assert payload["active_scenario"] is None
+    assert payload["variants"] == []
+
+
+def test_a_variant_carries_its_own_scenes_and_headline():
+    """The wall does no computing, so anything S can show must ship in the file."""
+    registry = _registry()
+    escalated = dict(UC1, var_usd=[2e9, 4e9], var_label="USD 2.0-4.0B")
+    variant_set = build_scenes.build_scene_set(registry, escalated, UC2, UC3, TILES)
+
+    payload = _build(variants=[(registry.scenarios["barito_flood"], variant_set)])
+
+    assert len(payload["variants"]) == 1
+    variant = payload["variants"][0]
+    assert variant["scenario_id"] == "barito_flood"
+    assert variant["name"] == "Barito Basin Flood"
+    assert len(variant["scenes"]) == len(build_scenes.SCENE_IDS)
+    assert variant["headline"]["total_var_usd"][1] > \
+        payload["headline"]["total_var_usd"][1]
+
+
+def test_variant_scenes_validate_against_the_same_schema_as_the_baseline():
+    registry = _registry()
+    variant_set = _scene_set(registry)
+    payload = _build(variants=[(registry.scenarios["barito_flood"], variant_set)])
+
+    build_scenes.validate(payload)
+    assert [s["id"] for s in payload["variants"][0]["scenes"]] == build_scenes.SCENE_IDS
 
 
 def test_validate_rejects_a_payload_missing_a_required_field():
@@ -4045,9 +4090,13 @@ def _overview_scene(uc1_result, uc2_result, uc3_result, uc1_tiles, uc2_tiles, uc
     }
 
 
-def build(registry, uc1_result, uc2_result, uc3_result, tiles_by_site,
-          built_at, active_scenario_ids=()):
-    """Assemble the complete wall payload. Does not write it -- see build.py."""
+def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site):
+    """The four scenes and their combined headline for one scenario state.
+
+    Called once for the baseline and once per scenario variant. Only use case 1
+    differs between them -- hazards drive corridor exposure, and nothing else
+    reads the hazard layer -- so callers reuse the same uc2/uc3 results.
+    """
     uc1_tiles = _uc1_tiles(uc1_result, registry, tiles_by_site)
     uc2_tiles = _uc2_tiles(uc2_result, tiles_by_site)
     uc3_tiles = _uc3_tiles(uc3_result, tiles_by_site)
@@ -4124,21 +4173,39 @@ def build(registry, uc1_result, uc2_result, uc3_result, tiles_by_site,
         },
     ]
 
-    active = list(active_scenario_ids)
+    return {
+        "headline": {"total_var_usd": [total[0], total[1]],
+                     "total_var_label": format_range(total)},
+        "scenes": scenes,
+    }
+
+
+def build(registry, baseline, tiles_by_site, built_at, variants=()):
+    """Assemble the complete wall payload from a baseline scene set and variants.
+
+    `baseline` and each entry's scene set come from `build_scene_set`. Shipping
+    every scenario in one payload is what lets the wall switch between them
+    instantly -- it does no computing, so anything it can show must already be
+    in the file.
+    """
     return {
         "built_at": built_at,
         "registry_hash": registry.hash,
-        "active_scenario": active[0] if active else None,
+        "active_scenario": None,
         "available_scenarios": [
             {"id": s.id, "name": s.name, "window": s.window}
             for s in registry.scenarios.values()
         ],
+        "variants": [
+            {"scenario_id": scenario.id, "name": scenario.name,
+             "headline": scene_set["headline"], "scenes": scene_set["scenes"]}
+            for scenario, scene_set in variants
+        ],
         "stale_after_hours": registry.economics.get("stale_after_hours", 36),
         "disclaimer": DISCLAIMER,
         "assumptions": registry.economics,
-        "headline": {"total_var_usd": [total[0], total[1]],
-                     "total_var_label": format_range(total)},
-        "scenes": scenes,
+        "headline": baseline["headline"],
+        "scenes": baseline["scenes"],
     }
 ```
 
@@ -4149,7 +4216,7 @@ def build(registry, uc1_result, uc2_result, uc3_result, tiles_by_site,
 - [ ] **Step 6: Run the tests to verify they pass**
 
 Run: `python -m pytest dsi_command_center/tests/test_build_scenes.py -q`
-Expected: PASS, 12 tests.
+Expected: PASS, 14 tests.
 
 - [ ] **Step 7: Commit**
 
@@ -4173,7 +4240,7 @@ The build has two modes. `--synthetic` generates deterministic rasters with no n
 - Consumes: everything above.
 - Produces:
   - `pipeline.synthetic.synthetic_site_arrays(asset_id) -> dict` with keys `s2_t0`, `s2_t1`, `lulc_t0`, `lulc_t1`, `sar`, deterministic for a given `asset_id`
-  - `pipeline.build.run(registry_dir, data_dir, out_dir, built_at, synthetic=False, model_size="base", timesteps=6, active_scenario_ids=()) -> dict` (the validated payload it wrote)
+  - `pipeline.build.run(registry_dir, data_dir, out_dir, built_at, synthetic=False, model_size="base", timesteps=6) -> dict` (the validated payload it wrote)
   - `pipeline.build.main(argv=None) -> int` — CLI entrypoint
 
 - [ ] **Step 1: Write the failing test**
@@ -4257,13 +4324,31 @@ def test_all_twelve_sites_reach_the_payload(tmp_path):
     assert set(load_registry(REGISTRY_DIR).assets) == site_ids
 
 
-def test_activating_a_scenario_changes_the_headline(tmp_path):
-    baseline = _run(tmp_path / "base")
-    escalated = _run(tmp_path / "flood", active_scenario_ids=["barito_flood"])
+def test_every_registry_scenario_ships_as_a_variant(tmp_path):
+    payload = _run(tmp_path)
+    registry = load_registry(REGISTRY_DIR)
 
-    assert escalated["active_scenario"] == "barito_flood"
-    assert escalated["headline"]["total_var_usd"][1] >= \
-        baseline["headline"]["total_var_usd"][1]
+    assert {v["scenario_id"] for v in payload["variants"]} == set(registry.scenarios)
+    assert payload["active_scenario"] is None
+
+
+def test_a_scenario_variant_raises_the_headline_above_baseline(tmp_path):
+    """If activating a flood does not move the number, the wall shows nothing."""
+    payload = _run(tmp_path)
+    baseline_high = payload["headline"]["total_var_usd"][1]
+
+    assert any(v["headline"]["total_var_usd"][1] > baseline_high
+               for v in payload["variants"]), \
+        "no scenario escalated the headline above baseline"
+
+
+def test_variant_scenes_reference_the_same_tiles_as_the_baseline(tmp_path):
+    """Variants re-score; they must not re-render or drop imagery."""
+    payload = _run(tmp_path)
+    baseline_imgs = {t["img"] for s in payload["scenes"] for t in s["tiles"]}
+    for variant in payload["variants"]:
+        variant_imgs = {t["img"] for s in variant["scenes"] for t in s["tiles"]}
+        assert variant_imgs == baseline_imgs
 
 
 def test_cli_runs_end_to_end_in_synthetic_mode(tmp_path):
@@ -4399,20 +4484,15 @@ def _load_real_arrays(asset, paths, analyzer):
             "lulc_t0": lulc_t0, "lulc_t1": lulc_t1}
 
 
-def _boundary_mask(shape):
-    """The AOI covers the whole tile, so the mask is the whole tile.
-
-    Registry AOIs are 2.4 km squares matched to the tile footprint, so no
-    change can fall outside one. Excursion is therefore always zero in the
-    demo registry -- a real concession boundary would make it meaningful.
-    Returning None rather than an all-True mask keeps that honest: the scorer
-    reports no excursion claim rather than a computed zero.
-    """
-    return None
+# Registry AOIs are 2.4 km squares matched to the tile footprint, so no change
+# can fall outside one. Passing None rather than an all-True mask keeps that
+# honest: the scorer reports no excursion claim rather than a computed zero.
+# Supply real concession polygons here to make the metric meaningful.
+BOUNDARY_MASK = None
 
 
 def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
-        model_size="base", timesteps=6, active_scenario_ids=()):
+        model_size="base", timesteps=6):
     """Run the whole pipeline and write wall.json plus tiles into `out_dir`."""
     registry = load_registry(registry_dir)
     print(f"[build] registry {registry.hash} - {len(registry.assets)} assets, "
@@ -4442,8 +4522,7 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
         change_mask = None
 
         if lulc_t0 is not None and lulc_t1 is not None:
-            metrics = site_change_metrics(lulc_t0, lulc_t1,
-                                          _boundary_mask(lulc_t1.shape))
+            metrics = site_change_metrics(lulc_t0, lulc_t1, BOUNDARY_MASK)
             change_mask = metrics["new_disturbance_mask"]
             eo_signals_by_asset[asset.id] = eo_signal_for_site(lulc_t1)
 
@@ -4468,13 +4547,24 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
         signals = [eo_signals_by_asset.get(a, 0.0) for a in corridor.asset_ids]
         eo_signals[corridor.id] = max(signals) if signals else 0.0
 
-    uc1_result = uc1.score(registry, eo_signals, active_scenario_ids)
     uc2_result = uc2.score(uc2_entries)
     uc3_result = uc3.score(uc3_entries)
 
-    payload = build_scenes.build(
-        registry, uc1_result, uc2_result, uc3_result, tiles_by_site,
-        built_at, active_scenario_ids)
+    def scene_set_for(scenario_ids):
+        return build_scenes.build_scene_set(
+            registry, uc1.score(registry, eo_signals, scenario_ids),
+            uc2_result, uc3_result, tiles_by_site)
+
+    # Every scenario ships in the payload so the wall can switch between them
+    # instantly. Only use case 1 reads the hazard layer, so a variant costs one
+    # cheap re-score -- the expensive TerraMind pass above is shared by all.
+    baseline = scene_set_for(())
+    variants = [(scenario, scene_set_for([scenario.id]))
+                for scenario in registry.scenarios.values()]
+    print(f"[build] {len(variants)} scenario variant(s) included")
+
+    payload = build_scenes.build(registry, baseline, tiles_by_site,
+                                 built_at, variants=variants)
     build_scenes.validate(payload)
 
     os.makedirs(out_dir, exist_ok=True)
@@ -4500,13 +4590,10 @@ def main(argv=None):
     parser.add_argument("--model-size", default="base",
                         choices=["tiny", "small", "base", "large"])
     parser.add_argument("--timesteps", type=int, default=6)
-    parser.add_argument("--scenario", action="append", default=[],
-                        help="Scenario id to activate; repeatable")
-
     args = parser.parse_args(argv)
     run(args.registry_dir, args.data_dir, args.out_dir, args.built_at,
         synthetic=args.synthetic, model_size=args.model_size,
-        timesteps=args.timesteps, active_scenario_ids=args.scenario)
+        timesteps=args.timesteps)
     return 0
 
 
@@ -4517,7 +4604,7 @@ if __name__ == "__main__":
 - [ ] **Step 5: Run the tests to verify they pass**
 
 Run: `python -m pytest dsi_command_center/tests/test_build_golden.py -q`
-Expected: PASS, 10 tests.
+Expected: PASS, 12 tests.
 
 - [ ] **Step 6: Generate the committed demo artifact**
 
@@ -4652,7 +4739,7 @@ Add `"locator"` to the scene's `required` array.
 - [ ] **Step 5: Run the tests to verify they pass**
 
 Run: `python -m pytest dsi_command_center/tests/test_build_scenes.py -q`
-Expected: PASS, 15 tests.
+Expected: PASS, 17 tests.
 
 - [ ] **Step 6: Write `dsi_command_center/wall/tokens.css`**
 
@@ -4794,7 +4881,7 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
 
 **Interfaces:**
 - Consumes: `data/wall.json`, the DOM ids from Task 15.
-- Produces: `window.wallApp` exposing `{ state, goTo(index), next(), setMode(mode), toggleAssumptions(), openLightbox(tile), closeOverlays() }` for verification from the browser console. Renderers are supplied by Task 17 via `window.wallRenderers = { overview, useCase }`.
+- Produces: `window.wallApp` exposing `{ state, goTo(index), next(), setMode(mode), toggleAssumptions(), openLightbox(tile), closeOverlays(), togglePaused(), cycleScenario() }` for verification from the browser console. `state.variantIndex` is 0 for baseline and 1..n for `data.variants[i-1]`. Renderers are supplied by Task 17 via `window.wallRenderers = { overview, useCase }`.
 
 - [ ] **Step 1: Write `dsi_command_center/wall/app.js`**
 
@@ -4820,7 +4907,9 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
   var state = {
     data: null,
     sceneIndex: 0,
+    variantIndex: 0,
     mode: 'wall',
+    paused: false,
     timer: null,
     cursorTimer: null,
     burnInIndex: 0
@@ -4846,7 +4935,7 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
   }
 
   function renderHeader() {
-    var scene = state.data.scenes[state.sceneIndex];
+    var scene = activeSceneSet()[state.sceneIndex];
     $('scene-title').textContent = scene.title;
     $('scene-subtitle').textContent = scene.subtitle;
     $('built-at').textContent = 'Built ' + formatBuiltAt(state.data.built_at) +
@@ -4856,22 +4945,16 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
     $('stale-chip').hidden = !stale;
 
     var scenarioChip = $('scenario-chip');
-    if (state.data.active_scenario) {
-      var match = (state.data.available_scenarios || []).filter(function (s) {
-        return s.id === state.data.active_scenario;
-      })[0];
-      scenarioChip.textContent = 'SCENARIO: ' + (match ? match.name : state.data.active_scenario);
-      scenarioChip.hidden = false;
-    } else {
-      scenarioChip.hidden = true;
-    }
+    var scenarioName = activeScenarioName();
+    scenarioChip.textContent = scenarioName ? 'SCENARIO: ' + scenarioName : '';
+    scenarioChip.hidden = !scenarioName;
 
     $('mode-chip').textContent = state.mode === 'wall' ? 'OPS WALL' : 'BRIEFING';
     $('disclaimer').textContent = state.data.disclaimer;
   }
 
   function renderTicker() {
-    var scene = state.data.scenes[state.sceneIndex];
+    var scene = activeSceneSet()[state.sceneIndex];
     var ticker = $('ticker');
     var alerts = scene.alerts || [];
 
@@ -4888,7 +4971,7 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
     var strip = $('filmstrip');
     strip.textContent = '';
 
-    state.data.scenes.forEach(function (scene, index) {
+    activeSceneSet().forEach(function (scene, index) {
       var button = document.createElement('button');
       button.className = 'filmstrip__item' +
         (index === state.sceneIndex ? ' filmstrip__item--active' : '');
@@ -4896,7 +4979,7 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
       button.textContent = scene.title;
       button.addEventListener('click', function () { goTo(index); });
 
-      if (index === state.sceneIndex && state.mode === 'wall') {
+      if (index === state.sceneIndex && state.mode === 'wall' && !state.paused) {
         var progress = document.createElement('span');
         progress.className = 'filmstrip__progress';
         progress.style.animationDuration = ADVANCE_MS + 'ms';
@@ -4907,16 +4990,19 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
   }
 
   function renderScene() {
-    var scene = state.data.scenes[state.sceneIndex];
+    var scene = activeSceneSet()[state.sceneIndex];
     var body = $('scene-body');
     var renderers = window.wallRenderers || {};
+    // Renderers read data.headline for the overview total band, which differs
+    // per scenario, so hand them the active variant's headline.
+    var data = Object.assign({}, state.data, { headline: activeHeadline() });
 
     body.classList.remove('scene-body--entering');
     body.textContent = '';
 
     var rendered = scene.id === 'overview'
-      ? renderers.overview(scene, state.data)
-      : renderers.useCase(scene, state.data);
+      ? renderers.overview(scene, data)
+      : renderers.useCase(scene, data);
     body.appendChild(rendered);
 
     // Force a reflow so the entry transition replays on every scene change.
@@ -4929,7 +5015,7 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
   }
 
   function goTo(index) {
-    var count = state.data.scenes.length;
+    var count = activeSceneSet().length;
     state.sceneIndex = ((index % count) + count) % count;
     renderScene();
     restartTimer();
@@ -4939,9 +5025,15 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
 
   function restartTimer() {
     if (state.timer) { window.clearTimeout(state.timer); state.timer = null; }
-    if (state.mode === 'wall') {
+    if (state.mode === 'wall' && !state.paused) {
       state.timer = window.setTimeout(next, ADVANCE_MS);
     }
+  }
+
+  function togglePaused() {
+    state.paused = !state.paused;
+    restartTimer();
+    renderFilmstrip();
   }
 
   function setMode(mode) {
@@ -4987,14 +5079,33 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
     }
   }
 
+  /* Every scenario ships precomputed in wall.json, so switching is a swap of
+     which scene set is live -- no recompute, no fetch, no delay. Index 0 is
+     the baseline; 1..n are the variants in registry order. */
+  function scenarioStates() {
+    return [null].concat(state.data.variants || []);
+  }
+
+  function activeSceneSet() {
+    var variant = scenarioStates()[state.variantIndex];
+    return variant ? variant.scenes : state.data.scenes;
+  }
+
+  function activeHeadline() {
+    var variant = scenarioStates()[state.variantIndex];
+    return variant ? variant.headline : state.data.headline;
+  }
+
+  function activeScenarioName() {
+    var variant = scenarioStates()[state.variantIndex];
+    return variant ? variant.name : null;
+  }
+
   function cycleScenario() {
-    // Scenario switching needs a rebuilt payload, so the wall reports what is
-    // available rather than pretending it can recompute.
-    var available = state.data.available_scenarios || [];
-    if (!available.length) { return; }
-    window.console.info(
-      'Scenario switching is a build-time input. Rebuild with: ' +
-      available.map(function (s) { return '--scenario ' + s.id; }).join(' '));
+    var count = scenarioStates().length;
+    if (count < 2) { return; }
+    state.variantIndex = (state.variantIndex + 1) % count;
+    renderScene();
   }
 
   function onKeyDown(event) {
@@ -5003,8 +5114,10 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
     if (key === '0') { goTo(0); return; }
     if (key === '1' || key === '2' || key === '3') { goTo(parseInt(key, 10)); return; }
     if (key === ' ') {
+      // Pause/resume without changing mode: a presenter who hits Space in
+      // briefing mode wants the timer held, not the wall handed back to itself.
       event.preventDefault();
-      setMode(state.mode === 'wall' ? 'briefing' : 'wall');
+      togglePaused();
       return;
     }
     if (key === 'm' || key === 'M') {
@@ -5054,7 +5167,8 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
   window.wallApp = {
     state: state, goTo: goTo, next: next, setMode: setMode,
     toggleAssumptions: toggleAssumptions, openLightbox: openLightbox,
-    closeOverlays: closeOverlays
+    closeOverlays: closeOverlays, togglePaused: togglePaused,
+    cycleScenario: cycleScenario
   };
 
   window.addEventListener('DOMContentLoaded', function () {
@@ -5922,14 +6036,43 @@ Run via `javascript_tool`:
   press('m'); result.mode = window.wallApp.state.mode;
   press('a'); result.assumptionsOpen = !document.getElementById('assumptions').hidden;
   press('Escape'); result.assumptionsClosed = document.getElementById('assumptions').hidden;
+  press(' '); result.paused = window.wallApp.state.paused;
+  press(' ');
   press('m');
   return result;
 }())
 ```
 
-Expected: `{afterTwo: 2, afterZero: 0, mode: "briefing", assumptionsOpen: true, assumptionsClosed: true}`
+Expected: `{afterTwo: 2, afterZero: 0, mode: "briefing", assumptionsOpen: true, assumptionsClosed: true, paused: true}`
 
-- [ ] **Step 9: Verify the degraded states**
+- [ ] **Step 9: Verify scenario cycling swaps the numbers without a refetch**
+
+Run via `javascript_tool`:
+
+```javascript
+(function () {
+  function press(key) {
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true }));
+  }
+  var seen = [];
+  var total = (window.wallApp.state.data.variants || []).length + 1;
+  for (var i = 0; i < total; i++) {
+    seen.push({
+      index: window.wallApp.state.variantIndex,
+      chip: document.getElementById('scenario-chip').hidden
+        ? null : document.getElementById('scenario-chip').textContent,
+      headline: document.querySelector('.total-band__value')
+        ? document.querySelector('.total-band__value').textContent : null
+    });
+    press('s');
+  }
+  return { states: seen, wrappedBackToBaseline: window.wallApp.state.variantIndex === 0 };
+}())
+```
+
+Expected: `states` has one entry per scenario plus the baseline; the first has `index: 0` and `chip: null`; every later entry has a `chip` naming its scenario; at least one `headline` differs from the baseline's; and `wrappedBackToBaseline` is `true`.
+
+- [ ] **Step 10: Verify the degraded states**
 
 Temporarily rename the data file, reload, and confirm the setup message appears rather than a blank screen:
 
@@ -5948,7 +6091,7 @@ mv dsi_command_center/wall/data/wall.json.bak dsi_command_center/wall/data/wall.
 
 Reload and confirm the wall returns.
 
-- [ ] **Step 10: Verify both target resolutions**
+- [ ] **Step 11: Verify both target resolutions**
 
 Call `resize_window` with `{"width": 1920, "height": 1080}`, then `computer` with `{"action": "screenshot"}`.
 Then `resize_window` with `{"width": 3840, "height": 2160}` and screenshot again.
@@ -5962,11 +6105,11 @@ Expected in both: no horizontal scrollbar, no clipped panel, no overlapping text
 
 Expected: `scrollW <= clientW`.
 
-- [ ] **Step 11: Share the screenshots with the user**
+- [ ] **Step 12: Share the screenshots with the user**
 
 Send the 1920x1080 screenshot of the overview scene and of one use-case scene.
 
-- [ ] **Step 12: Commit**
+- [ ] **Step 13: Commit**
 
 ```bash
 git add dsi_command_center/wall/styles.css
@@ -6163,20 +6306,18 @@ Minutes on a GPU, hours on CPU:
 python -m dsi_command_center.pipeline.build --built-at "$(date -Iseconds)"
 ```
 
-Activate a scenario event to show the wall reacting:
-
-```bash
-python -m dsi_command_center.pipeline.build --synthetic \
-  --built-at "$(date -Iseconds)" --scenario barito_flood
-```
+Every scenario event in the registry is built into the payload automatically,
+so the wall can switch between them live. Press `S` during a briefing.
 
 ## Driving it in a meeting
 
 | Key | Action |
 |---|---|
 | `F` | Fullscreen |
-| `M` or `Space` | Switch between Ops Wall and Briefing |
+| `M` | Switch between Ops Wall and Briefing |
+| `Space` | Pause or resume the auto-advance |
 | `0` `1` `2` `3` | Jump to a scene |
+| `S` | Cycle scenario: baseline, then each event in the registry |
 | `A` | Show the assumptions behind every figure |
 | Click a tile | Enlarge it with that site's full metrics |
 | `Esc` | Close any overlay |
