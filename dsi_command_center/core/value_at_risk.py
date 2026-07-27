@@ -1,12 +1,20 @@
 """Parametric value-at-risk.
 
     exposed_value   = throughput_tpd * price_per_tonne * disruption_days * exposure_fraction
-    protected_value = exposed_value * protection_uplift
+    protected_value = exposed_value * protection_uplift * events_per_year
 
-Every input is a [low, high] range drawn from registry/economics.yaml, so every
-output is a range. `protection_uplift` -- the share of exposed value that
-earlier warning actually preserves -- is an assumption, not a measurement.
-Nothing here is audited.
+Every input is a [low, high] range drawn from registry/economics.yaml. Rather
+than multiplying those independent ranges straight through -- which would
+require price, duration, and uplift to all land at their best case
+simultaneously just to produce the "low" figure, compounding four unrelated
+tail assumptions into something that looks like a low estimate but is not --
+`corridor_var` computes one central estimate from the midpoint of every
+factor and presents a stated uncertainty band around it. `events_per_year`
+converts the per-event exposure into the annual figure the wall shows, since
+a corridor's risk is what it faces across a year, not what one event costs.
+`protection_uplift` -- the share of exposed value that earlier warning
+actually preserves -- is an assumption, not a measurement. Nothing here is
+audited.
 """
 
 DISCLAIMER = "Illustrative scenario · not audited actual savings."
@@ -37,19 +45,37 @@ def disruption_days_range(economics, hazard_types, band):
     return (float(worst[0]), float(worst[1]))
 
 
+def _mid(bounds):
+    return (bounds[0] + bounds[1]) / 2.0
+
+
 def corridor_var(throughput_tpd, commodity, exposure_score, days_range, economics):
-    """Protected-value range in USD for one corridor.
+    """Annual protected-value range in USD for one corridor.
 
     Raises KeyError for an unknown commodity rather than scoring it at zero --
     a silent zero would quietly erase a commodity from the headline total.
-    """
-    price_lo, price_hi = economics["price_usd_per_tonne"][commodity]
-    uplift_lo, uplift_hi = economics["protection_uplift"]
-    fraction = exposure_fraction(exposure_score)
-    days_lo, days_hi = days_range
 
-    low = throughput_tpd * price_lo * days_lo * fraction * uplift_lo
-    high = throughput_tpd * price_hi * days_hi * fraction * uplift_hi
+    A central estimate is built from the midpoint of every independent
+    factor -- price, disruption days, protection uplift, and events per
+    year -- then displayed as `central * (1 - uncertainty_band)` to
+    `central * (1 + uncertainty_band)`. This replaces multiplying the
+    factors' own [low, high] ranges straight through, which produced a "low"
+    bound that required every factor to be simultaneously best-case: a
+    compounded tail dressed up as a low estimate, not a real one.
+    """
+    price_range = economics["price_usd_per_tonne"][commodity]
+    uplift_range = economics["protection_uplift"]
+    events_range = economics["events_per_year"]
+    band = economics["uncertainty_band"]
+    fraction = exposure_fraction(exposure_score)
+    days_mid = _mid(days_range)
+
+    central = (
+        throughput_tpd * _mid(price_range) * days_mid * fraction
+        * _mid(uplift_range) * _mid(events_range)
+    )
+    low = central * (1.0 - band)
+    high = central * (1.0 + band)
     return (float(low), float(high))
 
 
@@ -118,17 +144,14 @@ def format_range(range_tuple):
     as a single figure via format_usd instead of a degenerate "X-X" pair.
 
     Both bounds are normally displayed in the unit determined by the high
-    bound's magnitude. This is safe because these ranges are built from
-    bounded multiplicative factors in registry/economics.yaml: disruption
-    days reach at most a 4x ratio (wildfire medium 4/1, volcanic low 2/0.5),
-    cpo's price ratio is 1100/700 = 1.571x, and protection_uplift is a fixed
-    2x, for a true worst case of roughly 12.6x -- e.g.
-    corridor_var(1_000_000, "cpo", 100.0, disruption_days_range(ECONOMICS,
-    ["wildfire"], "medium"), ECONOMICS) == (105_000_000.0, 1_320_000_000.0), which
-    renders as "USD 0.1-1.3B". Legibility holds until roughly 20x, so this
-    ~12.6x ceiling is comfortably inside the safe zone -- nowhere near wide
-    enough for the low bound to round away to nearly zero in the shared unit.
-    The result reads cleanly at distance.
+    bound's magnitude. This is safe because `corridor_var` no longer builds a
+    range by multiplying independent [low, high] factors straight through --
+    it derives a single central estimate and applies economics.yaml's fixed
+    `uncertainty_band` around it, so every range has exactly the same
+    low-to-high ratio: `(1 + band) / (1 - band)`, roughly 2x at the current
+    band of 0.33. Legibility holds until roughly 20x, so this ~2x ceiling is
+    nowhere near wide enough for the low bound to round away to nearly zero
+    in the shared unit. The result reads cleanly at distance.
 
     Invariant: a genuinely nonzero low bound must never render as "0.0" or "0" --
     on a wall, that reads as nothing at risk, which is exactly the failure

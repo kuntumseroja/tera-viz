@@ -265,7 +265,8 @@ def _load_economics(registry_dir, assets, hazards, scenarios):
         economics = yaml.safe_load(fh.read().decode("utf-8")) or {}
 
     for key in ("price_usd_per_tonne", "disruption_days", "protection_uplift",
-                "corridor_weights", "eo_gain", "uc2_weights", "uc3_weights",
+                "events_per_year", "uncertainty_band", "corridor_weights",
+                "eo_gain", "uc2_weights", "uc3_weights",
                 "change_disruption_days", "bottleneck_disruption_days"):
         _require(key in economics, f"economics.yaml is missing required key {key!r}")
 

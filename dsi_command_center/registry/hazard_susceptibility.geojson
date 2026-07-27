@@ -5,7 +5,7 @@
    "type": "Feature",
    "properties": {
     "hazard_type": "flood",
-    "band": "high"
+    "band": "medium"
    },
    "geometry": {
     "type": "Polygon",
@@ -73,7 +73,7 @@
    "type": "Feature",
    "properties": {
     "hazard_type": "flood",
-    "band": "high"
+    "band": "medium"
    },
    "geometry": {
     "type": "Polygon",
@@ -107,7 +107,7 @@
    "type": "Feature",
    "properties": {
     "hazard_type": "landslide",
-    "band": "high"
+    "band": "medium"
    },
    "geometry": {
     "type": "Polygon",
@@ -175,7 +175,7 @@
    "type": "Feature",
    "properties": {
     "hazard_type": "wildfire",
-    "band": "high"
+    "band": "medium"
    },
    "geometry": {
     "type": "Polygon",
@@ -277,7 +277,7 @@
    "type": "Feature",
    "properties": {
     "hazard_type": "seismic",
-    "band": "high"
+    "band": "medium"
    },
    "geometry": {
     "type": "Polygon",

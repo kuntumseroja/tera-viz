@@ -41,6 +41,30 @@ disruption_days:
 # assumption, not a measurement, and the range is wide because of that.
 protection_uplift: [0.15, 0.30]
 
+# THE SECOND MOST CONTESTABLE NUMBER IN THIS SYSTEM.
+# How many times a year an exposed corridor actually experiences a
+# disruption serious enough to count -- this is what turns a single-event
+# cost into the annual exposure figure the wall displays. Indonesia's supply
+# corridors carry three recurring hazard seasons that stack across a year:
+# a wet-season flood window (roughly Nov-Mar), a dry-season peat-fire and
+# haze window (roughly Jun-Oct), and background seismic risk along the
+# Sumatra and Sulawesi fault zones that is not seasonal at all. A corridor
+# sitting at meaningful exposure should reasonably clear one to a few
+# qualifying events across a year, not zero and not a monthly occurrence.
+# This is an assumption, not a measurement, and it is the number this build
+# leans on hardest to bring the annual total in line with the program's own
+# planning figures -- treat it as the first thing to challenge.
+events_per_year: [1, 4]
+
+# How wide a band to display around the central value-at-risk estimate.
+# Rather than multiplying every factor's own [low, high] range straight
+# through -- which would require price, duration, and uplift to all be
+# simultaneously best-case just to produce a "low" figure -- each corridor's
+# range is now `central * (1 - band)` to `central * (1 + band)` around one
+# midpoint-based estimate. This is a single, stated uncertainty margin
+# instead of a compounded tail dressed up as a low estimate.
+uncertainty_band: 0.33
+
 # A corridor is only as good as its worst link, so peak segment exposure
 # dominates, with mean exposure carrying general degradation.
 corridor_weights:

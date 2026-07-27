@@ -7,6 +7,8 @@ ECONOMICS = {
     "price_usd_per_tonne": {"coal": [85, 130], "cpo": [700, 1100],
                             "ferro_alloy": [1200, 1800]},
     "protection_uplift": [0.15, 0.30],
+    "events_per_year": [1, 4],
+    "uncertainty_band": 0.33,
     "uc3_weights": {"yard_change": 0.3, "coastal_flood": 0.4, "access": 0.3},
     "bottleneck_disruption_days": {"clear": [0, 1], "medium": [1, 4], "high": [4, 12]},
 }

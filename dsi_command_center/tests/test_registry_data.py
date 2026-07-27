@@ -100,6 +100,11 @@ def test_every_economics_range_is_ordered_low_to_high():
     assert 0 < econ["protection_uplift"][0] < 1
     assert 0 < econ["protection_uplift"][1] <= 1
 
+    assert econ["events_per_year"][0] <= econ["events_per_year"][1]
+    assert econ["events_per_year"][0] > 0
+
+    assert 0 < econ["uncertainty_band"] < 1
+
 
 def test_status_keyed_disruption_tables_increase_with_severity():
     registry = load_registry(REGISTRY_DIR)

@@ -13,6 +13,8 @@ ECONOMICS = {
         "seismic": {"low": [1, 2], "medium": [3, 10], "high": [10, 30]},
     },
     "protection_uplift": [0.15, 0.30],
+    "events_per_year": [1, 4],
+    "uncertainty_band": 0.33,
 }
 
 
@@ -41,16 +43,38 @@ def test_unknown_hazard_type_is_skipped_not_fatal():
     assert disruption_days_range(ECONOMICS, ["meteor", "flood"], "low") == (0.5, 1.0)
 
 
-def test_corridor_var_multiplies_through_the_whole_chain():
+def test_corridor_var_builds_a_central_estimate_with_a_stated_uncertainty_band():
+    """corridor_var no longer multiplies each factor's own [low, high] range
+    straight through -- that required price, duration, and uplift to all be
+    simultaneously best-case just to produce a "low" figure. It now takes the
+    midpoint of every factor (price, days, uplift, events_per_year) to build
+    one central annual estimate, then displays `central * (1 - band)` to
+    `central * (1 + band)` using economics.yaml's `uncertainty_band`.
+    """
     lo, hi = corridor_var(
         throughput_tpd=100000.0, commodity="coal", exposure_score=50.0,
         days_range=(3.0, 7.0), economics=ECONOMICS)
 
-    # lo: 100000 t/d * 85 USD/t * 3 d * 0.5 exposed * 0.15 uplift
-    assert lo == pytest.approx(100000 * 85 * 3 * 0.5 * 0.15)
-    # hi: 100000 t/d * 130 USD/t * 7 d * 0.5 exposed * 0.30 uplift
-    assert hi == pytest.approx(100000 * 130 * 7 * 0.5 * 0.30)
+    price_mid, days_mid, uplift_mid, events_mid = 107.5, 5.0, 0.225, 2.5
+    central = 100000 * price_mid * days_mid * 0.5 * uplift_mid * events_mid
+
+    assert lo == pytest.approx(central * (1 - 0.33))
+    assert hi == pytest.approx(central * (1 + 0.33))
     assert lo < hi
+
+
+def test_corridor_var_low_to_high_ratio_stays_near_two_not_nine():
+    """The old model multiplied four independent [low, high] ranges through,
+    which produced a ~9x low-to-high spread -- the low bound required price,
+    duration, and uplift to all land at their best case at once, which is not
+    a low estimate, it is a compounded tail. The new model's ratio is fixed
+    by `uncertainty_band` alone: (1 + band) / (1 - band), about 2x at 0.33 --
+    regardless of which corridor, commodity, or hazard band produced it.
+    """
+    lo, hi = corridor_var(100000.0, "coal", 50.0, (3.0, 7.0), ECONOMICS)
+    ratio = hi / lo
+    assert ratio == pytest.approx(1.985, abs=0.05)
+    assert ratio < 3.0
 
 
 def test_zero_exposure_produces_zero_value_at_risk():
@@ -120,18 +144,19 @@ def test_format_range_renders_both_bounds_in_the_higher_unit():
 
 
 def test_format_range_widest_realistic_spread():
-    """The widest ratio the registry's own assumptions can produce still reads
-    cleanly.
-
-    This is the true worst case from registry/economics.yaml: wildfire
-    medium / volcanic low disruption-day ratios reach 4x, cpo's price ratio
-    is 1100/700 = 1.571x, and protection_uplift is a fixed 2x, for a ~12.6x
-    spread (corridor_var(1_000_000, "cpo", 100.0, disruption_days_range(ECONOMICS,
-    ["wildfire"], "medium"), ECONOMICS) == (105_000_000.0, 1_320_000_000.0)). The
-    low bound must still be legible in the shared unit -- legibility holds
-    until roughly 20x, so this is comfortably inside the safe zone.
+    """Under the old model the widest ratio came from compounding independent
+    factor ranges (disruption days, price, protection_uplift) and reached
+    roughly 12.6x. corridor_var no longer produces a range that way -- every
+    range now has exactly the same low-to-high ratio, set once by
+    economics.yaml's `uncertainty_band` (0.33): (1 + 0.33) / (1 - 0.33),
+    about 2x. There is no wider or narrower case to hit; this test instead
+    pins that this shared ~2x ratio renders legibly at a representative
+    magnitude -- legibility holds until roughly 20x, so 2x is comfortably
+    inside the safe zone.
     """
-    assert format_range((105_000_000.0, 1_320_000_000.0)) == "USD 0.1-1.3B"
+    high = 1_320_000_000.0
+    low = high * (1 - 0.33) / (1 + 0.33)
+    assert format_range((low, high)) == "USD 0.7-1.3B"
 
 
 def test_format_range_both_bounds_below_the_scaling_threshold():
@@ -148,11 +173,12 @@ def test_format_range_zero_low_bound():
 def test_format_range_falls_back_to_the_low_bound_unit_to_avoid_rounding_it_to_zero():
     """The high bound (150,000) sits just above the M threshold, but scaling
     the nonzero low bound (11,933) by that unit rounds it to 'USD 0.0M' --
-    visually indistinguishable from nothing at risk. This is reachable with
-    real data: the smallest corridor in the registry (riau_cpo, 2400 tpd) at
-    low exposure produces four-figure values, and the registry's own
-    assumptions allow a spread up to ~12.6x. The fix must fall back to the
-    low bound's own (plain) unit instead."""
+    visually indistinguishable from nothing at risk. format_range must
+    handle this pair correctly regardless of what ratio corridor_var itself
+    produces day to day -- this test exercises the fallback logic directly
+    with a wide, arbitrary pair rather than one taken from a live corridor_var
+    call. The fix must fall back to the low bound's own (plain) unit
+    instead."""
     assert format_range((11_933.0, 150_000.0)) == "USD 11,933-150,000"
 
 

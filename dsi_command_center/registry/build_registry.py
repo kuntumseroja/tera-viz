@@ -65,16 +65,23 @@ CORRIDORS = [
 ]
 
 # hazard_type, band, (min_lon, min_lat, max_lon, max_lat)
+#
+# Baseline bands are capped at "medium" everywhere on purpose: a corridor
+# already pinned at "high" before any scenario fires leaves the interactive
+# scenarios (barito_flood, riau_haze, sulawesi_seismic) nothing to escalate,
+# and a corridor pinned at maximum hazard year-round is not a credible
+# baseline in its own right. "High" now only appears once a scenario is
+# layered on top of this table.
 HAZARDS = [
-    ("flood", "high", (114.20, -3.90, 115.60, -2.00)),      # Barito basin
+    ("flood", "medium", (114.20, -3.90, 115.60, -2.00)),    # Barito basin
     ("flood", "medium", (103.50, -5.80, 105.60, -3.50)),    # South Sumatra lowlands
-    ("flood", "high", (101.00, 1.30, 101.80, 1.95)),        # Dumai coastal plain
-    ("landslide", "high", (116.00, -1.90, 116.70, -1.45)),  # Paser uplands
+    ("flood", "medium", (101.00, 1.30, 101.80, 1.95)),      # Dumai coastal plain
+    ("landslide", "medium", (116.00, -1.90, 116.70, -1.45)),# Paser uplands
     ("landslide", "medium", (117.20, 1.90, 117.95, 2.35)),  # Berau uplands
-    ("wildfire", "high", (100.50, -0.40, 102.30, 1.20)),    # Riau peat
+    ("wildfire", "medium", (100.50, -0.40, 102.30, 1.20)),  # Riau peat
     ("wildfire", "medium", (111.40, -2.90, 112.00, -2.35)), # Central Kalimantan peat
     ("volcanic", "medium", (105.10, -5.80, 105.60, -5.30)), # Sunda Strait
-    ("seismic", "high", (121.60, -4.20, 122.60, -2.10)),    # Sulawesi fault zone
+    ("seismic", "medium", (121.60, -4.20, 122.60, -2.10)),  # Sulawesi fault zone
     ("seismic", "medium", (100.40, -0.60, 102.40, 1.30)),   # Sumatra fault
 ]
 

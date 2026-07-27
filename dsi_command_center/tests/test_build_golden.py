@@ -93,6 +93,23 @@ def test_a_scenario_variant_raises_the_headline_above_baseline(tmp_path):
         "no scenario escalated the headline above baseline"
 
 
+def test_every_scenario_variant_raises_the_headline_above_baseline(tmp_path):
+    """A presenter can press any of the three scenario keys during a demo, so
+    it is not enough for one of them to move the number -- barito_flood,
+    riau_haze, and sulawesi_seismic must each individually escalate the
+    headline above baseline. Before the baseline hazard bands were softened
+    to 'medium', every corridor a scenario could reach already sat at the
+    hazard layer's maximum band, so activating any scenario moved nothing."""
+    payload = _run(tmp_path)
+    baseline_high = payload["headline"]["total_var_usd"][1]
+    by_id = {v["scenario_id"]: v for v in payload["variants"]}
+
+    assert set(by_id) == {"barito_flood", "riau_haze", "sulawesi_seismic"}
+    for scenario_id, variant in by_id.items():
+        assert variant["headline"]["total_var_usd"][1] > baseline_high, (
+            f"{scenario_id} did not escalate the headline above baseline")
+
+
 def test_variant_scenes_reference_the_same_tiles_as_the_baseline(tmp_path):
     """Variants re-score; they must not re-render or drop imagery."""
     payload = _run(tmp_path)

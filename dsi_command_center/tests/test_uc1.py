@@ -13,6 +13,8 @@ ECONOMICS = {
         "seismic": {"low": [1, 2], "medium": [3, 10], "high": [10, 30]},
     },
     "protection_uplift": [0.15, 0.30],
+    "events_per_year": [1, 4],
+    "uncertainty_band": 0.33,
     "corridor_weights": {"max_segment": 0.7, "mean_segment": 0.3},
     "eo_gain": 0.4,
 }
