@@ -91,18 +91,16 @@ def format_usd(value):
 
 
 def format_range(range_tuple):
-    """Render a range, collapsing the unit when both bounds share one.
+    """Render a range with both bounds in the high bound's unit.
 
-    'USD 0.8-1.5B' rather than 'USD 0.8B-1.5B'.
+    'USD 0.8-1.5B' with a single unit suffix.
 
-    The two bounds can land in different natural units (low in the
-    hundreds of millions, high in the billions). When they are close
-    enough together to be the same order of magnitude -- the high bound
-    is not more than double the low one -- both are shown in the higher,
-    shared unit ('USD 0.8-1.5B'). When the range is wide enough that the
-    low bound would round away to almost nothing in the higher unit, each
-    bound keeps its own natural unit instead ('USD 900M-2.4B'), so the
-    spread is not hidden.
+    Both bounds are always displayed in the unit determined by the high
+    bound's magnitude. This is safe because these ranges are built from
+    bounded multiplicative factors in registry/economics.yaml (price ~1.5x,
+    disruption days ~2-3x, uplift 2x), so the widest achievable spread is
+    roughly 9x -- nowhere near wide enough for the low bound to round away
+    to nearly zero in the shared unit. The result reads cleanly at distance.
     """
     low, high = range_tuple
     if high <= 0:
@@ -113,15 +111,5 @@ def format_range(range_tuple):
     if low <= 0:
         return f"USD 0-{_digits(high / high_divisor, high_unit)}{high_unit}"
 
-    low_divisor, low_unit = _scale(low)
-
-    if low_unit == high_unit:
-        return (f"USD {_digits(low / low_divisor, low_unit)}"
-                f"-{_digits(high / high_divisor, high_unit)}{high_unit}")
-
-    if high <= 2 * low:
-        return (f"USD {_digits(low / high_divisor, high_unit)}"
-                f"-{_digits(high / high_divisor, high_unit)}{high_unit}")
-
-    return (f"USD {_digits(low / low_divisor, low_unit)}{low_unit}"
+    return (f"USD {_digits(low / high_divisor, high_unit)}"
             f"-{_digits(high / high_divisor, high_unit)}{high_unit}")

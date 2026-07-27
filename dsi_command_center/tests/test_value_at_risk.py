@@ -93,8 +93,19 @@ def test_format_range_collapses_a_shared_unit():
     assert format_range((210_000_000.0, 340_000_000.0)) == "USD 210-340M"
 
 
-def test_format_range_keeps_both_units_when_they_differ():
-    assert format_range((900_000_000.0, 2_400_000_000.0)) == "USD 900M-2.4B"
+def test_format_range_renders_both_bounds_in_the_higher_unit():
+    """Mixed-unit range is harder to read at a distance than a shared-unit one."""
+    assert format_range((900_000_000.0, 2_400_000_000.0)) == "USD 0.9-2.4B"
+
+
+def test_format_range_widest_realistic_spread():
+    """The widest ratio the economics assumptions can produce still reads cleanly.
+
+    This is roughly the widest spread realistically achievable from bounded
+    multiplicative factors in the economics (price ~1.5x, disruption days ~2-3x,
+    uplift 2x), and the low bound must still be legible in the shared unit.
+    """
+    assert format_range((400_000_000.0, 3_600_000_000.0)) == "USD 0.4-3.6B"
 
 
 def test_disclaimer_is_the_exact_required_string():
