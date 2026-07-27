@@ -810,7 +810,7 @@ Expected: FAIL with `RegistryError: registry file not found: .../registry/assets
 """Generate the demo registry GeoJSON from compact tables.
 
 Run with:
-    python -m dsi_command_center.registry.build_registry
+    venv/bin/python -m dsi_command_center.registry.build_registry
 
 Coordinates are public, approximate reference points for well-known
 Indonesian coal, palm-oil, and nickel/ferro-alloy operations and their export
@@ -2968,7 +2968,7 @@ def fetch_all(registry, data_dir, date_range_t0=DATE_RANGE_T0,
 ```bash
 mkdir -p dsi_command_center/pipeline
 touch dsi_command_center/pipeline/__init__.py
-python -m pytest dsi_command_center/tests/test_fetch_imagery.py -q
+venv/bin/python -m pytest dsi_command_center/tests/test_fetch_imagery.py -q
 ```
 
 Expected: PASS, 5 tests.
@@ -4432,8 +4432,8 @@ def synthetic_site_arrays(asset_id):
 #!/usr/bin/env python3
 """Build the wall artifact.
 
-    python -m dsi_command_center.pipeline.build --synthetic
-    python -m dsi_command_center.pipeline.build --model-size base --timesteps 6
+    venv/bin/python -m dsi_command_center.pipeline.build --synthetic
+    venv/bin/python -m dsi_command_center.pipeline.build --model-size base --timesteps 6
 
 Synthetic mode needs no network, no GPU, and no model download. Default mode
 fetches Sentinel-2 and Sentinel-1 imagery and runs TerraMind, which takes
@@ -6297,7 +6297,7 @@ Then open http://localhost:8777 and press `F`.
 Synthetic mode — deterministic, no network, no model, takes seconds:
 
 ```bash
-python -m dsi_command_center.pipeline.build --synthetic \
+venv/bin/python -m dsi_command_center.pipeline.build --synthetic \
   --built-at "$(date -Iseconds)"
 ```
 
@@ -6305,7 +6305,7 @@ Real mode — downloads Sentinel-2 and Sentinel-1 imagery and runs TerraMind.
 Minutes on a GPU, hours on CPU:
 
 ```bash
-python -m dsi_command_center.pipeline.build --built-at "$(date -Iseconds)"
+venv/bin/python -m dsi_command_center.pipeline.build --built-at "$(date -Iseconds)"
 ```
 
 Every scenario event in the registry is built into the payload automatically,
