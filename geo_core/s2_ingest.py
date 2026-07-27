@@ -1,9 +1,8 @@
 """Generic Sentinel-2 L2A tile ingestion from the Element84 earth-search STAC
 catalog.
 
-Extracted from dsi_demo/download_dsi_data.py so more than one demo can share
-one downloader. Domain-free: callers supply the point, the date range, and the
-output path.
+Shared so more than one consumer can use one downloader. Domain-free: callers
+supply the point, the date range, and the output path.
 """
 import os
 
@@ -114,7 +113,7 @@ def fetch_s2_tile(lat, lon, date_range, output_path, max_cloud=MAX_CLOUD_COVER):
 
     Returns the output path, or None when no usable scene exists for the
     point and date range. Returning None rather than raising lets a batch
-    run lose one site without losing the other eleven.
+    run lose one site without losing the rest.
     """
     from pystac_client import Client
 

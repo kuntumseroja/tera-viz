@@ -35,10 +35,46 @@ def test_existing_tiles_are_reported_without_any_download(tmp_path, monkeypatch)
 
     paths = fetch_imagery.tile_paths(str(tmp_path), "site_a")
     for path in paths.values():
-        open(path, "wb").close()
+        with open(path, "wb") as f:
+            f.write(b"complete-tile-bytes")
 
     result = fetch_imagery.fetch_all(_registry([_asset("site_a")]), str(tmp_path),
                                      "2023-01-01/2023-12-31", "2025-01-01/2025-12-31")
+    assert result["site_a"] == paths
+
+
+def test_a_truncated_tile_is_retried_instead_of_trusted(tmp_path, monkeypatch):
+    """A zero-byte tile left by a killed prior run must be re-fetched.
+
+    An interrupted download leaves a truncated (often zero-byte) file on
+    disk. Silently trusting it as "already fetched" would feed corrupt
+    imagery into the analysis pipeline instead of retrying the download.
+    """
+    calls = []
+
+    def fake_s2(lat, lon, date_range, output_path, max_cloud=15):
+        calls.append(output_path)
+        with open(output_path, "wb") as f:
+            f.write(b"real-s2-bytes")
+        return output_path
+
+    def fake_sar(lat, lon, date_range, output_path):
+        calls.append(output_path)
+        with open(output_path, "wb") as f:
+            f.write(b"real-sar-bytes")
+        return output_path
+
+    monkeypatch.setattr(fetch_imagery, "fetch_s2_tile", fake_s2)
+    monkeypatch.setattr(fetch_imagery, "fetch_sar_tile", fake_sar)
+
+    paths = fetch_imagery.tile_paths(str(tmp_path), "site_a")
+    for path in paths.values():
+        open(path, "wb").close()  # zero-byte stub, as a killed download would leave
+
+    result = fetch_imagery.fetch_all(_registry([_asset("site_a")]), str(tmp_path),
+                                     "2023-01-01/2023-12-31", "2025-01-01/2025-12-31")
+
+    assert set(calls) == set(paths.values())
     assert result["site_a"] == paths
 
 

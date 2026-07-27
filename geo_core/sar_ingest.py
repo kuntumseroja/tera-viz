@@ -107,7 +107,7 @@ def fetch_sar_tile(lat, lon, date_range, output_path):
 
     Returns the output path, or None when no usable scene exists for the
     point and date range. Returning None rather than raising lets a batch
-    run lose one site without losing the others.
+    run lose one site without losing the rest.
     """
     client = Client.open("https://earth-search.aws.element84.com/v1")
     item = search_sentinel1(client, lat, lon, date_range)

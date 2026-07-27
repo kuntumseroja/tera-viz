@@ -22,19 +22,29 @@ def tile_paths(data_dir, asset_id):
     }
 
 
+def _is_usable(path):
+    """A tile is only trustworthy as "already fetched" if it has real bytes.
+
+    A file left behind by a killed download can exist but be truncated (often
+    zero-byte); treating that as complete would feed corrupt imagery into the
+    analysis pipeline instead of retrying the fetch.
+    """
+    return os.path.exists(path) and os.path.getsize(path) > 0
+
+
 def _fetch_one(asset, paths, date_range_t0, date_range_t1, skip_existing):
     resolved = {}
 
     for key, date_range in (("t0", date_range_t0), ("t1", date_range_t1)):
         path = paths[key]
-        if skip_existing and os.path.exists(path):
+        if skip_existing and _is_usable(path):
             resolved[key] = path
             continue
         print(f"  {asset.id} {key}: fetching Sentinel-2 for {date_range}")
         resolved[key] = fetch_s2_tile(asset.lat, asset.lon, date_range, path)
 
     sar_path = paths["sar"]
-    if skip_existing and os.path.exists(sar_path):
+    if skip_existing and _is_usable(sar_path):
         resolved["sar"] = sar_path
     else:
         print(f"  {asset.id} sar: fetching Sentinel-1 for {date_range_t1}")
