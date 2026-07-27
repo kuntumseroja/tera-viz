@@ -1,0 +1,252 @@
+import jsonschema
+import pytest
+
+from dsi_command_center.core.models import Asset, Corridor, Registry, Scenario
+from dsi_command_center.core.status import status_text
+from dsi_command_center.pipeline import build_scenes
+
+ECONOMICS = {"stale_after_hours": 36, "protection_uplift": [0.15, 0.30]}
+BUILT_AT = "2026-07-27T06:00:00+07:00"
+
+
+def _asset(asset_id, commodity="coal", asset_type="mine", lon=100.0, lat=0.0):
+    return Asset(id=asset_id, name=asset_id.replace("_", " ").title(),
+                 commodity=commodity, asset_type=asset_type, lon=lon, lat=lat,
+                 throughput_tpd=1000.0, source="test",
+                 geometry={"type": "Polygon", "coordinates": [[
+                     [lon - 0.1, lat - 0.1], [lon + 0.1, lat - 0.1],
+                     [lon + 0.1, lat + 0.1], [lon - 0.1, lat + 0.1],
+                     [lon - 0.1, lat - 0.1]]]})
+
+
+def _registry(corridors=None):
+    scenario = Scenario(id="barito_flood", name="Barito Basin Flood",
+                        hazard_type="flood", band="high", window="2026-02",
+                        geometry={"type": "Polygon", "coordinates": [[
+                            [114.0, -4.0], [116.0, -4.0], [116.0, -2.0],
+                            [114.0, -2.0], [114.0, -4.0]]]})
+    return Registry(
+        assets={a.id: a for a in [_asset("mine_a"), _asset("port_a", asset_type="port")]},
+        corridors=corridors if corridors is not None else {},
+        hazards=[], scenarios={"barito_flood": scenario},
+        economics=ECONOMICS, hash="abc123def456")
+
+
+UC1 = {
+    "corridors": [{"id": "c1", "name": "Barito Barge", "commodity": "coal",
+                   "score": 82.0, "status": "high", "status_text": "High exposure",
+                   "hazard_types": ["flood"], "disruption_days": 5.0,
+                   "var_usd": [8e8, 1.5e9], "var_label": "USD 0.8-1.5B"}],
+    "assets_in_hazard": 3, "exposure_by_commodity": {},
+    "alerts": ["FLOOD - Barito Barge - High exposure - USD 0.8-1.5B"],
+    "var_usd": [8e8, 1.5e9], "var_label": "USD 0.8-1.5B", "mean_disruption_days": 5.0,
+}
+UC2 = {
+    "sites": [{"site_id": "mine_a", "name": "Mine A", "commodity": "coal",
+               "changed_ha": 412.0, "growth_pct": 22.0, "excursion_pct": 4.0,
+               "stress_pct": 2.0, "review_priority": 71.0, "status": "high",
+               "status_text": "High exposure", "var_usd": [4e8, 9e8],
+               "var_label": "USD 0.4-0.9B"}],
+    "total_changed_ha": 412.0, "sites_for_review": 1,
+    "var_usd": [4e8, 9e8], "var_label": "USD 0.4-0.9B",
+}
+UC3 = {
+    "ports": [{"site_id": "port_a", "name": "Port A", "commodity": "coal",
+               "bottleneck_score": 30.0, "status": "clear", "status_text": "Baseline",
+               "yard_change_pct": 5.0, "yard_change_note": "Area proxy.",
+               "coastal_flood_pct": 10.0, "access_exposure": 0.0,
+               "queue_note": "Area proxy.", "days_to_clear": 0.5,
+               "var_usd": [6e8, 1.2e9], "var_label": "USD 0.6-1.2B"}],
+    "ports_total": 1, "ports_clear": 1,
+    "var_usd": [6e8, 1.2e9], "var_label": "USD 0.6-1.2B",
+}
+TILES = {
+    "mine_a": {"optical_before": "tiles/mine_a_optical_before.png",
+               "optical_after": "tiles/mine_a_optical_after.png",
+               "sar": "tiles/mine_a_sar.png",
+               "change": "tiles/mine_a_change.png"},
+    "port_a": {"optical_after": "tiles/port_a_optical_after.png"},
+}
+
+
+def _scene_set(registry, tiles_by_site=TILES, uc1_result=UC1):
+    return build_scenes.build_scene_set(registry, uc1_result, UC2, UC3, tiles_by_site)
+
+
+def _build(tiles_by_site=TILES, variants=()):
+    registry = _registry()
+    return build_scenes.build(
+        registry, _scene_set(registry, tiles_by_site), tiles_by_site,
+        BUILT_AT, variants=variants)
+
+
+def test_payload_validates_against_the_schema():
+    build_scenes.validate(_build())
+
+
+def test_all_four_scenes_are_present_and_ordered():
+    assert [s["id"] for s in _build()["scenes"]] == build_scenes.SCENE_IDS
+
+
+def test_headline_total_is_the_sum_of_the_three_use_case_ranges():
+    payload = _build()
+    assert payload["headline"]["total_var_usd"] == pytest.approx(
+        [8e8 + 4e8 + 6e8, 1.5e9 + 9e8 + 1.2e9])
+
+
+def test_overview_scene_has_exactly_three_numbered_panels():
+    overview = _build()["scenes"][0]
+    assert overview["id"] == "overview"
+    assert [p["number"] for p in overview["panels"]] == [1, 2, 3]
+    for panel in overview["panels"]:
+        assert panel["bullets"]
+        assert panel["var_label"]
+
+
+def test_every_tile_carries_a_text_status_alongside_its_status():
+    for scene in _build()["scenes"]:
+        for tile in scene["tiles"]:
+            assert tile["status"] in {"high", "medium", "clear"}
+            assert tile["status_text"]
+
+
+def test_a_site_with_no_imagery_gets_a_null_img_not_a_missing_key():
+    """The wall renders 'imagery unavailable' from a null, not from a KeyError."""
+    payload = _build(tiles_by_site={"mine_a": {}, "port_a": {}})
+    tiles = [t for scene in payload["scenes"] for t in scene["tiles"]]
+    assert tiles
+    assert all(tile["img"] is None for tile in tiles)
+
+
+def test_disclaimer_and_assumptions_reach_the_wall():
+    payload = _build()
+    assert payload["disclaimer"] == (
+        "Illustrative scenario · not audited actual savings.")
+    assert payload["assumptions"] == ECONOMICS
+    assert payload["stale_after_hours"] == 36
+
+
+def test_registry_hash_and_build_time_are_carried_through():
+    payload = _build()
+    assert payload["registry_hash"] == "abc123def456"
+    assert payload["built_at"] == BUILT_AT
+
+
+def test_available_scenarios_are_listed_for_the_briefing_toggle():
+    payload = _build()
+    assert payload["available_scenarios"] == [
+        {"id": "barito_flood", "name": "Barito Basin Flood", "window": "2026-02"}]
+    assert payload["active_scenario"] is None
+
+
+def test_baseline_ships_with_no_scenario_active_and_no_variants_by_default():
+    payload = _build()
+    assert payload["active_scenario"] is None
+    assert payload["variants"] == []
+
+
+def test_a_variant_carries_its_own_scenes_and_headline():
+    """The wall does no computing, so anything it can show must ship in the file."""
+    registry = _registry()
+    escalated = dict(UC1, var_usd=[2e9, 4e9], var_label="USD 2.0-4.0B")
+    variant_set = build_scenes.build_scene_set(registry, escalated, UC2, UC3, TILES)
+
+    payload = _build(variants=[(registry.scenarios["barito_flood"], variant_set)])
+
+    assert len(payload["variants"]) == 1
+    variant = payload["variants"][0]
+    assert variant["scenario_id"] == "barito_flood"
+    assert variant["name"] == "Barito Basin Flood"
+    assert len(variant["scenes"]) == len(build_scenes.SCENE_IDS)
+    assert variant["headline"]["total_var_usd"][1] > \
+        payload["headline"]["total_var_usd"][1]
+
+
+def test_variant_scenes_validate_against_the_same_schema_as_the_baseline():
+    registry = _registry()
+    variant_set = _scene_set(registry)
+    payload = _build(variants=[(registry.scenarios["barito_flood"], variant_set)])
+
+    build_scenes.validate(payload)
+    assert [s["id"] for s in payload["variants"][0]["scenes"]] == build_scenes.SCENE_IDS
+
+
+def test_validate_rejects_a_payload_missing_a_required_field():
+    payload = _build()
+    del payload["headline"]
+    with pytest.raises(jsonschema.ValidationError):
+        build_scenes.validate(payload)
+
+
+def test_validate_rejects_an_unknown_status_value():
+    payload = _build()
+    payload["scenes"][1]["tiles"][0]["status"] = "critical"
+    with pytest.raises(jsonschema.ValidationError):
+        build_scenes.validate(payload)
+
+
+def test_validate_rejects_a_tile_with_a_missing_img_key():
+    """img must always be present -- null for missing imagery, never absent."""
+    payload = _build()
+    del payload["scenes"][1]["tiles"][0]["img"]
+    with pytest.raises(jsonschema.ValidationError):
+        build_scenes.validate(payload)
+
+
+def test_every_scene_has_a_locator_with_points_inside_its_bounds():
+    for scene in _build()["scenes"]:
+        locator = scene["locator"]
+        min_lon, min_lat, max_lon, max_lat = locator["bounds"]
+        assert locator["points"]
+        for point in locator["points"]:
+            assert min_lon < point["lon"] < max_lon
+            assert min_lat < point["lat"] < max_lat
+            assert point["status"] in {"high", "medium", "clear"}
+
+
+def test_uc1_tiles_tag_assets_by_their_corridors_exposure_and_untagged_assets_are_clear():
+    """An asset inside a scored corridor inherits that corridor's status; one
+    that belongs to no corridor falls back to clear/Baseline rather than
+    crashing or being silently omitted."""
+    registry = _registry(corridors={
+        "c1": Corridor(id="c1", name="Barito Barge", commodity="coal",
+                       asset_ids=["mine_a"], segments=[]),
+    })
+
+    scene_set = build_scenes.build_scene_set(registry, UC1, UC2, UC3, TILES)
+    uc1_scene = scene_set["scenes"][1]
+    tiles_by_id = {t["site_id"]: t for t in uc1_scene["tiles"]}
+
+    assert tiles_by_id["mine_a"]["status"] == "high"
+    assert tiles_by_id["mine_a"]["status_text"] == "High exposure"
+    assert tiles_by_id["port_a"]["status"] == "clear"
+    assert tiles_by_id["port_a"]["status_text"] == status_text("clear")
+
+
+def test_uc1_tile_grid_cap_does_not_hide_sites_from_the_locator():
+    """The 8-tile grid is a screen-space cap, not a data cap: every asset must
+    still show up in the locator (and stay counted in the KPI), even when the
+    display grid itself only has room for the worst eight."""
+    many_assets = {f"mine_{i}": _asset(f"mine_{i}", lon=100.0 + i * 0.05)
+                   for i in range(12)}
+    many_assets["mine_a"] = _asset("mine_a")
+    many_assets["port_a"] = _asset("port_a", asset_type="port")
+    registry = Registry(assets=many_assets, corridors={}, hazards=[],
+                         scenarios={}, economics=ECONOMICS, hash="manyassets")
+
+    scene_set = build_scenes.build_scene_set(registry, UC1, UC2, UC3, {})
+    uc1_scene = scene_set["scenes"][1]
+
+    assert len(uc1_scene["tiles"]) == 8
+    assert len(uc1_scene["locator"]["points"]) == len(many_assets)
+
+
+def test_overview_and_variant_scenes_all_carry_their_own_locator():
+    registry = _registry()
+    variant_set = build_scenes.build_scene_set(registry, UC1, UC2, UC3, TILES)
+    payload = _build(variants=[(registry.scenarios["barito_flood"], variant_set)])
+
+    for scene in payload["scenes"]:
+        assert "locator" in scene
+    for scene in payload["variants"][0]["scenes"]:
+        assert "locator" in scene

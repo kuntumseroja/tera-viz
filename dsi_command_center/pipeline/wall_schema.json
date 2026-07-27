@@ -1,0 +1,164 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DSI Command Center wall payload",
+  "type": "object",
+  "required": ["built_at", "registry_hash", "active_scenario", "available_scenarios",
+               "headline", "assumptions", "stale_after_hours", "disclaimer",
+               "scenes", "variants"],
+  "additionalProperties": false,
+  "definitions": {
+    "usd_range": {
+      "type": "array",
+      "items": {"type": "number"},
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "headline": {
+      "type": "object",
+      "required": ["total_var_usd", "total_var_label"],
+      "additionalProperties": false,
+      "properties": {
+        "total_var_usd": {"$ref": "#/definitions/usd_range"},
+        "total_var_label": {"type": "string", "minLength": 1}
+      }
+    },
+    "kpi": {
+      "type": "object",
+      "required": ["label", "value", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "label": {"type": "string", "minLength": 1},
+        "value": {"type": "string", "minLength": 1},
+        "status": {"enum": ["high", "medium", "clear", "neutral"]}
+      }
+    },
+    "tile": {
+      "type": "object",
+      "required": ["site_id", "label", "status", "status_text", "img", "kind",
+                   "headline_metric", "metrics"],
+      "additionalProperties": false,
+      "properties": {
+        "site_id": {"type": "string", "minLength": 1},
+        "label": {"type": "string", "minLength": 1},
+        "status": {"enum": ["high", "medium", "clear"]},
+        "status_text": {"type": "string", "minLength": 1},
+        "img": {"type": ["string", "null"]},
+        "kind": {"type": "string", "minLength": 1},
+        "headline_metric": {"type": "string"},
+        "metrics": {"type": "object"}
+      }
+    },
+    "locator_point": {
+      "type": "object",
+      "required": ["site_id", "lon", "lat", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "site_id": {"type": "string", "minLength": 1},
+        "lon": {"type": "number"},
+        "lat": {"type": "number"},
+        "status": {"enum": ["high", "medium", "clear"]}
+      }
+    },
+    "locator": {
+      "type": "object",
+      "required": ["bounds", "points"],
+      "additionalProperties": false,
+      "properties": {
+        "bounds": {
+          "type": "array",
+          "items": {"type": "number"},
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "points": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/locator_point"},
+          "minItems": 1
+        }
+      }
+    },
+    "panel": {
+      "type": "object",
+      "required": ["number", "title", "subtitle", "bullets", "tiles",
+                   "var_usd", "var_label"],
+      "additionalProperties": false,
+      "properties": {
+        "number": {"type": "integer", "minimum": 1, "maximum": 3},
+        "title": {"type": "string", "minLength": 1},
+        "subtitle": {"type": "string"},
+        "bullets": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "tiles": {"type": "array", "items": {"$ref": "#/definitions/tile"}},
+        "var_usd": {"$ref": "#/definitions/usd_range"},
+        "var_label": {"type": "string", "minLength": 1}
+      }
+    },
+    "scene": {
+      "type": "object",
+      "required": ["id", "title", "subtitle", "kpis", "tiles", "alerts",
+                   "var_usd", "var_label", "locator"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "title": {"type": "string", "minLength": 1},
+        "subtitle": {"type": "string"},
+        "kpis": {"type": "array", "items": {"$ref": "#/definitions/kpi"}},
+        "tiles": {"type": "array", "items": {"$ref": "#/definitions/tile"}},
+        "alerts": {"type": "array", "items": {"type": "string"}},
+        "var_usd": {"$ref": "#/definitions/usd_range"},
+        "var_label": {"type": "string", "minLength": 1},
+        "locator": {"$ref": "#/definitions/locator"},
+        "panels": {"type": "array", "items": {"$ref": "#/definitions/panel"}},
+        "corridors": {"type": "array"},
+        "sites": {"type": "array"},
+        "ports": {"type": "array"}
+      }
+    },
+    "scenario_ref": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "window": {"type": "string"}
+      }
+    },
+    "variant": {
+      "type": "object",
+      "required": ["scenario_id", "name", "headline", "scenes"],
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "headline": {"$ref": "#/definitions/headline"},
+        "scenes": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/scene"},
+          "minItems": 4
+        }
+      }
+    }
+  },
+  "properties": {
+    "built_at": {"type": "string", "minLength": 1},
+    "registry_hash": {"type": "string", "minLength": 1},
+    "active_scenario": {"type": ["string", "null"]},
+    "available_scenarios": {
+      "type": "array",
+      "items": {"$ref": "#/definitions/scenario_ref"}
+    },
+    "variants": {
+      "type": "array",
+      "items": {"$ref": "#/definitions/variant"}
+    },
+    "stale_after_hours": {"type": "number", "exclusiveMinimum": 0},
+    "disclaimer": {"type": "string", "minLength": 1},
+    "assumptions": {"type": "object"},
+    "headline": {"$ref": "#/definitions/headline"},
+    "scenes": {
+      "type": "array",
+      "items": {"$ref": "#/definitions/scene"},
+      "minItems": 4
+    }
+  }
+}
