@@ -2715,16 +2715,14 @@ git commit -m "feat(dsi-cc): use case 3 port and export bottleneck scorer"
 `dsi_demo/download_dsi_data.py` already contains a working, domain-free Sentinel-2 tile downloader wrapped in DSI-specific looping. Extracting the downloader into `geo_core` avoids duplicating roughly a hundred lines of STAC and reprojection logic into the new pipeline.
 
 **Files:**
-- Move: `dsi_demo/geo_utils.py` → `geo_core/geo_utils.py`
 - Create: `geo_core/s2_ingest.py`
 - Modify: `dsi_demo/download_dsi_data.py` (delete the extracted functions, import them instead)
 - Create: `dsi_command_center/pipeline/__init__.py`, `dsi_command_center/pipeline/fetch_imagery.py`
 - Test: `dsi_command_center/tests/test_fetch_imagery.py`
 
 **Interfaces:**
-- Consumes: `core.registry.load_registry`, `core.models.Asset`.
+- Consumes: `core.registry.load_registry`, `core.models.Asset`, `geo_core.geo_utils.latlon_to_utm` (moved in Task 1).
 - Produces:
-  - `geo_core.geo_utils.latlon_to_utm(lat, lon) -> (epsg, utm_x, utm_y)`
   - `geo_core.s2_ingest.search_sentinel2(client, lat, lon, date_range, max_cloud) -> pystac.Item | None`
   - `geo_core.s2_ingest.download_tile(item, lat, lon, output_path, tile_size=224, pixel_res=10) -> str | None`
   - `geo_core.s2_ingest.fetch_s2_tile(lat, lon, date_range, output_path, max_cloud=15) -> str | None`
@@ -2825,24 +2823,7 @@ def test_default_date_ranges_are_bitemporal_and_ordered():
 Run: `venv/bin/venv/bin/python -m pytest dsi_command_center/tests/test_fetch_imagery.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.pipeline'`
 
-- [ ] **Step 3: Move `geo_utils.py` into `geo_core`**
-
-```bash
-git mv dsi_demo/geo_utils.py geo_core/geo_utils.py
-grep -rl "dsi_demo\.geo_utils" --include="*.py" . \
-  | xargs sed -i '' -e 's/from dsi_demo\.geo_utils/from geo_core.geo_utils/'
-grep -rn "dsi_demo\.geo_utils" --include="*.py" .
-```
-
-Expected: the final grep prints nothing.
-
-Update the docstring's first line in `geo_core/geo_utils.py` to drop the DSI reference:
-
-```python
-"""Shared lon/lat <-> local UTM projection helper for satellite tiles."""
-```
-
-- [ ] **Step 4: Create `geo_core/s2_ingest.py` by moving the generic functions out of `dsi_demo/download_dsi_data.py`**
+- [ ] **Step 3: Create `geo_core/s2_ingest.py` by moving the generic functions out of `dsi_demo/download_dsi_data.py`**
 
 Open `dsi_demo/download_dsi_data.py` and move `search_sentinel2` and `download_tile` verbatim into a new `geo_core/s2_ingest.py`, together with the constants they use (`BAND_KEYS`, `BAND_NAMES`, `TILE_SIZE`, `PIXEL_RES`, `TILE_EXTENT`, `MAX_CLOUD_COVER`) and their imports. Then add the wrapper below and this module docstring:
 
@@ -2889,7 +2870,7 @@ from geo_core.s2_ingest import (
 
 Remove any now-unused imports from `dsi_demo/download_dsi_data.py` (`numpy`, `rasterio`, `pyproj`, `pystac_client`, and the `rasterio.*` helpers are likely to become unused — check each before deleting).
 
-- [ ] **Step 5: Verify both modules still import cleanly**
+- [ ] **Step 4: Verify both modules still import cleanly**
 
 Run: `venv/bin/python -c "import geo_core.s2_ingest, geo_core.geo_utils, dsi_demo.download_dsi_data; print('ok')"`
 Expected: `ok`
@@ -2897,7 +2878,7 @@ Expected: `ok`
 Run: `venv/bin/python -m pytest geo_core dsi_demo -q`
 Expected: PASS, same count as before.
 
-- [ ] **Step 6: Write `dsi_command_center/pipeline/fetch_imagery.py`**
+- [ ] **Step 5: Write `dsi_command_center/pipeline/fetch_imagery.py`**
 
 ```python
 """Fetch bitemporal Sentinel-2 and current-date Sentinel-1 tiles for every
@@ -2963,7 +2944,7 @@ def fetch_all(registry, data_dir, date_range_t0=DATE_RANGE_T0,
     return fetched
 ```
 
-- [ ] **Step 7: Create the package init and run the tests**
+- [ ] **Step 6: Create the package init and run the tests**
 
 ```bash
 mkdir -p dsi_command_center/pipeline
@@ -2973,7 +2954,7 @@ venv/bin/python -m pytest dsi_command_center/tests/test_fetch_imagery.py -q
 
 Expected: PASS, 5 tests.
 
-- [ ] **Step 8: Commit**
+- [ ] **Step 7: Commit**
 
 ```bash
 git add geo_core dsi_demo dsi_command_center/pipeline dsi_command_center/tests/test_fetch_imagery.py
