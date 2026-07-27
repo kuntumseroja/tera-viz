@@ -1,0 +1,326 @@
+/* DSI Geospatial Risk Command -- scene engine.
+ *
+ * Loads data/wall.json once and renders it. No computation, no network after
+ * the initial load, and no spinner anywhere: by the time this file runs, all
+ * the slow work has already happened in the Python build.
+ *
+ * Two modes share one scene list:
+ *   wall      -- unattended, auto-advances, no cursor, no chrome
+ *   briefing  -- presenter-driven, timer paused, keyboard and clicks live
+ */
+(function () {
+  'use strict';
+
+  var ADVANCE_MS = 45000;
+  var CURSOR_IDLE_MS = 3000;
+  var BURN_IN_MS = 15 * 60 * 1000;
+  var BURN_IN_STEPS = [0, 1, 0, -1];
+
+  var state = {
+    data: null,
+    sceneIndex: 0,
+    variantIndex: 0,
+    mode: 'wall',
+    paused: false,
+    timer: null,
+    cursorTimer: null,
+    burnInIndex: 0
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function modeFromUrl() {
+    var match = /[?&]mode=(wall|briefing)/.exec(window.location.search);
+    return match ? match[1] : 'wall';
+  }
+
+  function hoursSince(isoString) {
+    var then = Date.parse(isoString);
+    if (isNaN(then)) { return Infinity; }
+    return (Date.now() - then) / 3600000;
+  }
+
+  function formatBuiltAt(isoString) {
+    var parsed = new Date(isoString);
+    if (isNaN(parsed.getTime())) { return isoString; }
+    return parsed.toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
+  }
+
+  function renderHeader() {
+    var scene = activeSceneSet()[state.sceneIndex];
+    $('scene-title').textContent = scene.title;
+    $('scene-subtitle').textContent = scene.subtitle;
+    $('built-at').textContent = 'Built ' + formatBuiltAt(state.data.built_at) +
+      ' - registry ' + state.data.registry_hash;
+
+    var stale = hoursSince(state.data.built_at) > state.data.stale_after_hours;
+    $('stale-chip').hidden = !stale;
+
+    var scenarioChip = $('scenario-chip');
+    var scenarioName = activeScenarioName();
+    scenarioChip.textContent = scenarioName ? 'SCENARIO: ' + scenarioName : '';
+    scenarioChip.hidden = !scenarioName;
+
+    $('mode-chip').textContent = state.mode === 'wall' ? 'OPS WALL' : 'BRIEFING';
+    $('disclaimer').textContent = state.data.disclaimer;
+  }
+
+  function renderTicker() {
+    var scene = activeSceneSet()[state.sceneIndex];
+    var ticker = $('ticker');
+    var alerts = scene.alerts || [];
+
+    if (!alerts.length) {
+      ticker.hidden = true;
+      ticker.textContent = '';
+      return;
+    }
+    ticker.hidden = false;
+    ticker.textContent = alerts.join('     |     ');
+  }
+
+  function renderFilmstrip() {
+    var strip = $('filmstrip');
+    strip.textContent = '';
+
+    activeSceneSet().forEach(function (scene, index) {
+      var button = document.createElement('button');
+      button.className = 'filmstrip__item' +
+        (index === state.sceneIndex ? ' filmstrip__item--active' : '');
+      button.type = 'button';
+      button.textContent = scene.title;
+      button.addEventListener('click', function () { goTo(index); });
+
+      if (index === state.sceneIndex && state.mode === 'wall' && !state.paused) {
+        var progress = document.createElement('span');
+        progress.className = 'filmstrip__progress';
+        progress.style.animationDuration = ADVANCE_MS + 'ms';
+        button.appendChild(progress);
+      }
+      strip.appendChild(button);
+    });
+  }
+
+  function renderScene() {
+    var scene = activeSceneSet()[state.sceneIndex];
+    var body = $('scene-body');
+    var renderers = window.wallRenderers || {};
+    // Renderers read data.headline for the overview total band, which differs
+    // per scenario, so hand them the active variant's headline.
+    var data = Object.assign({}, state.data, { headline: activeHeadline() });
+
+    body.classList.remove('scene-body--entering');
+    body.textContent = '';
+
+    var rendered = scene.id === 'overview'
+      ? renderers.overview(scene, data)
+      : renderers.useCase(scene, data);
+    body.appendChild(rendered);
+
+    // Force a reflow so the entry transition replays on every scene change.
+    void body.offsetWidth;
+    body.classList.add('scene-body--entering');
+
+    renderHeader();
+    renderTicker();
+    renderFilmstrip();
+  }
+
+  function clampIndex(index, count) {
+    return ((index % count) + count) % count;
+  }
+
+  function goTo(index) {
+    var count = activeSceneSet().length;
+    state.sceneIndex = clampIndex(index, count);
+    renderScene();
+    restartTimer();
+  }
+
+  function next() { goTo(state.sceneIndex + 1); }
+
+  function restartTimer() {
+    if (state.timer) { window.clearTimeout(state.timer); state.timer = null; }
+    if (state.mode === 'wall' && !state.paused) {
+      state.timer = window.setTimeout(next, ADVANCE_MS);
+    }
+  }
+
+  function togglePaused() {
+    state.paused = !state.paused;
+    restartTimer();
+    renderFilmstrip();
+  }
+
+  function setMode(mode) {
+    state.mode = mode === 'briefing' ? 'briefing' : 'wall';
+    document.body.classList.toggle('is-wall-mode', state.mode === 'wall');
+    renderHeader();
+    renderFilmstrip();
+    restartTimer();
+    resetCursor();
+  }
+
+  function resetCursor() {
+    document.body.classList.remove('is-cursor-hidden');
+    if (state.cursorTimer) { window.clearTimeout(state.cursorTimer); }
+    if (state.mode !== 'wall') { return; }
+    state.cursorTimer = window.setTimeout(function () {
+      document.body.classList.add('is-cursor-hidden');
+    }, CURSOR_IDLE_MS);
+  }
+
+  function closeOverlays() {
+    $('lightbox').hidden = true;
+    $('assumptions').hidden = true;
+  }
+
+  function openLightbox(tile) {
+    if (!tile || !tile.img) { return; }
+    $('lightbox-img').src = tile.img;
+    $('lightbox-img').alt = tile.label;
+    $('lightbox-caption').textContent =
+      tile.label + ' - ' + tile.status_text + ' - ' + (tile.headline_metric || '');
+    $('lightbox').hidden = false;
+  }
+
+  function toggleAssumptions() {
+    var panel = $('assumptions');
+    if (panel.hidden) {
+      $('assumptions-body').textContent =
+        JSON.stringify(state.data.assumptions, null, 2);
+      panel.hidden = false;
+    } else {
+      panel.hidden = true;
+    }
+  }
+
+  /* Every scenario ships precomputed in wall.json, so switching is a swap of
+     which scene set is live -- no recompute, no fetch, no delay. Index 0 is
+     the baseline; 1..n are the variants in registry order. */
+  function scenarioStates() {
+    return [null].concat(state.data.variants || []);
+  }
+
+  function activeSceneSet() {
+    var variant = scenarioStates()[state.variantIndex];
+    return variant ? variant.scenes : state.data.scenes;
+  }
+
+  function activeHeadline() {
+    var variant = scenarioStates()[state.variantIndex];
+    return variant ? variant.headline : state.data.headline;
+  }
+
+  function activeScenarioName() {
+    var variant = scenarioStates()[state.variantIndex];
+    return variant ? variant.name : null;
+  }
+
+  function cycleScenario() {
+    var count = scenarioStates().length;
+    if (count < 2) { return; }
+    state.variantIndex = (state.variantIndex + 1) % count;
+
+    // A variant's scene set is not guaranteed to have the same length as the
+    // baseline (or as whichever variant was active before). Re-clamp the
+    // current scene index into the newly active set so renderScene() never
+    // indexes past its end.
+    var sceneCount = activeSceneSet().length;
+    state.sceneIndex = sceneCount ? clampIndex(state.sceneIndex, sceneCount) : 0;
+
+    renderScene();
+  }
+
+  function onKeyDown(event) {
+    var key = event.key;
+    if (key === 'Escape') { closeOverlays(); return; }
+    if (key === '0') { goTo(0); return; }
+    if (key === '1' || key === '2' || key === '3') { goTo(parseInt(key, 10)); return; }
+    if (key === ' ') {
+      // Pause/resume without changing mode: a presenter who hits Space in
+      // briefing mode wants the timer held, not the wall handed back to itself.
+      event.preventDefault();
+      togglePaused();
+      return;
+    }
+    if (key === 'm' || key === 'M') {
+      setMode(state.mode === 'wall' ? 'briefing' : 'wall'); return;
+    }
+    if (key === 'a' || key === 'A') { toggleAssumptions(); return; }
+    if (key === 'f' || key === 'F') {
+      if (document.fullscreenElement) { document.exitFullscreen(); }
+      else if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen();
+      }
+      return;
+    }
+    if (key === 's' || key === 'S') { cycleScenario(); }
+  }
+
+  function startBurnInShift() {
+    // An always-on display will retain a static layout. A one-pixel shift on a
+    // slow cycle is invisible to a viewer and enough to prevent it.
+    window.setInterval(function () {
+      state.burnInIndex = (state.burnInIndex + 1) % BURN_IN_STEPS.length;
+      var offset = BURN_IN_STEPS[state.burnInIndex];
+      $('wall').style.transform = 'translate(' + offset + 'px, ' + offset + 'px)';
+    }, BURN_IN_MS);
+  }
+
+  function showSetupError() {
+    $('setup-error').hidden = false;
+    $('wall').hidden = true;
+  }
+
+  function start(data) {
+    state.data = data;
+    $('wall').hidden = false;
+    $('setup-error').hidden = true;
+
+    setMode(modeFromUrl());
+    goTo(0);
+    startBurnInShift();
+
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousemove', resetCursor);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-close]'),
+      function (button) { button.addEventListener('click', closeOverlays); });
+  }
+
+  window.wallApp = {
+    state: state, goTo: goTo, next: next, setMode: setMode,
+    toggleAssumptions: toggleAssumptions, openLightbox: openLightbox,
+    closeOverlays: closeOverlays, togglePaused: togglePaused,
+    cycleScenario: cycleScenario
+  };
+
+  window.addEventListener('DOMContentLoaded', function () {
+    // The reject handler is passed as the second argument to .then (not
+    // chained on afterward as .catch) so it only ever sees a failure to
+    // fetch or parse data/wall.json. A chained .catch would also swallow
+    // exceptions thrown later while rendering (e.g. a renderer script that
+    // has not shipped yet), which would then be misreported as "wall.json
+    // could not be loaded" and show the setup screen for a problem that has
+    // nothing to do with the data file.
+    fetch('data/wall.json', { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) { throw new Error('HTTP ' + response.status); }
+        return response.json();
+      })
+      .then(function (data) {
+        try {
+          start(data);
+        } catch (renderError) {
+          // Data loaded and parsed fine; the failure happened while
+          // rendering (e.g. window.wallRenderers is not defined because the
+          // renderer script has not been added yet). Log it for
+          // diagnostics, but do not claim the data is missing.
+          window.console.error('wall render failed:', renderError);
+        }
+      }, function (fetchError) {
+        window.console.error('wall.json could not be loaded:', fetchError);
+        showSetupError();
+      });
+  });
+}());
