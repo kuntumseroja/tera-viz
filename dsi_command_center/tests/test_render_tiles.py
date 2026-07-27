@@ -49,11 +49,15 @@ def test_lulc_to_rgb_maps_each_class_to_its_palette_colour():
     assert tuple(rgb[1, 1]) == LULC_PALETTE[8]
 
 
-def test_sar_to_rgb_produces_a_greyscale_looking_image():
+def test_sar_to_rgb_produces_equal_rgb_channels():
+    """Greyscale means all three channels carry the same value per pixel, not
+    just that the image happens to be shaped and typed like one."""
     sar = np.random.rand(2, SIZE, SIZE).astype(np.float32)
     rgb = sar_to_rgb(sar)
     assert rgb.shape == (SIZE, SIZE, 3)
     assert rgb.dtype == np.uint8
+    np.testing.assert_array_equal(rgb[..., 0], rgb[..., 1])
+    np.testing.assert_array_equal(rgb[..., 1], rgb[..., 2])
 
 
 def test_change_overlay_tints_only_the_masked_pixels():
@@ -72,12 +76,33 @@ def test_change_overlay_with_an_empty_mask_returns_the_base_unchanged():
     np.testing.assert_array_equal(result, base)
 
 
+def test_change_overlay_does_not_mutate_the_caller_base_image():
+    """Callers reuse the base image for more than one tile, so mutating it
+    would corrupt the others."""
+    base = np.full((4, 4, 3), 100, dtype=np.uint8)
+    mask = np.zeros((4, 4), dtype=bool)
+    mask[0, 0] = True
+    original = base.copy()
+
+    change_overlay(base, mask)
+
+    np.testing.assert_array_equal(base, original)
+
+
 def test_write_png_writes_a_square_image_at_the_requested_size(tmp_path):
     path = write_png(np.zeros((SIZE, SIZE, 3), dtype=np.uint8),
                      str(tmp_path / "tile.png"), size=64)
     assert os.path.exists(path)
     with Image.open(path) as img:
         assert img.size == (64, 64)
+
+
+def test_write_png_with_no_directory_component_does_not_crash(tmp_path, monkeypatch):
+    """A path with no directory component must not crash the writer."""
+    monkeypatch.chdir(tmp_path)
+    path = write_png(np.zeros((SIZE, SIZE, 3), dtype=np.uint8), "bare_tile.png")
+    assert os.path.exists(path)
+    assert os.path.exists(tmp_path / "bare_tile.png")
 
 
 def test_render_site_tiles_writes_all_four_kinds(tmp_path):
@@ -104,6 +129,35 @@ def test_render_site_tiles_omits_kinds_whose_source_is_missing(tmp_path):
     }
     result = render_site_tiles("site_a", arrays, str(tmp_path / "tiles"))
     assert set(result) == {"optical_before"}
+
+
+def test_render_site_tiles_omits_only_the_missing_source(tmp_path):
+    """A single missing source (sar here) should omit only that kind, while
+    the other three kinds still render normally."""
+    arrays = {
+        "s2_t0": np.random.rand(12, SIZE, SIZE).astype(np.float32) * 3000,
+        "s2_t1": np.random.rand(12, SIZE, SIZE).astype(np.float32) * 3000,
+        "sar": None,
+        "change_mask": np.zeros((SIZE, SIZE), dtype=bool),
+    }
+    result = render_site_tiles("site_c", arrays, str(tmp_path / "tiles"))
+    assert set(result) == {"optical_before", "optical_after", "change"}
+    assert "sar" not in result
+
+
+def test_render_site_tiles_omits_change_when_s2_t1_is_missing(tmp_path):
+    """A change mask is meaningless without the image it overlays, so the
+    change tile must be skipped (not crash) when s2_t1 is None even though
+    change_mask is present."""
+    arrays = {
+        "s2_t0": np.random.rand(12, SIZE, SIZE).astype(np.float32) * 3000,
+        "s2_t1": None,
+        "sar": np.random.rand(2, SIZE, SIZE).astype(np.float32),
+        "change_mask": np.ones((SIZE, SIZE), dtype=bool),
+    }
+    result = render_site_tiles("site_d", arrays, str(tmp_path / "tiles"))
+    assert set(result) == {"optical_before", "sar"}
+    assert "change" not in result
 
 
 def test_render_site_tiles_relative_path_survives_a_trailing_slash(tmp_path):
