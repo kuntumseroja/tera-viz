@@ -1,4 +1,4 @@
-"""Rasterize GeoJSON concession/estate/port boundary polygons onto a tile's pixel grid."""
+"""Rasterize a GeoJSON area-of-interest boundary polygon onto a tile's pixel grid."""
 import geopandas as gpd
 from rasterio.features import rasterize
 
@@ -10,7 +10,7 @@ def rasterize_boundary_mask(geojson_path, feature_id, transform, out_shape, dst_
 
     Args:
         geojson_path: path to a GeoJSON file with a Polygon per feature, each
-            carrying an "id" property matching a DSI_SITE_SLUGS value
+            carrying an "id" property matching the caller's feature identifier
         feature_id: the "id" value to select
         transform: rasterio Affine transform of the target grid
         out_shape: (height, width) of the target grid

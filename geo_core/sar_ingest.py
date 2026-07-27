@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """
-Download a Sentinel-1 GRD (VV/VH) tile for a DSI site, matching the same
-224x224 @ 10m grid used for Sentinel-2 tiles. This is the real SAR source
-pln_demo never had — it only ever generated SAR from optical via TerraMind,
-which defeats the "works through cloud cover" value proposition DSI needs
-for concession compliance monitoring.
+Download a Sentinel-1 GRD (VV/VH) tile for a point of interest, matching the
+same 224x224 @ 10m grid used for Sentinel-2 tiles. This is a real SAR
+source, as opposed to SAR synthesized from optical imagery, which preserves
+the "works through cloud cover" value that synthetic SAR cannot offer.
 """
 import os
 
@@ -102,7 +101,7 @@ def download_s1_tile(item, lat, lon, output_path):
 
 
 def fetch_sar_tile(lat, lon, date_range, output_path):
-    """Convenience entrypoint used by download_dsi_data.py."""
+    """Convenience entrypoint: search for and download the best-matching Sentinel-1 tile."""
     client = Client.open("https://earth-search.aws.element84.com/v1")
     item = search_sentinel1(client, lat, lon, date_range)
     if item is None:

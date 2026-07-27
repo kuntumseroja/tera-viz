@@ -1,7 +1,7 @@
 """
-Generic bitemporal LULC change-detection utilities. No DSI-specific class
-semantics are hardcoded here — callers (dsi_analysis.py) supply which LULC
-class IDs represent "disturbance" or "forest" for their use case.
+Generic bitemporal LULC change-detection utilities. No class semantics are
+hardcoded here — callers supply which LULC class IDs represent "disturbance"
+or "forest" for their use case.
 """
 import numpy as np
 

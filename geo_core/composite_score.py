@@ -25,13 +25,13 @@ def compute_disturbance_pressure(disturbance_mask):
 
 def compute_boundary_excursion(disturbance_mask, boundary_mask, pixel_area_ha):
     """
-    Score how much disturbance falls OUTSIDE a licensed concession/estate
-    boundary polygon (encroachment into unlicensed or protected land).
+    Score how much disturbance falls OUTSIDE a designated boundary polygon
+    (encroachment into unlicensed or protected land).
 
     Args:
         disturbance_mask: 2D bool array, True where land is disturbed/cleared
-        boundary_mask: 2D bool array, True where pixel is inside the licensed
-            concession/estate polygon (same shape as disturbance_mask)
+        boundary_mask: 2D bool array, True where pixel is inside the designated
+            boundary polygon (same shape as disturbance_mask)
         pixel_area_ha: area of one pixel in hectares
 
     Returns:
