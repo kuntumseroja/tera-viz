@@ -1,0 +1,6588 @@
+{
+ "active_scenario": null,
+ "assumptions": {
+  "bottleneck_disruption_days": {
+   "clear": [
+    0,
+    1
+   ],
+   "high": [
+    4,
+    12
+   ],
+   "medium": [
+    1,
+    4
+   ]
+  },
+  "change_disruption_days": {
+   "clear": [
+    0,
+    0.5
+   ],
+   "high": [
+    2,
+    6
+   ],
+   "medium": [
+    0.5,
+    2
+   ]
+  },
+  "corridor_weights": {
+   "max_segment": 0.7,
+   "mean_segment": 0.3
+  },
+  "disruption_days": {
+   "flood": {
+    "high": [
+     3,
+     7
+    ],
+    "low": [
+     0.5,
+     1
+    ],
+    "medium": [
+     1,
+     3
+    ]
+   },
+   "landslide": {
+    "high": [
+     5,
+     14
+    ],
+    "low": [
+     0.5,
+     1
+    ],
+    "medium": [
+     2,
+     5
+    ]
+   },
+   "seismic": {
+    "high": [
+     10,
+     30
+    ],
+    "low": [
+     1,
+     2
+    ],
+    "medium": [
+     3,
+     10
+    ]
+   },
+   "volcanic": {
+    "high": [
+     6,
+     21
+    ],
+    "low": [
+     0.5,
+     2
+    ],
+    "medium": [
+     2,
+     6
+    ]
+   },
+   "wildfire": {
+    "high": [
+     4,
+     10
+    ],
+    "low": [
+     0.5,
+     1
+    ],
+    "medium": [
+     1,
+     4
+    ]
+   }
+  },
+  "eo_gain": 0.4,
+  "price_usd_per_tonne": {
+   "coal": [
+    85,
+    130
+   ],
+   "cpo": [
+    700,
+    1100
+   ],
+   "ferro_alloy": [
+    1200,
+    1800
+   ]
+  },
+  "protection_uplift": [
+   0.15,
+   0.3
+  ],
+  "stale_after_hours": 36,
+  "uc2_weights": {
+   "excursion": 0.3,
+   "growth": 0.4,
+   "pressure": 0.2,
+   "stress": 0.1
+  },
+  "uc3_weights": {
+   "access": 0.3,
+   "coastal_flood": 0.4,
+   "yard_change": 0.3
+  }
+ },
+ "available_scenarios": [
+  {
+   "id": "barito_flood",
+   "name": "Barito Basin Flood",
+   "window": "2026-02-01/2026-02-28"
+  },
+  {
+   "id": "riau_haze",
+   "name": "Riau Peat Fire and Haze",
+   "window": "2026-08-01/2026-09-15"
+  },
+  {
+   "id": "sulawesi_seismic",
+   "name": "Central Sulawesi Seismic Event",
+   "window": "2026-04-11/2026-04-25"
+  }
+ ],
+ "built_at": "2026-07-27T06:00:00+07:00",
+ "disclaimer": "Illustrative scenario \u00b7 not audited actual savings.",
+ "headline": {
+  "total_var_label": "USD 34-316M",
+  "total_var_usd": [
+   34387508.25,
+   316268058.0
+  ]
+ },
+ "registry_hash": "419a6e156c5e",
+ "scenes": [
+  {
+   "alerts": [
+    "FLOOD, SEISMIC, WILDFIRE - Riau CPO Corridor - High exposure - USD 2.4-23M",
+    "SEISMIC - Sulawesi Ferro Alloy Corridor - High exposure - USD 10-93M"
+   ],
+   "id": "overview",
+   "kpis": [],
+   "locator": {
+    "bounds": [
+     97.578295,
+     -6.670795,
+     125.355005,
+     3.1874949999999997
+    ],
+    "points": [
+     {
+      "lat": -2.1833,
+      "lon": 115.4667,
+      "site_id": "adaro_tabalong",
+      "status": "high"
+     },
+     {
+      "lat": 2.05,
+      "lon": 117.35,
+      "site_id": "berau_coal",
+      "status": "high"
+     },
+     {
+      "lat": -3.75,
+      "lon": 103.78,
+      "site_id": "bukit_asam",
+      "status": "high"
+     },
+     {
+      "lat": 1.68,
+      "lon": 101.45,
+      "site_id": "dumai_terminal",
+      "status": "high"
+     },
+     {
+      "lat": -2.62,
+      "lon": 121.95,
+      "site_id": "imip_morowali",
+      "status": "high"
+     },
+     {
+      "lat": -1.6333,
+      "lon": 116.15,
+      "site_id": "kideco_paser",
+      "status": "high"
+     },
+     {
+      "lat": -3.95,
+      "lon": 122.15,
+      "site_id": "konawe_smelter",
+      "status": "high"
+     },
+     {
+      "lat": -0.15,
+      "lon": 102.0,
+      "site_id": "pelalawan",
+      "status": "high"
+     },
+     {
+      "lat": 0.9833,
+      "lon": 100.7833,
+      "site_id": "rokan_hulu",
+      "status": "high"
+     },
+     {
+      "lat": -3.7,
+      "lon": 114.45,
+      "site_id": "taboneo_anchorage",
+      "status": "high"
+     },
+     {
+      "lat": -5.5333,
+      "lon": 105.3167,
+      "site_id": "tarahan_terminal",
+      "status": "high"
+     },
+     {
+      "lat": -2.65,
+      "lon": 111.6667,
+      "site_id": "kotawaringin",
+      "status": "clear"
+     }
+    ]
+   },
+   "panels": [
+    {
+     "bullets": [
+      "Exposure across mines, mills, smelters, roads, rail, barge, and ports",
+      "Corridors ranked for CPO, Coal, and Ferro Alloy exports",
+      "Supports pre-positioning of inspections and contingency action"
+     ],
+     "number": 1,
+     "subtitle": "Supply corridor exposure and disruption assessment",
+     "tiles": [
+      {
+       "headline_metric": "USD 5.2-37M",
+       "img": "tiles/adaro_tabalong_optical_after.png",
+       "kind": "optical_after",
+       "label": "Adaro - Tabalong",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "adaro_tabalong",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 3.0-26M",
+       "img": "tiles/berau_coal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Berau Coal - Berau",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "berau_coal",
+       "status": "high",
+       "status_text": "High exposure"
+      }
+     ],
+     "title": "Disaster Corridor Early Warning",
+     "var_label": "USD 31-270M",
+     "var_usd": [
+      30625551.0,
+      270276624.0
+     ]
+    },
+    {
+     "bullets": [
+      "Plantations, mine areas, and smelter surroundings monitored remotely",
+      "Land-use change, vegetation stress, and flood scars detected",
+      "Sites prioritised for field review by elevated change"
+     ],
+     "number": 2,
+     "subtitle": "Environmental footprint and operational change monitoring",
+     "tiles": [
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_optical_before.png",
+       "kind": "optical_before",
+       "label": "Berau Coal - Berau - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Berau Coal - Berau - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      }
+     ],
+     "title": "Land-Use and Operational Change",
+     "var_label": "USD 2.4-29M",
+     "var_usd": [
+      2376444.75,
+      28964034.0
+     ]
+    },
+    {
+     "bullets": [
+      "Coastal flooding, route accessibility, and queue proxies monitored",
+      "Disruption around export terminals detected earlier",
+      "High-value export corridors prioritised dynamically"
+     ],
+     "number": 3,
+     "subtitle": "Export continuity and logistics resilience",
+     "tiles": [
+      {
+       "headline_metric": "2.5 d to clear",
+       "img": "tiles/tarahan_terminal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Tarahan Coal Terminal",
+       "metrics": {
+        "access_exposure": 0.0,
+        "bottleneck_score": 42.3,
+        "coastal_flood_pct": 30.8,
+        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+        "yard_change_pct": 100.0
+       },
+       "site_id": "tarahan_terminal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "2.5 d to clear",
+       "img": "tiles/dumai_terminal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Dumai Terminal",
+       "metrics": {
+        "access_exposure": 0.0,
+        "bottleneck_score": 41.0,
+        "coastal_flood_pct": 27.5,
+        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+        "yard_change_pct": 100.0
+       },
+       "site_id": "dumai_terminal",
+       "status": "medium",
+       "status_text": "Elevated"
+      }
+     ],
+     "title": "Port and Export Corridor Bottleneck",
+     "var_label": "USD 1.4-17M",
+     "var_usd": [
+      1385512.5,
+      17027400.0
+     ]
+    }
+   ],
+   "subtitle": "Three use cases for CPO, Coal, and Ferro Alloy risk intelligence",
+   "tiles": [
+    {
+     "headline_metric": "USD 5.2-37M",
+     "img": "tiles/adaro_tabalong_optical_after.png",
+     "kind": "optical_after",
+     "label": "Adaro - Tabalong",
+     "metrics": {
+      "asset_type": "mine",
+      "commodity": "coal"
+     },
+     "site_id": "adaro_tabalong",
+     "status": "high",
+     "status_text": "High exposure"
+    },
+    {
+     "headline_metric": "USD 3.0-26M",
+     "img": "tiles/berau_coal_optical_after.png",
+     "kind": "optical_after",
+     "label": "Berau Coal - Berau",
+     "metrics": {
+      "asset_type": "mine",
+      "commodity": "coal"
+     },
+     "site_id": "berau_coal",
+     "status": "high",
+     "status_text": "High exposure"
+    },
+    {
+     "headline_metric": "41.2 ha changed",
+     "img": "tiles/berau_coal_optical_before.png",
+     "kind": "optical_before",
+     "label": "Berau Coal - Berau - optical before",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 54.1
+     },
+     "site_id": "berau_coal",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "41.2 ha changed",
+     "img": "tiles/berau_coal_optical_after.png",
+     "kind": "optical_after",
+     "label": "Berau Coal - Berau - optical after",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 54.1
+     },
+     "site_id": "berau_coal",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "2.5 d to clear",
+     "img": "tiles/tarahan_terminal_optical_after.png",
+     "kind": "optical_after",
+     "label": "Tarahan Coal Terminal",
+     "metrics": {
+      "access_exposure": 0.0,
+      "bottleneck_score": 42.3,
+      "coastal_flood_pct": 30.8,
+      "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+      "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+      "yard_change_pct": 100.0
+     },
+     "site_id": "tarahan_terminal",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "2.5 d to clear",
+     "img": "tiles/dumai_terminal_optical_after.png",
+     "kind": "optical_after",
+     "label": "Dumai Terminal",
+     "metrics": {
+      "access_exposure": 0.0,
+      "bottleneck_score": 41.0,
+      "coastal_flood_pct": 27.5,
+      "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+      "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+      "yard_change_pct": 100.0
+     },
+     "site_id": "dumai_terminal",
+     "status": "medium",
+     "status_text": "Elevated"
+    }
+   ],
+   "title": "Danantara Sumber Daya Indonesia - Geospatial Risk Command",
+   "var_label": "USD 34-316M",
+   "var_usd": [
+    34387508.25,
+    316268058.0
+   ]
+  },
+  {
+   "alerts": [
+    "FLOOD, SEISMIC, WILDFIRE - Riau CPO Corridor - High exposure - USD 2.4-23M",
+    "SEISMIC - Sulawesi Ferro Alloy Corridor - High exposure - USD 10-93M",
+    "LANDSLIDE - Paser Haul Road Corridor - High exposure - USD 5.4-46M",
+    "FLOOD - Barito Barge Corridor - High exposure - USD 5.2-37M",
+    "LANDSLIDE - Berau River Corridor - High exposure - USD 3.0-26M",
+    "FLOOD, VOLCANIC - Tanjung Enim Rail Corridor - High exposure - USD 4.1-44M"
+   ],
+   "corridors": [
+    {
+     "commodity": "cpo",
+     "disruption_days": 20.0,
+     "hazard_types": [
+      "flood",
+      "seismic",
+      "wildfire"
+     ],
+     "id": "riau_cpo",
+     "name": "Riau CPO Corridor",
+     "score": 97.16,
+     "status": "high",
+     "status_text": "High exposure",
+     "var_label": "USD 2.4-23M",
+     "var_usd": [
+      2448432.0,
+      23085216.0
+     ]
+    },
+    {
+     "commodity": "ferro_alloy",
+     "disruption_days": 20.0,
+     "hazard_types": [
+      "seismic"
+     ],
+     "id": "sulawesi_ferro",
+     "name": "Sulawesi Ferro Alloy Corridor",
+     "score": 96.08,
+     "status": "high",
+     "status_text": "High exposure",
+     "var_label": "USD 10-93M",
+     "var_usd": [
+      10376640.0,
+      93389760.0
+     ]
+    },
+    {
+     "commodity": "coal",
+     "disruption_days": 9.5,
+     "hazard_types": [
+      "landslide"
+     ],
+     "id": "paser_haul_road",
+     "name": "Paser Haul Road Corridor",
+     "score": 94.52,
+     "status": "high",
+     "status_text": "High exposure",
+     "var_label": "USD 5.4-46M",
+     "var_usd": [
+      5423085.0,
+      46447128.0
+     ]
+    },
+    {
+     "commodity": "coal",
+     "disruption_days": 5.0,
+     "hazard_types": [
+      "flood"
+     ],
+     "id": "barito_barge",
+     "name": "Barito Barge Corridor",
+     "score": 91.28,
+     "status": "high",
+     "status_text": "High exposure",
+     "var_label": "USD 5.2-37M",
+     "var_usd": [
+      5237190.0,
+      37379160.0
+     ]
+    },
+    {
+     "commodity": "coal",
+     "disruption_days": 9.5,
+     "hazard_types": [
+      "landslide"
+     ],
+     "id": "berau_river",
+     "name": "Berau River Corridor",
+     "score": 67.68,
+     "status": "high",
+     "status_text": "High exposure",
+     "var_label": "USD 3.0-26M",
+     "var_usd": [
+      3020220.0000000005,
+      25867296.000000004
+     ]
+    },
+    {
+     "commodity": "coal",
+     "disruption_days": 13.5,
+     "hazard_types": [
+      "flood",
+      "volcanic"
+     ],
+     "id": "tanjung_enim_rail",
+     "name": "Tanjung Enim Rail Corridor",
+     "score": 67.32,
+     "status": "high",
+     "status_text": "High exposure",
+     "var_label": "USD 4.1-44M",
+     "var_usd": [
+      4119983.999999999,
+      44108063.99999999
+     ]
+    }
+   ],
+   "id": "uc1_disaster_corridor",
+   "kpis": [
+    {
+     "label": "Exposed value",
+     "status": "high",
+     "value": "USD 31-270M"
+    },
+    {
+     "label": "High-exposure corridors",
+     "status": "high",
+     "value": "6"
+    },
+    {
+     "label": "Assets in hazard zone",
+     "status": "medium",
+     "value": "12"
+    },
+    {
+     "label": "Mean disruption estimate",
+     "status": "neutral",
+     "value": "12.9 d"
+    }
+   ],
+   "locator": {
+    "bounds": [
+     97.578295,
+     -6.670795,
+     125.355005,
+     3.1874949999999997
+    ],
+    "points": [
+     {
+      "lat": -2.1833,
+      "lon": 115.4667,
+      "site_id": "adaro_tabalong",
+      "status": "high"
+     },
+     {
+      "lat": 2.05,
+      "lon": 117.35,
+      "site_id": "berau_coal",
+      "status": "high"
+     },
+     {
+      "lat": -3.75,
+      "lon": 103.78,
+      "site_id": "bukit_asam",
+      "status": "high"
+     },
+     {
+      "lat": 1.68,
+      "lon": 101.45,
+      "site_id": "dumai_terminal",
+      "status": "high"
+     },
+     {
+      "lat": -2.62,
+      "lon": 121.95,
+      "site_id": "imip_morowali",
+      "status": "high"
+     },
+     {
+      "lat": -1.6333,
+      "lon": 116.15,
+      "site_id": "kideco_paser",
+      "status": "high"
+     },
+     {
+      "lat": -3.95,
+      "lon": 122.15,
+      "site_id": "konawe_smelter",
+      "status": "high"
+     },
+     {
+      "lat": -0.15,
+      "lon": 102.0,
+      "site_id": "pelalawan",
+      "status": "high"
+     },
+     {
+      "lat": 0.9833,
+      "lon": 100.7833,
+      "site_id": "rokan_hulu",
+      "status": "high"
+     },
+     {
+      "lat": -3.7,
+      "lon": 114.45,
+      "site_id": "taboneo_anchorage",
+      "status": "high"
+     },
+     {
+      "lat": -5.5333,
+      "lon": 105.3167,
+      "site_id": "tarahan_terminal",
+      "status": "high"
+     },
+     {
+      "lat": -2.65,
+      "lon": 111.6667,
+      "site_id": "kotawaringin",
+      "status": "clear"
+     }
+    ]
+   },
+   "subtitle": "Supply corridor exposure and disruption assessment",
+   "tiles": [
+    {
+     "headline_metric": "USD 5.2-37M",
+     "img": "tiles/adaro_tabalong_optical_after.png",
+     "kind": "optical_after",
+     "label": "Adaro - Tabalong",
+     "metrics": {
+      "asset_type": "mine",
+      "commodity": "coal"
+     },
+     "site_id": "adaro_tabalong",
+     "status": "high",
+     "status_text": "High exposure"
+    },
+    {
+     "headline_metric": "USD 3.0-26M",
+     "img": "tiles/berau_coal_optical_after.png",
+     "kind": "optical_after",
+     "label": "Berau Coal - Berau",
+     "metrics": {
+      "asset_type": "mine",
+      "commodity": "coal"
+     },
+     "site_id": "berau_coal",
+     "status": "high",
+     "status_text": "High exposure"
+    },
+    {
+     "headline_metric": "USD 4.1-44M",
+     "img": "tiles/bukit_asam_optical_after.png",
+     "kind": "optical_after",
+     "label": "Bukit Asam - Muara Enim",
+     "metrics": {
+      "asset_type": "mine",
+      "commodity": "coal"
+     },
+     "site_id": "bukit_asam",
+     "status": "high",
+     "status_text": "High exposure"
+    },
+    {
+     "headline_metric": "USD 2.4-23M",
+     "img": "tiles/dumai_terminal_optical_after.png",
+     "kind": "optical_after",
+     "label": "Dumai Terminal",
+     "metrics": {
+      "asset_type": "port",
+      "commodity": "cpo"
+     },
+     "site_id": "dumai_terminal",
+     "status": "high",
+     "status_text": "High exposure"
+    },
+    {
+     "headline_metric": "USD 10-93M",
+     "img": "tiles/imip_morowali_optical_after.png",
+     "kind": "optical_after",
+     "label": "IMIP Morowali",
+     "metrics": {
+      "asset_type": "smelter",
+      "commodity": "ferro_alloy"
+     },
+     "site_id": "imip_morowali",
+     "status": "high",
+     "status_text": "High exposure"
+    },
+    {
+     "headline_metric": "USD 5.4-46M",
+     "img": "tiles/kideco_paser_optical_after.png",
+     "kind": "optical_after",
+     "label": "Kideco - Paser",
+     "metrics": {
+      "asset_type": "mine",
+      "commodity": "coal"
+     },
+     "site_id": "kideco_paser",
+     "status": "high",
+     "status_text": "High exposure"
+    },
+    {
+     "headline_metric": "USD 10-93M",
+     "img": "tiles/konawe_smelter_optical_after.png",
+     "kind": "optical_after",
+     "label": "Konawe Smelter",
+     "metrics": {
+      "asset_type": "smelter",
+      "commodity": "ferro_alloy"
+     },
+     "site_id": "konawe_smelter",
+     "status": "high",
+     "status_text": "High exposure"
+    },
+    {
+     "headline_metric": "USD 2.4-23M",
+     "img": "tiles/pelalawan_optical_after.png",
+     "kind": "optical_after",
+     "label": "Pelalawan Estate and Mill",
+     "metrics": {
+      "asset_type": "mill",
+      "commodity": "cpo"
+     },
+     "site_id": "pelalawan",
+     "status": "high",
+     "status_text": "High exposure"
+    }
+   ],
+   "title": "Disaster Corridor Early Warning",
+   "var_label": "USD 31-270M",
+   "var_usd": [
+    30625551.0,
+    270276624.0
+   ]
+  },
+  {
+   "alerts": [],
+   "id": "uc2_landuse_change",
+   "kpis": [
+    {
+     "label": "Value better protected",
+     "status": "medium",
+     "value": "USD 2.4-29M"
+    },
+    {
+     "label": "Area changed",
+     "status": "medium",
+     "value": "226.4 ha"
+    },
+    {
+     "label": "Sites for field review",
+     "status": "high",
+     "value": "9"
+    },
+    {
+     "label": "Sites monitored",
+     "status": "neutral",
+     "value": "9"
+    }
+   ],
+   "locator": {
+    "bounds": [
+     97.578295,
+     -4.85,
+     125.355005,
+     2.9499999999999997
+    ],
+    "points": [
+     {
+      "lat": 2.05,
+      "lon": 117.35,
+      "site_id": "berau_coal",
+      "status": "medium"
+     },
+     {
+      "lat": -0.15,
+      "lon": 102.0,
+      "site_id": "pelalawan",
+      "status": "medium"
+     },
+     {
+      "lat": -3.95,
+      "lon": 122.15,
+      "site_id": "konawe_smelter",
+      "status": "medium"
+     },
+     {
+      "lat": -1.6333,
+      "lon": 116.15,
+      "site_id": "kideco_paser",
+      "status": "medium"
+     },
+     {
+      "lat": -2.1833,
+      "lon": 115.4667,
+      "site_id": "adaro_tabalong",
+      "status": "medium"
+     },
+     {
+      "lat": -3.75,
+      "lon": 103.78,
+      "site_id": "bukit_asam",
+      "status": "medium"
+     },
+     {
+      "lat": -2.62,
+      "lon": 121.95,
+      "site_id": "imip_morowali",
+      "status": "medium"
+     },
+     {
+      "lat": 0.9833,
+      "lon": 100.7833,
+      "site_id": "rokan_hulu",
+      "status": "medium"
+     },
+     {
+      "lat": -2.65,
+      "lon": 111.6667,
+      "site_id": "kotawaringin",
+      "status": "medium"
+     }
+    ]
+   },
+   "sites": [
+    {
+     "changed_ha": 41.2,
+     "commodity": "coal",
+     "excursion_pct": 0.0,
+     "growth_pct": 100.0,
+     "name": "Berau Coal - Berau",
+     "review_priority": 54.1,
+     "site_id": "berau_coal",
+     "status": "medium",
+     "status_text": "Elevated",
+     "stress_pct": 16.1,
+     "var_label": "USD 0.2-3.0M",
+     "var_usd": [
+      241421.25,
+      2953860.0
+     ]
+    },
+    {
+     "changed_ha": 20.6,
+     "commodity": "cpo",
+     "excursion_pct": 0.0,
+     "growth_pct": 100.0,
+     "name": "Pelalawan Estate and Mill",
+     "review_priority": 53.5,
+     "site_id": "pelalawan",
+     "status": "medium",
+     "status_text": "Elevated",
+     "stress_pct": 14.7,
+     "var_label": "USD 0.1-1.1M",
+     "var_usd": [
+      87071.25,
+      1094610.0
+     ]
+    },
+    {
+     "changed_ha": 31.8,
+     "commodity": "ferro_alloy",
+     "excursion_pct": 0.0,
+     "growth_pct": 100.0,
+     "name": "Konawe Smelter",
+     "review_priority": 53.4,
+     "site_id": "konawe_smelter",
+     "status": "medium",
+     "status_text": "Elevated",
+     "stress_pct": 12.1,
+     "var_label": "USD 0.3-3.5M",
+     "var_usd": [
+      288360.0,
+      3460320.0
+     ]
+    },
+    {
+     "changed_ha": 16.9,
+     "commodity": "coal",
+     "excursion_pct": 0.0,
+     "growth_pct": 100.0,
+     "name": "Kideco - Paser",
+     "review_priority": 52.7,
+     "site_id": "kideco_paser",
+     "status": "medium",
+     "status_text": "Elevated",
+     "stress_pct": 8.0,
+     "var_label": "USD 0.3-3.7M",
+     "var_usd": [
+      302366.25,
+      3699540.0
+     ]
+    },
+    {
+     "changed_ha": 29.1,
+     "commodity": "coal",
+     "excursion_pct": 0.0,
+     "growth_pct": 100.0,
+     "name": "Adaro - Tabalong",
+     "review_priority": 52.3,
+     "site_id": "adaro_tabalong",
+     "status": "medium",
+     "status_text": "Elevated",
+     "stress_pct": 0.0,
+     "var_label": "USD 0.5-6.5M",
+     "var_usd": [
+      533460.0,
+      6527040.0
+     ]
+    },
+    {
+     "changed_ha": 30.4,
+     "commodity": "coal",
+     "excursion_pct": 0.0,
+     "growth_pct": 100.0,
+     "name": "Bukit Asam - Muara Enim",
+     "review_priority": 52.3,
+     "site_id": "bukit_asam",
+     "status": "medium",
+     "status_text": "Elevated",
+     "stress_pct": 0.0,
+     "var_label": "USD 0.3-3.3M",
+     "var_usd": [
+      266730.0,
+      3263520.0
+     ]
+    },
+    {
+     "changed_ha": 18.5,
+     "commodity": "ferro_alloy",
+     "excursion_pct": 0.0,
+     "growth_pct": 100.0,
+     "name": "IMIP Morowali",
+     "review_priority": 52.1,
+     "site_id": "imip_morowali",
+     "status": "medium",
+     "status_text": "Elevated",
+     "stress_pct": 0.0,
+     "var_label": "USD 0.5-6.2M",
+     "var_usd": [
+      515790.0,
+      6189480.0
+     ]
+    },
+    {
+     "changed_ha": 23.8,
+     "commodity": "cpo",
+     "excursion_pct": 0.0,
+     "growth_pct": 100.0,
+     "name": "Rokan Hulu Estate",
+     "review_priority": 51.9,
+     "site_id": "rokan_hulu",
+     "status": "medium",
+     "status_text": "Elevated",
+     "stress_pct": 0.0,
+     "var_label": "USD 0.1-0.8M",
+     "var_usd": [
+      65394.0,
+      822096.0
+     ]
+    },
+    {
+     "changed_ha": 14.1,
+     "commodity": "cpo",
+     "excursion_pct": 0.0,
+     "growth_pct": 100.0,
+     "name": "Kotawaringin Estate",
+     "review_priority": 51.6,
+     "site_id": "kotawaringin",
+     "status": "medium",
+     "status_text": "Elevated",
+     "stress_pct": 0.0,
+     "var_label": "USD 0.1-1.0M",
+     "var_usd": [
+      75852.0,
+      953568.0
+     ]
+    }
+   ],
+   "subtitle": "Optical and SAR change monitoring across monitored sites",
+   "tiles": [
+    {
+     "headline_metric": "41.2 ha changed",
+     "img": "tiles/berau_coal_optical_before.png",
+     "kind": "optical_before",
+     "label": "Berau Coal - Berau - optical before",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 54.1
+     },
+     "site_id": "berau_coal",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "41.2 ha changed",
+     "img": "tiles/berau_coal_optical_after.png",
+     "kind": "optical_after",
+     "label": "Berau Coal - Berau - optical after",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 54.1
+     },
+     "site_id": "berau_coal",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "41.2 ha changed",
+     "img": "tiles/berau_coal_sar.png",
+     "kind": "sar",
+     "label": "Berau Coal - Berau - SAR",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 54.1
+     },
+     "site_id": "berau_coal",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "41.2 ha changed",
+     "img": "tiles/berau_coal_change.png",
+     "kind": "change",
+     "label": "Berau Coal - Berau - changed areas",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 54.1
+     },
+     "site_id": "berau_coal",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "20.6 ha changed",
+     "img": "tiles/pelalawan_optical_before.png",
+     "kind": "optical_before",
+     "label": "Pelalawan Estate and Mill - optical before",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 53.5
+     },
+     "site_id": "pelalawan",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "20.6 ha changed",
+     "img": "tiles/pelalawan_optical_after.png",
+     "kind": "optical_after",
+     "label": "Pelalawan Estate and Mill - optical after",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 53.5
+     },
+     "site_id": "pelalawan",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "20.6 ha changed",
+     "img": "tiles/pelalawan_sar.png",
+     "kind": "sar",
+     "label": "Pelalawan Estate and Mill - SAR",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 53.5
+     },
+     "site_id": "pelalawan",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "20.6 ha changed",
+     "img": "tiles/pelalawan_change.png",
+     "kind": "change",
+     "label": "Pelalawan Estate and Mill - changed areas",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 53.5
+     },
+     "site_id": "pelalawan",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "31.8 ha changed",
+     "img": "tiles/konawe_smelter_optical_before.png",
+     "kind": "optical_before",
+     "label": "Konawe Smelter - optical before",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 53.4
+     },
+     "site_id": "konawe_smelter",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "31.8 ha changed",
+     "img": "tiles/konawe_smelter_optical_after.png",
+     "kind": "optical_after",
+     "label": "Konawe Smelter - optical after",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 53.4
+     },
+     "site_id": "konawe_smelter",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "31.8 ha changed",
+     "img": "tiles/konawe_smelter_sar.png",
+     "kind": "sar",
+     "label": "Konawe Smelter - SAR",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 53.4
+     },
+     "site_id": "konawe_smelter",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "31.8 ha changed",
+     "img": "tiles/konawe_smelter_change.png",
+     "kind": "change",
+     "label": "Konawe Smelter - changed areas",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 53.4
+     },
+     "site_id": "konawe_smelter",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "16.9 ha changed",
+     "img": "tiles/kideco_paser_optical_before.png",
+     "kind": "optical_before",
+     "label": "Kideco - Paser - optical before",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 52.7
+     },
+     "site_id": "kideco_paser",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "16.9 ha changed",
+     "img": "tiles/kideco_paser_optical_after.png",
+     "kind": "optical_after",
+     "label": "Kideco - Paser - optical after",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 52.7
+     },
+     "site_id": "kideco_paser",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "16.9 ha changed",
+     "img": "tiles/kideco_paser_sar.png",
+     "kind": "sar",
+     "label": "Kideco - Paser - SAR",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 52.7
+     },
+     "site_id": "kideco_paser",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "16.9 ha changed",
+     "img": "tiles/kideco_paser_change.png",
+     "kind": "change",
+     "label": "Kideco - Paser - changed areas",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 52.7
+     },
+     "site_id": "kideco_paser",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "29.1 ha changed",
+     "img": "tiles/adaro_tabalong_optical_before.png",
+     "kind": "optical_before",
+     "label": "Adaro - Tabalong - optical before",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 52.3
+     },
+     "site_id": "adaro_tabalong",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "29.1 ha changed",
+     "img": "tiles/adaro_tabalong_optical_after.png",
+     "kind": "optical_after",
+     "label": "Adaro - Tabalong - optical after",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 52.3
+     },
+     "site_id": "adaro_tabalong",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "29.1 ha changed",
+     "img": "tiles/adaro_tabalong_sar.png",
+     "kind": "sar",
+     "label": "Adaro - Tabalong - SAR",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 52.3
+     },
+     "site_id": "adaro_tabalong",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "29.1 ha changed",
+     "img": "tiles/adaro_tabalong_change.png",
+     "kind": "change",
+     "label": "Adaro - Tabalong - changed areas",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 52.3
+     },
+     "site_id": "adaro_tabalong",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "30.4 ha changed",
+     "img": "tiles/bukit_asam_optical_before.png",
+     "kind": "optical_before",
+     "label": "Bukit Asam - Muara Enim - optical before",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 52.3
+     },
+     "site_id": "bukit_asam",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "30.4 ha changed",
+     "img": "tiles/bukit_asam_optical_after.png",
+     "kind": "optical_after",
+     "label": "Bukit Asam - Muara Enim - optical after",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 52.3
+     },
+     "site_id": "bukit_asam",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "30.4 ha changed",
+     "img": "tiles/bukit_asam_sar.png",
+     "kind": "sar",
+     "label": "Bukit Asam - Muara Enim - SAR",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 52.3
+     },
+     "site_id": "bukit_asam",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "30.4 ha changed",
+     "img": "tiles/bukit_asam_change.png",
+     "kind": "change",
+     "label": "Bukit Asam - Muara Enim - changed areas",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 52.3
+     },
+     "site_id": "bukit_asam",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "18.5 ha changed",
+     "img": "tiles/imip_morowali_optical_before.png",
+     "kind": "optical_before",
+     "label": "IMIP Morowali - optical before",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 52.1
+     },
+     "site_id": "imip_morowali",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "18.5 ha changed",
+     "img": "tiles/imip_morowali_optical_after.png",
+     "kind": "optical_after",
+     "label": "IMIP Morowali - optical after",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 52.1
+     },
+     "site_id": "imip_morowali",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "18.5 ha changed",
+     "img": "tiles/imip_morowali_sar.png",
+     "kind": "sar",
+     "label": "IMIP Morowali - SAR",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 52.1
+     },
+     "site_id": "imip_morowali",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "18.5 ha changed",
+     "img": "tiles/imip_morowali_change.png",
+     "kind": "change",
+     "label": "IMIP Morowali - changed areas",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 52.1
+     },
+     "site_id": "imip_morowali",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "23.8 ha changed",
+     "img": "tiles/rokan_hulu_optical_before.png",
+     "kind": "optical_before",
+     "label": "Rokan Hulu Estate - optical before",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 51.9
+     },
+     "site_id": "rokan_hulu",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "23.8 ha changed",
+     "img": "tiles/rokan_hulu_optical_after.png",
+     "kind": "optical_after",
+     "label": "Rokan Hulu Estate - optical after",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 51.9
+     },
+     "site_id": "rokan_hulu",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "23.8 ha changed",
+     "img": "tiles/rokan_hulu_sar.png",
+     "kind": "sar",
+     "label": "Rokan Hulu Estate - SAR",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 51.9
+     },
+     "site_id": "rokan_hulu",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "23.8 ha changed",
+     "img": "tiles/rokan_hulu_change.png",
+     "kind": "change",
+     "label": "Rokan Hulu Estate - changed areas",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 51.9
+     },
+     "site_id": "rokan_hulu",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "14.1 ha changed",
+     "img": "tiles/kotawaringin_optical_before.png",
+     "kind": "optical_before",
+     "label": "Kotawaringin Estate - optical before",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 51.6
+     },
+     "site_id": "kotawaringin",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "14.1 ha changed",
+     "img": "tiles/kotawaringin_optical_after.png",
+     "kind": "optical_after",
+     "label": "Kotawaringin Estate - optical after",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 51.6
+     },
+     "site_id": "kotawaringin",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "14.1 ha changed",
+     "img": "tiles/kotawaringin_sar.png",
+     "kind": "sar",
+     "label": "Kotawaringin Estate - SAR",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 51.6
+     },
+     "site_id": "kotawaringin",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "14.1 ha changed",
+     "img": "tiles/kotawaringin_change.png",
+     "kind": "change",
+     "label": "Kotawaringin Estate - changed areas",
+     "metrics": {
+      "excursion_pct": 0.0,
+      "growth_pct": 100.0,
+      "review_priority": 51.6
+     },
+     "site_id": "kotawaringin",
+     "status": "medium",
+     "status_text": "Elevated"
+    }
+   ],
+   "title": "Land-Use, Environmental Footprint and Operational Change",
+   "var_label": "USD 2.4-29M",
+   "var_usd": [
+    2376444.75,
+    28964034.0
+   ]
+  },
+  {
+   "alerts": [],
+   "id": "uc3_port_bottleneck",
+   "kpis": [
+    {
+     "label": "Value better protected",
+     "status": "medium",
+     "value": "USD 1.4-17M"
+    },
+    {
+     "label": "Ports clear",
+     "status": "clear",
+     "value": "0 / 3"
+    },
+    {
+     "label": "Ports at risk",
+     "status": "high",
+     "value": "3"
+    },
+    {
+     "label": "Terminals monitored",
+     "status": "neutral",
+     "value": "3"
+    }
+   ],
+   "locator": {
+    "bounds": [
+     99.5,
+     -6.615295,
+     116.4,
+     2.7619949999999998
+    ],
+    "points": [
+     {
+      "lat": -5.5333,
+      "lon": 105.3167,
+      "site_id": "tarahan_terminal",
+      "status": "medium"
+     },
+     {
+      "lat": 1.68,
+      "lon": 101.45,
+      "site_id": "dumai_terminal",
+      "status": "medium"
+     },
+     {
+      "lat": -3.7,
+      "lon": 114.45,
+      "site_id": "taboneo_anchorage",
+      "status": "medium"
+     }
+    ]
+   },
+   "ports": [
+    {
+     "access_exposure": 0.0,
+     "bottleneck_score": 42.3,
+     "coastal_flood_pct": 30.8,
+     "commodity": "coal",
+     "days_to_clear": 2.5,
+     "name": "Tarahan Coal Terminal",
+     "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+     "site_id": "tarahan_terminal",
+     "status": "medium",
+     "status_text": "Elevated",
+     "var_label": "USD 0.4-4.6M",
+     "var_usd": [
+      377527.5,
+      4619160.0
+     ],
+     "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+     "yard_change_pct": 100.0
+    },
+    {
+     "access_exposure": 0.0,
+     "bottleneck_score": 41.0,
+     "coastal_flood_pct": 27.5,
+     "commodity": "cpo",
+     "days_to_clear": 2.5,
+     "name": "Dumai Terminal",
+     "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+     "site_id": "dumai_terminal",
+     "status": "medium",
+     "status_text": "Elevated",
+     "var_label": "USD 0.2-2.8M",
+     "var_usd": [
+      223860.0,
+      2814240.0
+     ],
+     "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+     "yard_change_pct": 100.0
+    },
+    {
+     "access_exposure": 0.0,
+     "bottleneck_score": 41.0,
+     "coastal_flood_pct": 27.5,
+     "commodity": "coal",
+     "days_to_clear": 2.5,
+     "name": "Taboneo Anchorage",
+     "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+     "site_id": "taboneo_anchorage",
+     "status": "medium",
+     "status_text": "Elevated",
+     "var_label": "USD 0.8-9.6M",
+     "var_usd": [
+      784125.0,
+      9593999.999999998
+     ],
+     "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+     "yard_change_pct": 100.0
+    }
+   ],
+   "subtitle": "Export continuity and logistics resilience",
+   "tiles": [
+    {
+     "headline_metric": "2.5 d to clear",
+     "img": "tiles/tarahan_terminal_optical_after.png",
+     "kind": "optical_after",
+     "label": "Tarahan Coal Terminal",
+     "metrics": {
+      "access_exposure": 0.0,
+      "bottleneck_score": 42.3,
+      "coastal_flood_pct": 30.8,
+      "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+      "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+      "yard_change_pct": 100.0
+     },
+     "site_id": "tarahan_terminal",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "2.5 d to clear",
+     "img": "tiles/dumai_terminal_optical_after.png",
+     "kind": "optical_after",
+     "label": "Dumai Terminal",
+     "metrics": {
+      "access_exposure": 0.0,
+      "bottleneck_score": 41.0,
+      "coastal_flood_pct": 27.5,
+      "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+      "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+      "yard_change_pct": 100.0
+     },
+     "site_id": "dumai_terminal",
+     "status": "medium",
+     "status_text": "Elevated"
+    },
+    {
+     "headline_metric": "2.5 d to clear",
+     "img": "tiles/taboneo_anchorage_optical_after.png",
+     "kind": "optical_after",
+     "label": "Taboneo Anchorage",
+     "metrics": {
+      "access_exposure": 0.0,
+      "bottleneck_score": 41.0,
+      "coastal_flood_pct": 27.5,
+      "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+      "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+      "yard_change_pct": 100.0
+     },
+     "site_id": "taboneo_anchorage",
+     "status": "medium",
+     "status_text": "Elevated"
+    }
+   ],
+   "title": "Port, Coastal and Export Corridor Bottleneck Early Warning",
+   "var_label": "USD 1.4-17M",
+   "var_usd": [
+    1385512.5,
+    17027400.0
+   ]
+  }
+ ],
+ "stale_after_hours": 36,
+ "variants": [
+  {
+   "headline": {
+    "total_var_label": "USD 34-316M",
+    "total_var_usd": [
+     34387508.25,
+     316268058.0
+    ]
+   },
+   "name": "Barito Basin Flood",
+   "scenario_id": "barito_flood",
+   "scenes": [
+    {
+     "alerts": [
+      "FLOOD, SEISMIC, WILDFIRE - Riau CPO Corridor - High exposure - USD 2.4-23M",
+      "SEISMIC - Sulawesi Ferro Alloy Corridor - High exposure - USD 10-93M"
+     ],
+     "id": "overview",
+     "kpis": [],
+     "locator": {
+      "bounds": [
+       97.578295,
+       -6.670795,
+       125.355005,
+       3.1874949999999997
+      ],
+      "points": [
+       {
+        "lat": -2.1833,
+        "lon": 115.4667,
+        "site_id": "adaro_tabalong",
+        "status": "high"
+       },
+       {
+        "lat": 2.05,
+        "lon": 117.35,
+        "site_id": "berau_coal",
+        "status": "high"
+       },
+       {
+        "lat": -3.75,
+        "lon": 103.78,
+        "site_id": "bukit_asam",
+        "status": "high"
+       },
+       {
+        "lat": 1.68,
+        "lon": 101.45,
+        "site_id": "dumai_terminal",
+        "status": "high"
+       },
+       {
+        "lat": -2.62,
+        "lon": 121.95,
+        "site_id": "imip_morowali",
+        "status": "high"
+       },
+       {
+        "lat": -1.6333,
+        "lon": 116.15,
+        "site_id": "kideco_paser",
+        "status": "high"
+       },
+       {
+        "lat": -3.95,
+        "lon": 122.15,
+        "site_id": "konawe_smelter",
+        "status": "high"
+       },
+       {
+        "lat": -0.15,
+        "lon": 102.0,
+        "site_id": "pelalawan",
+        "status": "high"
+       },
+       {
+        "lat": 0.9833,
+        "lon": 100.7833,
+        "site_id": "rokan_hulu",
+        "status": "high"
+       },
+       {
+        "lat": -3.7,
+        "lon": 114.45,
+        "site_id": "taboneo_anchorage",
+        "status": "high"
+       },
+       {
+        "lat": -5.5333,
+        "lon": 105.3167,
+        "site_id": "tarahan_terminal",
+        "status": "high"
+       },
+       {
+        "lat": -2.65,
+        "lon": 111.6667,
+        "site_id": "kotawaringin",
+        "status": "clear"
+       }
+      ]
+     },
+     "panels": [
+      {
+       "bullets": [
+        "Exposure across mines, mills, smelters, roads, rail, barge, and ports",
+        "Corridors ranked for CPO, Coal, and Ferro Alloy exports",
+        "Supports pre-positioning of inspections and contingency action"
+       ],
+       "number": 1,
+       "subtitle": "Supply corridor exposure and disruption assessment",
+       "tiles": [
+        {
+         "headline_metric": "USD 5.2-37M",
+         "img": "tiles/adaro_tabalong_optical_after.png",
+         "kind": "optical_after",
+         "label": "Adaro - Tabalong",
+         "metrics": {
+          "asset_type": "mine",
+          "commodity": "coal"
+         },
+         "site_id": "adaro_tabalong",
+         "status": "high",
+         "status_text": "High exposure"
+        },
+        {
+         "headline_metric": "USD 3.0-26M",
+         "img": "tiles/berau_coal_optical_after.png",
+         "kind": "optical_after",
+         "label": "Berau Coal - Berau",
+         "metrics": {
+          "asset_type": "mine",
+          "commodity": "coal"
+         },
+         "site_id": "berau_coal",
+         "status": "high",
+         "status_text": "High exposure"
+        }
+       ],
+       "title": "Disaster Corridor Early Warning",
+       "var_label": "USD 31-270M",
+       "var_usd": [
+        30625551.0,
+        270276624.0
+       ]
+      },
+      {
+       "bullets": [
+        "Plantations, mine areas, and smelter surroundings monitored remotely",
+        "Land-use change, vegetation stress, and flood scars detected",
+        "Sites prioritised for field review by elevated change"
+       ],
+       "number": 2,
+       "subtitle": "Environmental footprint and operational change monitoring",
+       "tiles": [
+        {
+         "headline_metric": "41.2 ha changed",
+         "img": "tiles/berau_coal_optical_before.png",
+         "kind": "optical_before",
+         "label": "Berau Coal - Berau - optical before",
+         "metrics": {
+          "excursion_pct": 0.0,
+          "growth_pct": 100.0,
+          "review_priority": 54.1
+         },
+         "site_id": "berau_coal",
+         "status": "medium",
+         "status_text": "Elevated"
+        },
+        {
+         "headline_metric": "41.2 ha changed",
+         "img": "tiles/berau_coal_optical_after.png",
+         "kind": "optical_after",
+         "label": "Berau Coal - Berau - optical after",
+         "metrics": {
+          "excursion_pct": 0.0,
+          "growth_pct": 100.0,
+          "review_priority": 54.1
+         },
+         "site_id": "berau_coal",
+         "status": "medium",
+         "status_text": "Elevated"
+        }
+       ],
+       "title": "Land-Use and Operational Change",
+       "var_label": "USD 2.4-29M",
+       "var_usd": [
+        2376444.75,
+        28964034.0
+       ]
+      },
+      {
+       "bullets": [
+        "Coastal flooding, route accessibility, and queue proxies monitored",
+        "Disruption around export terminals detected earlier",
+        "High-value export corridors prioritised dynamically"
+       ],
+       "number": 3,
+       "subtitle": "Export continuity and logistics resilience",
+       "tiles": [
+        {
+         "headline_metric": "2.5 d to clear",
+         "img": "tiles/tarahan_terminal_optical_after.png",
+         "kind": "optical_after",
+         "label": "Tarahan Coal Terminal",
+         "metrics": {
+          "access_exposure": 0.0,
+          "bottleneck_score": 42.3,
+          "coastal_flood_pct": 30.8,
+          "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+          "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+          "yard_change_pct": 100.0
+         },
+         "site_id": "tarahan_terminal",
+         "status": "medium",
+         "status_text": "Elevated"
+        },
+        {
+         "headline_metric": "2.5 d to clear",
+         "img": "tiles/dumai_terminal_optical_after.png",
+         "kind": "optical_after",
+         "label": "Dumai Terminal",
+         "metrics": {
+          "access_exposure": 0.0,
+          "bottleneck_score": 41.0,
+          "coastal_flood_pct": 27.5,
+          "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+          "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+          "yard_change_pct": 100.0
+         },
+         "site_id": "dumai_terminal",
+         "status": "medium",
+         "status_text": "Elevated"
+        }
+       ],
+       "title": "Port and Export Corridor Bottleneck",
+       "var_label": "USD 1.4-17M",
+       "var_usd": [
+        1385512.5,
+        17027400.0
+       ]
+      }
+     ],
+     "subtitle": "Three use cases for CPO, Coal, and Ferro Alloy risk intelligence",
+     "tiles": [
+      {
+       "headline_metric": "USD 5.2-37M",
+       "img": "tiles/adaro_tabalong_optical_after.png",
+       "kind": "optical_after",
+       "label": "Adaro - Tabalong",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "adaro_tabalong",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 3.0-26M",
+       "img": "tiles/berau_coal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Berau Coal - Berau",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "berau_coal",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_optical_before.png",
+       "kind": "optical_before",
+       "label": "Berau Coal - Berau - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Berau Coal - Berau - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "2.5 d to clear",
+       "img": "tiles/tarahan_terminal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Tarahan Coal Terminal",
+       "metrics": {
+        "access_exposure": 0.0,
+        "bottleneck_score": 42.3,
+        "coastal_flood_pct": 30.8,
+        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+        "yard_change_pct": 100.0
+       },
+       "site_id": "tarahan_terminal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "2.5 d to clear",
+       "img": "tiles/dumai_terminal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Dumai Terminal",
+       "metrics": {
+        "access_exposure": 0.0,
+        "bottleneck_score": 41.0,
+        "coastal_flood_pct": 27.5,
+        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+        "yard_change_pct": 100.0
+       },
+       "site_id": "dumai_terminal",
+       "status": "medium",
+       "status_text": "Elevated"
+      }
+     ],
+     "title": "Danantara Sumber Daya Indonesia - Geospatial Risk Command",
+     "var_label": "USD 34-316M",
+     "var_usd": [
+      34387508.25,
+      316268058.0
+     ]
+    },
+    {
+     "alerts": [
+      "FLOOD, SEISMIC, WILDFIRE - Riau CPO Corridor - High exposure - USD 2.4-23M",
+      "SEISMIC - Sulawesi Ferro Alloy Corridor - High exposure - USD 10-93M",
+      "LANDSLIDE - Paser Haul Road Corridor - High exposure - USD 5.4-46M",
+      "FLOOD - Barito Barge Corridor - High exposure - USD 5.2-37M",
+      "LANDSLIDE - Berau River Corridor - High exposure - USD 3.0-26M",
+      "FLOOD, VOLCANIC - Tanjung Enim Rail Corridor - High exposure - USD 4.1-44M"
+     ],
+     "corridors": [
+      {
+       "commodity": "cpo",
+       "disruption_days": 20.0,
+       "hazard_types": [
+        "flood",
+        "seismic",
+        "wildfire"
+       ],
+       "id": "riau_cpo",
+       "name": "Riau CPO Corridor",
+       "score": 97.16,
+       "status": "high",
+       "status_text": "High exposure",
+       "var_label": "USD 2.4-23M",
+       "var_usd": [
+        2448432.0,
+        23085216.0
+       ]
+      },
+      {
+       "commodity": "ferro_alloy",
+       "disruption_days": 20.0,
+       "hazard_types": [
+        "seismic"
+       ],
+       "id": "sulawesi_ferro",
+       "name": "Sulawesi Ferro Alloy Corridor",
+       "score": 96.08,
+       "status": "high",
+       "status_text": "High exposure",
+       "var_label": "USD 10-93M",
+       "var_usd": [
+        10376640.0,
+        93389760.0
+       ]
+      },
+      {
+       "commodity": "coal",
+       "disruption_days": 9.5,
+       "hazard_types": [
+        "landslide"
+       ],
+       "id": "paser_haul_road",
+       "name": "Paser Haul Road Corridor",
+       "score": 94.52,
+       "status": "high",
+       "status_text": "High exposure",
+       "var_label": "USD 5.4-46M",
+       "var_usd": [
+        5423085.0,
+        46447128.0
+       ]
+      },
+      {
+       "commodity": "coal",
+       "disruption_days": 5.0,
+       "hazard_types": [
+        "flood"
+       ],
+       "id": "barito_barge",
+       "name": "Barito Barge Corridor",
+       "score": 91.28,
+       "status": "high",
+       "status_text": "High exposure",
+       "var_label": "USD 5.2-37M",
+       "var_usd": [
+        5237190.0,
+        37379160.0
+       ]
+      },
+      {
+       "commodity": "coal",
+       "disruption_days": 9.5,
+       "hazard_types": [
+        "landslide"
+       ],
+       "id": "berau_river",
+       "name": "Berau River Corridor",
+       "score": 67.68,
+       "status": "high",
+       "status_text": "High exposure",
+       "var_label": "USD 3.0-26M",
+       "var_usd": [
+        3020220.0000000005,
+        25867296.000000004
+       ]
+      },
+      {
+       "commodity": "coal",
+       "disruption_days": 13.5,
+       "hazard_types": [
+        "flood",
+        "volcanic"
+       ],
+       "id": "tanjung_enim_rail",
+       "name": "Tanjung Enim Rail Corridor",
+       "score": 67.32,
+       "status": "high",
+       "status_text": "High exposure",
+       "var_label": "USD 4.1-44M",
+       "var_usd": [
+        4119983.999999999,
+        44108063.99999999
+       ]
+      }
+     ],
+     "id": "uc1_disaster_corridor",
+     "kpis": [
+      {
+       "label": "Exposed value",
+       "status": "high",
+       "value": "USD 31-270M"
+      },
+      {
+       "label": "High-exposure corridors",
+       "status": "high",
+       "value": "6"
+      },
+      {
+       "label": "Assets in hazard zone",
+       "status": "medium",
+       "value": "12"
+      },
+      {
+       "label": "Mean disruption estimate",
+       "status": "neutral",
+       "value": "12.9 d"
+      }
+     ],
+     "locator": {
+      "bounds": [
+       97.578295,
+       -6.670795,
+       125.355005,
+       3.1874949999999997
+      ],
+      "points": [
+       {
+        "lat": -2.1833,
+        "lon": 115.4667,
+        "site_id": "adaro_tabalong",
+        "status": "high"
+       },
+       {
+        "lat": 2.05,
+        "lon": 117.35,
+        "site_id": "berau_coal",
+        "status": "high"
+       },
+       {
+        "lat": -3.75,
+        "lon": 103.78,
+        "site_id": "bukit_asam",
+        "status": "high"
+       },
+       {
+        "lat": 1.68,
+        "lon": 101.45,
+        "site_id": "dumai_terminal",
+        "status": "high"
+       },
+       {
+        "lat": -2.62,
+        "lon": 121.95,
+        "site_id": "imip_morowali",
+        "status": "high"
+       },
+       {
+        "lat": -1.6333,
+        "lon": 116.15,
+        "site_id": "kideco_paser",
+        "status": "high"
+       },
+       {
+        "lat": -3.95,
+        "lon": 122.15,
+        "site_id": "konawe_smelter",
+        "status": "high"
+       },
+       {
+        "lat": -0.15,
+        "lon": 102.0,
+        "site_id": "pelalawan",
+        "status": "high"
+       },
+       {
+        "lat": 0.9833,
+        "lon": 100.7833,
+        "site_id": "rokan_hulu",
+        "status": "high"
+       },
+       {
+        "lat": -3.7,
+        "lon": 114.45,
+        "site_id": "taboneo_anchorage",
+        "status": "high"
+       },
+       {
+        "lat": -5.5333,
+        "lon": 105.3167,
+        "site_id": "tarahan_terminal",
+        "status": "high"
+       },
+       {
+        "lat": -2.65,
+        "lon": 111.6667,
+        "site_id": "kotawaringin",
+        "status": "clear"
+       }
+      ]
+     },
+     "subtitle": "Supply corridor exposure and disruption assessment",
+     "tiles": [
+      {
+       "headline_metric": "USD 5.2-37M",
+       "img": "tiles/adaro_tabalong_optical_after.png",
+       "kind": "optical_after",
+       "label": "Adaro - Tabalong",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "adaro_tabalong",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 3.0-26M",
+       "img": "tiles/berau_coal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Berau Coal - Berau",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "berau_coal",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 4.1-44M",
+       "img": "tiles/bukit_asam_optical_after.png",
+       "kind": "optical_after",
+       "label": "Bukit Asam - Muara Enim",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "bukit_asam",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 2.4-23M",
+       "img": "tiles/dumai_terminal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Dumai Terminal",
+       "metrics": {
+        "asset_type": "port",
+        "commodity": "cpo"
+       },
+       "site_id": "dumai_terminal",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 10-93M",
+       "img": "tiles/imip_morowali_optical_after.png",
+       "kind": "optical_after",
+       "label": "IMIP Morowali",
+       "metrics": {
+        "asset_type": "smelter",
+        "commodity": "ferro_alloy"
+       },
+       "site_id": "imip_morowali",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 5.4-46M",
+       "img": "tiles/kideco_paser_optical_after.png",
+       "kind": "optical_after",
+       "label": "Kideco - Paser",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "kideco_paser",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 10-93M",
+       "img": "tiles/konawe_smelter_optical_after.png",
+       "kind": "optical_after",
+       "label": "Konawe Smelter",
+       "metrics": {
+        "asset_type": "smelter",
+        "commodity": "ferro_alloy"
+       },
+       "site_id": "konawe_smelter",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 2.4-23M",
+       "img": "tiles/pelalawan_optical_after.png",
+       "kind": "optical_after",
+       "label": "Pelalawan Estate and Mill",
+       "metrics": {
+        "asset_type": "mill",
+        "commodity": "cpo"
+       },
+       "site_id": "pelalawan",
+       "status": "high",
+       "status_text": "High exposure"
+      }
+     ],
+     "title": "Disaster Corridor Early Warning",
+     "var_label": "USD 31-270M",
+     "var_usd": [
+      30625551.0,
+      270276624.0
+     ]
+    },
+    {
+     "alerts": [],
+     "id": "uc2_landuse_change",
+     "kpis": [
+      {
+       "label": "Value better protected",
+       "status": "medium",
+       "value": "USD 2.4-29M"
+      },
+      {
+       "label": "Area changed",
+       "status": "medium",
+       "value": "226.4 ha"
+      },
+      {
+       "label": "Sites for field review",
+       "status": "high",
+       "value": "9"
+      },
+      {
+       "label": "Sites monitored",
+       "status": "neutral",
+       "value": "9"
+      }
+     ],
+     "locator": {
+      "bounds": [
+       97.578295,
+       -4.85,
+       125.355005,
+       2.9499999999999997
+      ],
+      "points": [
+       {
+        "lat": 2.05,
+        "lon": 117.35,
+        "site_id": "berau_coal",
+        "status": "medium"
+       },
+       {
+        "lat": -0.15,
+        "lon": 102.0,
+        "site_id": "pelalawan",
+        "status": "medium"
+       },
+       {
+        "lat": -3.95,
+        "lon": 122.15,
+        "site_id": "konawe_smelter",
+        "status": "medium"
+       },
+       {
+        "lat": -1.6333,
+        "lon": 116.15,
+        "site_id": "kideco_paser",
+        "status": "medium"
+       },
+       {
+        "lat": -2.1833,
+        "lon": 115.4667,
+        "site_id": "adaro_tabalong",
+        "status": "medium"
+       },
+       {
+        "lat": -3.75,
+        "lon": 103.78,
+        "site_id": "bukit_asam",
+        "status": "medium"
+       },
+       {
+        "lat": -2.62,
+        "lon": 121.95,
+        "site_id": "imip_morowali",
+        "status": "medium"
+       },
+       {
+        "lat": 0.9833,
+        "lon": 100.7833,
+        "site_id": "rokan_hulu",
+        "status": "medium"
+       },
+       {
+        "lat": -2.65,
+        "lon": 111.6667,
+        "site_id": "kotawaringin",
+        "status": "medium"
+       }
+      ]
+     },
+     "sites": [
+      {
+       "changed_ha": 41.2,
+       "commodity": "coal",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Berau Coal - Berau",
+       "review_priority": 54.1,
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 16.1,
+       "var_label": "USD 0.2-3.0M",
+       "var_usd": [
+        241421.25,
+        2953860.0
+       ]
+      },
+      {
+       "changed_ha": 20.6,
+       "commodity": "cpo",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Pelalawan Estate and Mill",
+       "review_priority": 53.5,
+       "site_id": "pelalawan",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 14.7,
+       "var_label": "USD 0.1-1.1M",
+       "var_usd": [
+        87071.25,
+        1094610.0
+       ]
+      },
+      {
+       "changed_ha": 31.8,
+       "commodity": "ferro_alloy",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Konawe Smelter",
+       "review_priority": 53.4,
+       "site_id": "konawe_smelter",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 12.1,
+       "var_label": "USD 0.3-3.5M",
+       "var_usd": [
+        288360.0,
+        3460320.0
+       ]
+      },
+      {
+       "changed_ha": 16.9,
+       "commodity": "coal",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Kideco - Paser",
+       "review_priority": 52.7,
+       "site_id": "kideco_paser",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 8.0,
+       "var_label": "USD 0.3-3.7M",
+       "var_usd": [
+        302366.25,
+        3699540.0
+       ]
+      },
+      {
+       "changed_ha": 29.1,
+       "commodity": "coal",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Adaro - Tabalong",
+       "review_priority": 52.3,
+       "site_id": "adaro_tabalong",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 0.0,
+       "var_label": "USD 0.5-6.5M",
+       "var_usd": [
+        533460.0,
+        6527040.0
+       ]
+      },
+      {
+       "changed_ha": 30.4,
+       "commodity": "coal",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Bukit Asam - Muara Enim",
+       "review_priority": 52.3,
+       "site_id": "bukit_asam",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 0.0,
+       "var_label": "USD 0.3-3.3M",
+       "var_usd": [
+        266730.0,
+        3263520.0
+       ]
+      },
+      {
+       "changed_ha": 18.5,
+       "commodity": "ferro_alloy",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "IMIP Morowali",
+       "review_priority": 52.1,
+       "site_id": "imip_morowali",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 0.0,
+       "var_label": "USD 0.5-6.2M",
+       "var_usd": [
+        515790.0,
+        6189480.0
+       ]
+      },
+      {
+       "changed_ha": 23.8,
+       "commodity": "cpo",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Rokan Hulu Estate",
+       "review_priority": 51.9,
+       "site_id": "rokan_hulu",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 0.0,
+       "var_label": "USD 0.1-0.8M",
+       "var_usd": [
+        65394.0,
+        822096.0
+       ]
+      },
+      {
+       "changed_ha": 14.1,
+       "commodity": "cpo",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Kotawaringin Estate",
+       "review_priority": 51.6,
+       "site_id": "kotawaringin",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 0.0,
+       "var_label": "USD 0.1-1.0M",
+       "var_usd": [
+        75852.0,
+        953568.0
+       ]
+      }
+     ],
+     "subtitle": "Optical and SAR change monitoring across monitored sites",
+     "tiles": [
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_optical_before.png",
+       "kind": "optical_before",
+       "label": "Berau Coal - Berau - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Berau Coal - Berau - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_sar.png",
+       "kind": "sar",
+       "label": "Berau Coal - Berau - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_change.png",
+       "kind": "change",
+       "label": "Berau Coal - Berau - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "20.6 ha changed",
+       "img": "tiles/pelalawan_optical_before.png",
+       "kind": "optical_before",
+       "label": "Pelalawan Estate and Mill - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.5
+       },
+       "site_id": "pelalawan",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "20.6 ha changed",
+       "img": "tiles/pelalawan_optical_after.png",
+       "kind": "optical_after",
+       "label": "Pelalawan Estate and Mill - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.5
+       },
+       "site_id": "pelalawan",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "20.6 ha changed",
+       "img": "tiles/pelalawan_sar.png",
+       "kind": "sar",
+       "label": "Pelalawan Estate and Mill - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.5
+       },
+       "site_id": "pelalawan",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "20.6 ha changed",
+       "img": "tiles/pelalawan_change.png",
+       "kind": "change",
+       "label": "Pelalawan Estate and Mill - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.5
+       },
+       "site_id": "pelalawan",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "31.8 ha changed",
+       "img": "tiles/konawe_smelter_optical_before.png",
+       "kind": "optical_before",
+       "label": "Konawe Smelter - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.4
+       },
+       "site_id": "konawe_smelter",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "31.8 ha changed",
+       "img": "tiles/konawe_smelter_optical_after.png",
+       "kind": "optical_after",
+       "label": "Konawe Smelter - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.4
+       },
+       "site_id": "konawe_smelter",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "31.8 ha changed",
+       "img": "tiles/konawe_smelter_sar.png",
+       "kind": "sar",
+       "label": "Konawe Smelter - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.4
+       },
+       "site_id": "konawe_smelter",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "31.8 ha changed",
+       "img": "tiles/konawe_smelter_change.png",
+       "kind": "change",
+       "label": "Konawe Smelter - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.4
+       },
+       "site_id": "konawe_smelter",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "16.9 ha changed",
+       "img": "tiles/kideco_paser_optical_before.png",
+       "kind": "optical_before",
+       "label": "Kideco - Paser - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.7
+       },
+       "site_id": "kideco_paser",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "16.9 ha changed",
+       "img": "tiles/kideco_paser_optical_after.png",
+       "kind": "optical_after",
+       "label": "Kideco - Paser - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.7
+       },
+       "site_id": "kideco_paser",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "16.9 ha changed",
+       "img": "tiles/kideco_paser_sar.png",
+       "kind": "sar",
+       "label": "Kideco - Paser - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.7
+       },
+       "site_id": "kideco_paser",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "16.9 ha changed",
+       "img": "tiles/kideco_paser_change.png",
+       "kind": "change",
+       "label": "Kideco - Paser - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.7
+       },
+       "site_id": "kideco_paser",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "29.1 ha changed",
+       "img": "tiles/adaro_tabalong_optical_before.png",
+       "kind": "optical_before",
+       "label": "Adaro - Tabalong - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "adaro_tabalong",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "29.1 ha changed",
+       "img": "tiles/adaro_tabalong_optical_after.png",
+       "kind": "optical_after",
+       "label": "Adaro - Tabalong - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "adaro_tabalong",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "29.1 ha changed",
+       "img": "tiles/adaro_tabalong_sar.png",
+       "kind": "sar",
+       "label": "Adaro - Tabalong - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "adaro_tabalong",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "29.1 ha changed",
+       "img": "tiles/adaro_tabalong_change.png",
+       "kind": "change",
+       "label": "Adaro - Tabalong - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "adaro_tabalong",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "30.4 ha changed",
+       "img": "tiles/bukit_asam_optical_before.png",
+       "kind": "optical_before",
+       "label": "Bukit Asam - Muara Enim - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "bukit_asam",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "30.4 ha changed",
+       "img": "tiles/bukit_asam_optical_after.png",
+       "kind": "optical_after",
+       "label": "Bukit Asam - Muara Enim - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "bukit_asam",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "30.4 ha changed",
+       "img": "tiles/bukit_asam_sar.png",
+       "kind": "sar",
+       "label": "Bukit Asam - Muara Enim - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "bukit_asam",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "30.4 ha changed",
+       "img": "tiles/bukit_asam_change.png",
+       "kind": "change",
+       "label": "Bukit Asam - Muara Enim - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "bukit_asam",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "18.5 ha changed",
+       "img": "tiles/imip_morowali_optical_before.png",
+       "kind": "optical_before",
+       "label": "IMIP Morowali - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.1
+       },
+       "site_id": "imip_morowali",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "18.5 ha changed",
+       "img": "tiles/imip_morowali_optical_after.png",
+       "kind": "optical_after",
+       "label": "IMIP Morowali - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.1
+       },
+       "site_id": "imip_morowali",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "18.5 ha changed",
+       "img": "tiles/imip_morowali_sar.png",
+       "kind": "sar",
+       "label": "IMIP Morowali - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.1
+       },
+       "site_id": "imip_morowali",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "18.5 ha changed",
+       "img": "tiles/imip_morowali_change.png",
+       "kind": "change",
+       "label": "IMIP Morowali - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.1
+       },
+       "site_id": "imip_morowali",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "23.8 ha changed",
+       "img": "tiles/rokan_hulu_optical_before.png",
+       "kind": "optical_before",
+       "label": "Rokan Hulu Estate - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.9
+       },
+       "site_id": "rokan_hulu",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "23.8 ha changed",
+       "img": "tiles/rokan_hulu_optical_after.png",
+       "kind": "optical_after",
+       "label": "Rokan Hulu Estate - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.9
+       },
+       "site_id": "rokan_hulu",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "23.8 ha changed",
+       "img": "tiles/rokan_hulu_sar.png",
+       "kind": "sar",
+       "label": "Rokan Hulu Estate - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.9
+       },
+       "site_id": "rokan_hulu",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "23.8 ha changed",
+       "img": "tiles/rokan_hulu_change.png",
+       "kind": "change",
+       "label": "Rokan Hulu Estate - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.9
+       },
+       "site_id": "rokan_hulu",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "14.1 ha changed",
+       "img": "tiles/kotawaringin_optical_before.png",
+       "kind": "optical_before",
+       "label": "Kotawaringin Estate - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.6
+       },
+       "site_id": "kotawaringin",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "14.1 ha changed",
+       "img": "tiles/kotawaringin_optical_after.png",
+       "kind": "optical_after",
+       "label": "Kotawaringin Estate - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.6
+       },
+       "site_id": "kotawaringin",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "14.1 ha changed",
+       "img": "tiles/kotawaringin_sar.png",
+       "kind": "sar",
+       "label": "Kotawaringin Estate - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.6
+       },
+       "site_id": "kotawaringin",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "14.1 ha changed",
+       "img": "tiles/kotawaringin_change.png",
+       "kind": "change",
+       "label": "Kotawaringin Estate - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.6
+       },
+       "site_id": "kotawaringin",
+       "status": "medium",
+       "status_text": "Elevated"
+      }
+     ],
+     "title": "Land-Use, Environmental Footprint and Operational Change",
+     "var_label": "USD 2.4-29M",
+     "var_usd": [
+      2376444.75,
+      28964034.0
+     ]
+    },
+    {
+     "alerts": [],
+     "id": "uc3_port_bottleneck",
+     "kpis": [
+      {
+       "label": "Value better protected",
+       "status": "medium",
+       "value": "USD 1.4-17M"
+      },
+      {
+       "label": "Ports clear",
+       "status": "clear",
+       "value": "0 / 3"
+      },
+      {
+       "label": "Ports at risk",
+       "status": "high",
+       "value": "3"
+      },
+      {
+       "label": "Terminals monitored",
+       "status": "neutral",
+       "value": "3"
+      }
+     ],
+     "locator": {
+      "bounds": [
+       99.5,
+       -6.615295,
+       116.4,
+       2.7619949999999998
+      ],
+      "points": [
+       {
+        "lat": -5.5333,
+        "lon": 105.3167,
+        "site_id": "tarahan_terminal",
+        "status": "medium"
+       },
+       {
+        "lat": 1.68,
+        "lon": 101.45,
+        "site_id": "dumai_terminal",
+        "status": "medium"
+       },
+       {
+        "lat": -3.7,
+        "lon": 114.45,
+        "site_id": "taboneo_anchorage",
+        "status": "medium"
+       }
+      ]
+     },
+     "ports": [
+      {
+       "access_exposure": 0.0,
+       "bottleneck_score": 42.3,
+       "coastal_flood_pct": 30.8,
+       "commodity": "coal",
+       "days_to_clear": 2.5,
+       "name": "Tarahan Coal Terminal",
+       "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+       "site_id": "tarahan_terminal",
+       "status": "medium",
+       "status_text": "Elevated",
+       "var_label": "USD 0.4-4.6M",
+       "var_usd": [
+        377527.5,
+        4619160.0
+       ],
+       "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+       "yard_change_pct": 100.0
+      },
+      {
+       "access_exposure": 0.0,
+       "bottleneck_score": 41.0,
+       "coastal_flood_pct": 27.5,
+       "commodity": "cpo",
+       "days_to_clear": 2.5,
+       "name": "Dumai Terminal",
+       "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+       "site_id": "dumai_terminal",
+       "status": "medium",
+       "status_text": "Elevated",
+       "var_label": "USD 0.2-2.8M",
+       "var_usd": [
+        223860.0,
+        2814240.0
+       ],
+       "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+       "yard_change_pct": 100.0
+      },
+      {
+       "access_exposure": 0.0,
+       "bottleneck_score": 41.0,
+       "coastal_flood_pct": 27.5,
+       "commodity": "coal",
+       "days_to_clear": 2.5,
+       "name": "Taboneo Anchorage",
+       "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+       "site_id": "taboneo_anchorage",
+       "status": "medium",
+       "status_text": "Elevated",
+       "var_label": "USD 0.8-9.6M",
+       "var_usd": [
+        784125.0,
+        9593999.999999998
+       ],
+       "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+       "yard_change_pct": 100.0
+      }
+     ],
+     "subtitle": "Export continuity and logistics resilience",
+     "tiles": [
+      {
+       "headline_metric": "2.5 d to clear",
+       "img": "tiles/tarahan_terminal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Tarahan Coal Terminal",
+       "metrics": {
+        "access_exposure": 0.0,
+        "bottleneck_score": 42.3,
+        "coastal_flood_pct": 30.8,
+        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+        "yard_change_pct": 100.0
+       },
+       "site_id": "tarahan_terminal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "2.5 d to clear",
+       "img": "tiles/dumai_terminal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Dumai Terminal",
+       "metrics": {
+        "access_exposure": 0.0,
+        "bottleneck_score": 41.0,
+        "coastal_flood_pct": 27.5,
+        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+        "yard_change_pct": 100.0
+       },
+       "site_id": "dumai_terminal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "2.5 d to clear",
+       "img": "tiles/taboneo_anchorage_optical_after.png",
+       "kind": "optical_after",
+       "label": "Taboneo Anchorage",
+       "metrics": {
+        "access_exposure": 0.0,
+        "bottleneck_score": 41.0,
+        "coastal_flood_pct": 27.5,
+        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+        "yard_change_pct": 100.0
+       },
+       "site_id": "taboneo_anchorage",
+       "status": "medium",
+       "status_text": "Elevated"
+      }
+     ],
+     "title": "Port, Coastal and Export Corridor Bottleneck Early Warning",
+     "var_label": "USD 1.4-17M",
+     "var_usd": [
+      1385512.5,
+      17027400.0
+     ]
+    }
+   ]
+  },
+  {
+   "headline": {
+    "total_var_label": "USD 36-336M",
+    "total_var_usd": [
+     36223508.25,
+     335924058.0
+    ]
+   },
+   "name": "Riau Peat Fire and Haze",
+   "scenario_id": "riau_haze",
+   "scenes": [
+    {
+     "alerts": [
+      "FLOOD, VOLCANIC, WILDFIRE - Tanjung Enim Rail Corridor - High exposure - USD 6.0-64M",
+      "FLOOD, SEISMIC, WILDFIRE - Riau CPO Corridor - High exposure - USD 2.4-23M"
+     ],
+     "id": "overview",
+     "kpis": [],
+     "locator": {
+      "bounds": [
+       97.578295,
+       -6.670795,
+       125.355005,
+       3.1874949999999997
+      ],
+      "points": [
+       {
+        "lat": -2.1833,
+        "lon": 115.4667,
+        "site_id": "adaro_tabalong",
+        "status": "high"
+       },
+       {
+        "lat": 2.05,
+        "lon": 117.35,
+        "site_id": "berau_coal",
+        "status": "high"
+       },
+       {
+        "lat": -3.75,
+        "lon": 103.78,
+        "site_id": "bukit_asam",
+        "status": "high"
+       },
+       {
+        "lat": 1.68,
+        "lon": 101.45,
+        "site_id": "dumai_terminal",
+        "status": "high"
+       },
+       {
+        "lat": -2.62,
+        "lon": 121.95,
+        "site_id": "imip_morowali",
+        "status": "high"
+       },
+       {
+        "lat": -1.6333,
+        "lon": 116.15,
+        "site_id": "kideco_paser",
+        "status": "high"
+       },
+       {
+        "lat": -3.95,
+        "lon": 122.15,
+        "site_id": "konawe_smelter",
+        "status": "high"
+       },
+       {
+        "lat": -0.15,
+        "lon": 102.0,
+        "site_id": "pelalawan",
+        "status": "high"
+       },
+       {
+        "lat": 0.9833,
+        "lon": 100.7833,
+        "site_id": "rokan_hulu",
+        "status": "high"
+       },
+       {
+        "lat": -3.7,
+        "lon": 114.45,
+        "site_id": "taboneo_anchorage",
+        "status": "high"
+       },
+       {
+        "lat": -5.5333,
+        "lon": 105.3167,
+        "site_id": "tarahan_terminal",
+        "status": "high"
+       },
+       {
+        "lat": -2.65,
+        "lon": 111.6667,
+        "site_id": "kotawaringin",
+        "status": "clear"
+       }
+      ]
+     },
+     "panels": [
+      {
+       "bullets": [
+        "Exposure across mines, mills, smelters, roads, rail, barge, and ports",
+        "Corridors ranked for CPO, Coal, and Ferro Alloy exports",
+        "Supports pre-positioning of inspections and contingency action"
+       ],
+       "number": 1,
+       "subtitle": "Supply corridor exposure and disruption assessment",
+       "tiles": [
+        {
+         "headline_metric": "USD 5.2-37M",
+         "img": "tiles/adaro_tabalong_optical_after.png",
+         "kind": "optical_after",
+         "label": "Adaro - Tabalong",
+         "metrics": {
+          "asset_type": "mine",
+          "commodity": "coal"
+         },
+         "site_id": "adaro_tabalong",
+         "status": "high",
+         "status_text": "High exposure"
+        },
+        {
+         "headline_metric": "USD 3.0-26M",
+         "img": "tiles/berau_coal_optical_after.png",
+         "kind": "optical_after",
+         "label": "Berau Coal - Berau",
+         "metrics": {
+          "asset_type": "mine",
+          "commodity": "coal"
+         },
+         "site_id": "berau_coal",
+         "status": "high",
+         "status_text": "High exposure"
+        }
+       ],
+       "title": "Disaster Corridor Early Warning",
+       "var_label": "USD 32-290M",
+       "var_usd": [
+        32461551.0,
+        289932624.0
+       ]
+      },
+      {
+       "bullets": [
+        "Plantations, mine areas, and smelter surroundings monitored remotely",
+        "Land-use change, vegetation stress, and flood scars detected",
+        "Sites prioritised for field review by elevated change"
+       ],
+       "number": 2,
+       "subtitle": "Environmental footprint and operational change monitoring",
+       "tiles": [
+        {
+         "headline_metric": "41.2 ha changed",
+         "img": "tiles/berau_coal_optical_before.png",
+         "kind": "optical_before",
+         "label": "Berau Coal - Berau - optical before",
+         "metrics": {
+          "excursion_pct": 0.0,
+          "growth_pct": 100.0,
+          "review_priority": 54.1
+         },
+         "site_id": "berau_coal",
+         "status": "medium",
+         "status_text": "Elevated"
+        },
+        {
+         "headline_metric": "41.2 ha changed",
+         "img": "tiles/berau_coal_optical_after.png",
+         "kind": "optical_after",
+         "label": "Berau Coal - Berau - optical after",
+         "metrics": {
+          "excursion_pct": 0.0,
+          "growth_pct": 100.0,
+          "review_priority": 54.1
+         },
+         "site_id": "berau_coal",
+         "status": "medium",
+         "status_text": "Elevated"
+        }
+       ],
+       "title": "Land-Use and Operational Change",
+       "var_label": "USD 2.4-29M",
+       "var_usd": [
+        2376444.75,
+        28964034.0
+       ]
+      },
+      {
+       "bullets": [
+        "Coastal flooding, route accessibility, and queue proxies monitored",
+        "Disruption around export terminals detected earlier",
+        "High-value export corridors prioritised dynamically"
+       ],
+       "number": 3,
+       "subtitle": "Export continuity and logistics resilience",
+       "tiles": [
+        {
+         "headline_metric": "2.5 d to clear",
+         "img": "tiles/tarahan_terminal_optical_after.png",
+         "kind": "optical_after",
+         "label": "Tarahan Coal Terminal",
+         "metrics": {
+          "access_exposure": 0.0,
+          "bottleneck_score": 42.3,
+          "coastal_flood_pct": 30.8,
+          "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+          "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+          "yard_change_pct": 100.0
+         },
+         "site_id": "tarahan_terminal",
+         "status": "medium",
+         "status_text": "Elevated"
+        },
+        {
+         "headline_metric": "2.5 d to clear",
+         "img": "tiles/dumai_terminal_optical_after.png",
+         "kind": "optical_after",
+         "label": "Dumai Terminal",
+         "metrics": {
+          "access_exposure": 0.0,
+          "bottleneck_score": 41.0,
+          "coastal_flood_pct": 27.5,
+          "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+          "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+          "yard_change_pct": 100.0
+         },
+         "site_id": "dumai_terminal",
+         "status": "medium",
+         "status_text": "Elevated"
+        }
+       ],
+       "title": "Port and Export Corridor Bottleneck",
+       "var_label": "USD 1.4-17M",
+       "var_usd": [
+        1385512.5,
+        17027400.0
+       ]
+      }
+     ],
+     "subtitle": "Three use cases for CPO, Coal, and Ferro Alloy risk intelligence",
+     "tiles": [
+      {
+       "headline_metric": "USD 5.2-37M",
+       "img": "tiles/adaro_tabalong_optical_after.png",
+       "kind": "optical_after",
+       "label": "Adaro - Tabalong",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "adaro_tabalong",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 3.0-26M",
+       "img": "tiles/berau_coal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Berau Coal - Berau",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "berau_coal",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_optical_before.png",
+       "kind": "optical_before",
+       "label": "Berau Coal - Berau - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Berau Coal - Berau - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "2.5 d to clear",
+       "img": "tiles/tarahan_terminal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Tarahan Coal Terminal",
+       "metrics": {
+        "access_exposure": 0.0,
+        "bottleneck_score": 42.3,
+        "coastal_flood_pct": 30.8,
+        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+        "yard_change_pct": 100.0
+       },
+       "site_id": "tarahan_terminal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "2.5 d to clear",
+       "img": "tiles/dumai_terminal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Dumai Terminal",
+       "metrics": {
+        "access_exposure": 0.0,
+        "bottleneck_score": 41.0,
+        "coastal_flood_pct": 27.5,
+        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+        "yard_change_pct": 100.0
+       },
+       "site_id": "dumai_terminal",
+       "status": "medium",
+       "status_text": "Elevated"
+      }
+     ],
+     "title": "Danantara Sumber Daya Indonesia - Geospatial Risk Command",
+     "var_label": "USD 36-336M",
+     "var_usd": [
+      36223508.25,
+      335924058.0
+     ]
+    },
+    {
+     "alerts": [
+      "FLOOD, VOLCANIC, WILDFIRE - Tanjung Enim Rail Corridor - High exposure - USD 6.0-64M",
+      "FLOOD, SEISMIC, WILDFIRE - Riau CPO Corridor - High exposure - USD 2.4-23M",
+      "SEISMIC - Sulawesi Ferro Alloy Corridor - High exposure - USD 10-93M",
+      "LANDSLIDE - Paser Haul Road Corridor - High exposure - USD 5.4-46M",
+      "FLOOD - Barito Barge Corridor - High exposure - USD 5.2-37M",
+      "LANDSLIDE - Berau River Corridor - High exposure - USD 3.0-26M"
+     ],
+     "corridors": [
+      {
+       "commodity": "coal",
+       "disruption_days": 13.5,
+       "hazard_types": [
+        "flood",
+        "volcanic",
+        "wildfire"
+       ],
+       "id": "tanjung_enim_rail",
+       "name": "Tanjung Enim Rail Corridor",
+       "score": 97.32,
+       "status": "high",
+       "status_text": "High exposure",
+       "var_label": "USD 6.0-64M",
+       "var_usd": [
+        5955984.0,
+        63764064.0
+       ]
+      },
+      {
+       "commodity": "cpo",
+       "disruption_days": 20.0,
+       "hazard_types": [
+        "flood",
+        "seismic",
+        "wildfire"
+       ],
+       "id": "riau_cpo",
+       "name": "Riau CPO Corridor",
+       "score": 97.16,
+       "status": "high",
+       "status_text": "High exposure",
+       "var_label": "USD 2.4-23M",
+       "var_usd": [
+        2448432.0,
+        23085216.0
+       ]
+      },
+      {
+       "commodity": "ferro_alloy",
+       "disruption_days": 20.0,
+       "hazard_types": [
+        "seismic"
+       ],
+       "id": "sulawesi_ferro",
+       "name": "Sulawesi Ferro Alloy Corridor",
+       "score": 96.08,
+       "status": "high",
+       "status_text": "High exposure",
+       "var_label": "USD 10-93M",
+       "var_usd": [
+        10376640.0,
+        93389760.0
+       ]
+      },
+      {
+       "commodity": "coal",
+       "disruption_days": 9.5,
+       "hazard_types": [
+        "landslide"
+       ],
+       "id": "paser_haul_road",
+       "name": "Paser Haul Road Corridor",
+       "score": 94.52,
+       "status": "high",
+       "status_text": "High exposure",
+       "var_label": "USD 5.4-46M",
+       "var_usd": [
+        5423085.0,
+        46447128.0
+       ]
+      },
+      {
+       "commodity": "coal",
+       "disruption_days": 5.0,
+       "hazard_types": [
+        "flood"
+       ],
+       "id": "barito_barge",
+       "name": "Barito Barge Corridor",
+       "score": 91.28,
+       "status": "high",
+       "status_text": "High exposure",
+       "var_label": "USD 5.2-37M",
+       "var_usd": [
+        5237190.0,
+        37379160.0
+       ]
+      },
+      {
+       "commodity": "coal",
+       "disruption_days": 9.5,
+       "hazard_types": [
+        "landslide"
+       ],
+       "id": "berau_river",
+       "name": "Berau River Corridor",
+       "score": 67.68,
+       "status": "high",
+       "status_text": "High exposure",
+       "var_label": "USD 3.0-26M",
+       "var_usd": [
+        3020220.0000000005,
+        25867296.000000004
+       ]
+      }
+     ],
+     "id": "uc1_disaster_corridor",
+     "kpis": [
+      {
+       "label": "Exposed value",
+       "status": "high",
+       "value": "USD 32-290M"
+      },
+      {
+       "label": "High-exposure corridors",
+       "status": "high",
+       "value": "6"
+      },
+      {
+       "label": "Assets in hazard zone",
+       "status": "medium",
+       "value": "12"
+      },
+      {
+       "label": "Mean disruption estimate",
+       "status": "neutral",
+       "value": "12.9 d"
+      }
+     ],
+     "locator": {
+      "bounds": [
+       97.578295,
+       -6.670795,
+       125.355005,
+       3.1874949999999997
+      ],
+      "points": [
+       {
+        "lat": -2.1833,
+        "lon": 115.4667,
+        "site_id": "adaro_tabalong",
+        "status": "high"
+       },
+       {
+        "lat": 2.05,
+        "lon": 117.35,
+        "site_id": "berau_coal",
+        "status": "high"
+       },
+       {
+        "lat": -3.75,
+        "lon": 103.78,
+        "site_id": "bukit_asam",
+        "status": "high"
+       },
+       {
+        "lat": 1.68,
+        "lon": 101.45,
+        "site_id": "dumai_terminal",
+        "status": "high"
+       },
+       {
+        "lat": -2.62,
+        "lon": 121.95,
+        "site_id": "imip_morowali",
+        "status": "high"
+       },
+       {
+        "lat": -1.6333,
+        "lon": 116.15,
+        "site_id": "kideco_paser",
+        "status": "high"
+       },
+       {
+        "lat": -3.95,
+        "lon": 122.15,
+        "site_id": "konawe_smelter",
+        "status": "high"
+       },
+       {
+        "lat": -0.15,
+        "lon": 102.0,
+        "site_id": "pelalawan",
+        "status": "high"
+       },
+       {
+        "lat": 0.9833,
+        "lon": 100.7833,
+        "site_id": "rokan_hulu",
+        "status": "high"
+       },
+       {
+        "lat": -3.7,
+        "lon": 114.45,
+        "site_id": "taboneo_anchorage",
+        "status": "high"
+       },
+       {
+        "lat": -5.5333,
+        "lon": 105.3167,
+        "site_id": "tarahan_terminal",
+        "status": "high"
+       },
+       {
+        "lat": -2.65,
+        "lon": 111.6667,
+        "site_id": "kotawaringin",
+        "status": "clear"
+       }
+      ]
+     },
+     "subtitle": "Supply corridor exposure and disruption assessment",
+     "tiles": [
+      {
+       "headline_metric": "USD 5.2-37M",
+       "img": "tiles/adaro_tabalong_optical_after.png",
+       "kind": "optical_after",
+       "label": "Adaro - Tabalong",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "adaro_tabalong",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 3.0-26M",
+       "img": "tiles/berau_coal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Berau Coal - Berau",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "berau_coal",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 6.0-64M",
+       "img": "tiles/bukit_asam_optical_after.png",
+       "kind": "optical_after",
+       "label": "Bukit Asam - Muara Enim",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "bukit_asam",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 2.4-23M",
+       "img": "tiles/dumai_terminal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Dumai Terminal",
+       "metrics": {
+        "asset_type": "port",
+        "commodity": "cpo"
+       },
+       "site_id": "dumai_terminal",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 10-93M",
+       "img": "tiles/imip_morowali_optical_after.png",
+       "kind": "optical_after",
+       "label": "IMIP Morowali",
+       "metrics": {
+        "asset_type": "smelter",
+        "commodity": "ferro_alloy"
+       },
+       "site_id": "imip_morowali",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 5.4-46M",
+       "img": "tiles/kideco_paser_optical_after.png",
+       "kind": "optical_after",
+       "label": "Kideco - Paser",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "kideco_paser",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 10-93M",
+       "img": "tiles/konawe_smelter_optical_after.png",
+       "kind": "optical_after",
+       "label": "Konawe Smelter",
+       "metrics": {
+        "asset_type": "smelter",
+        "commodity": "ferro_alloy"
+       },
+       "site_id": "konawe_smelter",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 2.4-23M",
+       "img": "tiles/pelalawan_optical_after.png",
+       "kind": "optical_after",
+       "label": "Pelalawan Estate and Mill",
+       "metrics": {
+        "asset_type": "mill",
+        "commodity": "cpo"
+       },
+       "site_id": "pelalawan",
+       "status": "high",
+       "status_text": "High exposure"
+      }
+     ],
+     "title": "Disaster Corridor Early Warning",
+     "var_label": "USD 32-290M",
+     "var_usd": [
+      32461551.0,
+      289932624.0
+     ]
+    },
+    {
+     "alerts": [],
+     "id": "uc2_landuse_change",
+     "kpis": [
+      {
+       "label": "Value better protected",
+       "status": "medium",
+       "value": "USD 2.4-29M"
+      },
+      {
+       "label": "Area changed",
+       "status": "medium",
+       "value": "226.4 ha"
+      },
+      {
+       "label": "Sites for field review",
+       "status": "high",
+       "value": "9"
+      },
+      {
+       "label": "Sites monitored",
+       "status": "neutral",
+       "value": "9"
+      }
+     ],
+     "locator": {
+      "bounds": [
+       97.578295,
+       -4.85,
+       125.355005,
+       2.9499999999999997
+      ],
+      "points": [
+       {
+        "lat": 2.05,
+        "lon": 117.35,
+        "site_id": "berau_coal",
+        "status": "medium"
+       },
+       {
+        "lat": -0.15,
+        "lon": 102.0,
+        "site_id": "pelalawan",
+        "status": "medium"
+       },
+       {
+        "lat": -3.95,
+        "lon": 122.15,
+        "site_id": "konawe_smelter",
+        "status": "medium"
+       },
+       {
+        "lat": -1.6333,
+        "lon": 116.15,
+        "site_id": "kideco_paser",
+        "status": "medium"
+       },
+       {
+        "lat": -2.1833,
+        "lon": 115.4667,
+        "site_id": "adaro_tabalong",
+        "status": "medium"
+       },
+       {
+        "lat": -3.75,
+        "lon": 103.78,
+        "site_id": "bukit_asam",
+        "status": "medium"
+       },
+       {
+        "lat": -2.62,
+        "lon": 121.95,
+        "site_id": "imip_morowali",
+        "status": "medium"
+       },
+       {
+        "lat": 0.9833,
+        "lon": 100.7833,
+        "site_id": "rokan_hulu",
+        "status": "medium"
+       },
+       {
+        "lat": -2.65,
+        "lon": 111.6667,
+        "site_id": "kotawaringin",
+        "status": "medium"
+       }
+      ]
+     },
+     "sites": [
+      {
+       "changed_ha": 41.2,
+       "commodity": "coal",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Berau Coal - Berau",
+       "review_priority": 54.1,
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 16.1,
+       "var_label": "USD 0.2-3.0M",
+       "var_usd": [
+        241421.25,
+        2953860.0
+       ]
+      },
+      {
+       "changed_ha": 20.6,
+       "commodity": "cpo",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Pelalawan Estate and Mill",
+       "review_priority": 53.5,
+       "site_id": "pelalawan",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 14.7,
+       "var_label": "USD 0.1-1.1M",
+       "var_usd": [
+        87071.25,
+        1094610.0
+       ]
+      },
+      {
+       "changed_ha": 31.8,
+       "commodity": "ferro_alloy",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Konawe Smelter",
+       "review_priority": 53.4,
+       "site_id": "konawe_smelter",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 12.1,
+       "var_label": "USD 0.3-3.5M",
+       "var_usd": [
+        288360.0,
+        3460320.0
+       ]
+      },
+      {
+       "changed_ha": 16.9,
+       "commodity": "coal",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Kideco - Paser",
+       "review_priority": 52.7,
+       "site_id": "kideco_paser",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 8.0,
+       "var_label": "USD 0.3-3.7M",
+       "var_usd": [
+        302366.25,
+        3699540.0
+       ]
+      },
+      {
+       "changed_ha": 29.1,
+       "commodity": "coal",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Adaro - Tabalong",
+       "review_priority": 52.3,
+       "site_id": "adaro_tabalong",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 0.0,
+       "var_label": "USD 0.5-6.5M",
+       "var_usd": [
+        533460.0,
+        6527040.0
+       ]
+      },
+      {
+       "changed_ha": 30.4,
+       "commodity": "coal",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Bukit Asam - Muara Enim",
+       "review_priority": 52.3,
+       "site_id": "bukit_asam",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 0.0,
+       "var_label": "USD 0.3-3.3M",
+       "var_usd": [
+        266730.0,
+        3263520.0
+       ]
+      },
+      {
+       "changed_ha": 18.5,
+       "commodity": "ferro_alloy",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "IMIP Morowali",
+       "review_priority": 52.1,
+       "site_id": "imip_morowali",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 0.0,
+       "var_label": "USD 0.5-6.2M",
+       "var_usd": [
+        515790.0,
+        6189480.0
+       ]
+      },
+      {
+       "changed_ha": 23.8,
+       "commodity": "cpo",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Rokan Hulu Estate",
+       "review_priority": 51.9,
+       "site_id": "rokan_hulu",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 0.0,
+       "var_label": "USD 0.1-0.8M",
+       "var_usd": [
+        65394.0,
+        822096.0
+       ]
+      },
+      {
+       "changed_ha": 14.1,
+       "commodity": "cpo",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Kotawaringin Estate",
+       "review_priority": 51.6,
+       "site_id": "kotawaringin",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 0.0,
+       "var_label": "USD 0.1-1.0M",
+       "var_usd": [
+        75852.0,
+        953568.0
+       ]
+      }
+     ],
+     "subtitle": "Optical and SAR change monitoring across monitored sites",
+     "tiles": [
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_optical_before.png",
+       "kind": "optical_before",
+       "label": "Berau Coal - Berau - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Berau Coal - Berau - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_sar.png",
+       "kind": "sar",
+       "label": "Berau Coal - Berau - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_change.png",
+       "kind": "change",
+       "label": "Berau Coal - Berau - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "20.6 ha changed",
+       "img": "tiles/pelalawan_optical_before.png",
+       "kind": "optical_before",
+       "label": "Pelalawan Estate and Mill - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.5
+       },
+       "site_id": "pelalawan",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "20.6 ha changed",
+       "img": "tiles/pelalawan_optical_after.png",
+       "kind": "optical_after",
+       "label": "Pelalawan Estate and Mill - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.5
+       },
+       "site_id": "pelalawan",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "20.6 ha changed",
+       "img": "tiles/pelalawan_sar.png",
+       "kind": "sar",
+       "label": "Pelalawan Estate and Mill - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.5
+       },
+       "site_id": "pelalawan",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "20.6 ha changed",
+       "img": "tiles/pelalawan_change.png",
+       "kind": "change",
+       "label": "Pelalawan Estate and Mill - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.5
+       },
+       "site_id": "pelalawan",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "31.8 ha changed",
+       "img": "tiles/konawe_smelter_optical_before.png",
+       "kind": "optical_before",
+       "label": "Konawe Smelter - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.4
+       },
+       "site_id": "konawe_smelter",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "31.8 ha changed",
+       "img": "tiles/konawe_smelter_optical_after.png",
+       "kind": "optical_after",
+       "label": "Konawe Smelter - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.4
+       },
+       "site_id": "konawe_smelter",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "31.8 ha changed",
+       "img": "tiles/konawe_smelter_sar.png",
+       "kind": "sar",
+       "label": "Konawe Smelter - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.4
+       },
+       "site_id": "konawe_smelter",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "31.8 ha changed",
+       "img": "tiles/konawe_smelter_change.png",
+       "kind": "change",
+       "label": "Konawe Smelter - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.4
+       },
+       "site_id": "konawe_smelter",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "16.9 ha changed",
+       "img": "tiles/kideco_paser_optical_before.png",
+       "kind": "optical_before",
+       "label": "Kideco - Paser - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.7
+       },
+       "site_id": "kideco_paser",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "16.9 ha changed",
+       "img": "tiles/kideco_paser_optical_after.png",
+       "kind": "optical_after",
+       "label": "Kideco - Paser - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.7
+       },
+       "site_id": "kideco_paser",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "16.9 ha changed",
+       "img": "tiles/kideco_paser_sar.png",
+       "kind": "sar",
+       "label": "Kideco - Paser - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.7
+       },
+       "site_id": "kideco_paser",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "16.9 ha changed",
+       "img": "tiles/kideco_paser_change.png",
+       "kind": "change",
+       "label": "Kideco - Paser - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.7
+       },
+       "site_id": "kideco_paser",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "29.1 ha changed",
+       "img": "tiles/adaro_tabalong_optical_before.png",
+       "kind": "optical_before",
+       "label": "Adaro - Tabalong - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "adaro_tabalong",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "29.1 ha changed",
+       "img": "tiles/adaro_tabalong_optical_after.png",
+       "kind": "optical_after",
+       "label": "Adaro - Tabalong - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "adaro_tabalong",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "29.1 ha changed",
+       "img": "tiles/adaro_tabalong_sar.png",
+       "kind": "sar",
+       "label": "Adaro - Tabalong - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "adaro_tabalong",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "29.1 ha changed",
+       "img": "tiles/adaro_tabalong_change.png",
+       "kind": "change",
+       "label": "Adaro - Tabalong - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "adaro_tabalong",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "30.4 ha changed",
+       "img": "tiles/bukit_asam_optical_before.png",
+       "kind": "optical_before",
+       "label": "Bukit Asam - Muara Enim - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "bukit_asam",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "30.4 ha changed",
+       "img": "tiles/bukit_asam_optical_after.png",
+       "kind": "optical_after",
+       "label": "Bukit Asam - Muara Enim - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "bukit_asam",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "30.4 ha changed",
+       "img": "tiles/bukit_asam_sar.png",
+       "kind": "sar",
+       "label": "Bukit Asam - Muara Enim - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "bukit_asam",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "30.4 ha changed",
+       "img": "tiles/bukit_asam_change.png",
+       "kind": "change",
+       "label": "Bukit Asam - Muara Enim - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "bukit_asam",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "18.5 ha changed",
+       "img": "tiles/imip_morowali_optical_before.png",
+       "kind": "optical_before",
+       "label": "IMIP Morowali - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.1
+       },
+       "site_id": "imip_morowali",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "18.5 ha changed",
+       "img": "tiles/imip_morowali_optical_after.png",
+       "kind": "optical_after",
+       "label": "IMIP Morowali - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.1
+       },
+       "site_id": "imip_morowali",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "18.5 ha changed",
+       "img": "tiles/imip_morowali_sar.png",
+       "kind": "sar",
+       "label": "IMIP Morowali - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.1
+       },
+       "site_id": "imip_morowali",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "18.5 ha changed",
+       "img": "tiles/imip_morowali_change.png",
+       "kind": "change",
+       "label": "IMIP Morowali - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.1
+       },
+       "site_id": "imip_morowali",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "23.8 ha changed",
+       "img": "tiles/rokan_hulu_optical_before.png",
+       "kind": "optical_before",
+       "label": "Rokan Hulu Estate - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.9
+       },
+       "site_id": "rokan_hulu",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "23.8 ha changed",
+       "img": "tiles/rokan_hulu_optical_after.png",
+       "kind": "optical_after",
+       "label": "Rokan Hulu Estate - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.9
+       },
+       "site_id": "rokan_hulu",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "23.8 ha changed",
+       "img": "tiles/rokan_hulu_sar.png",
+       "kind": "sar",
+       "label": "Rokan Hulu Estate - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.9
+       },
+       "site_id": "rokan_hulu",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "23.8 ha changed",
+       "img": "tiles/rokan_hulu_change.png",
+       "kind": "change",
+       "label": "Rokan Hulu Estate - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.9
+       },
+       "site_id": "rokan_hulu",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "14.1 ha changed",
+       "img": "tiles/kotawaringin_optical_before.png",
+       "kind": "optical_before",
+       "label": "Kotawaringin Estate - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.6
+       },
+       "site_id": "kotawaringin",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "14.1 ha changed",
+       "img": "tiles/kotawaringin_optical_after.png",
+       "kind": "optical_after",
+       "label": "Kotawaringin Estate - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.6
+       },
+       "site_id": "kotawaringin",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "14.1 ha changed",
+       "img": "tiles/kotawaringin_sar.png",
+       "kind": "sar",
+       "label": "Kotawaringin Estate - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.6
+       },
+       "site_id": "kotawaringin",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "14.1 ha changed",
+       "img": "tiles/kotawaringin_change.png",
+       "kind": "change",
+       "label": "Kotawaringin Estate - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.6
+       },
+       "site_id": "kotawaringin",
+       "status": "medium",
+       "status_text": "Elevated"
+      }
+     ],
+     "title": "Land-Use, Environmental Footprint and Operational Change",
+     "var_label": "USD 2.4-29M",
+     "var_usd": [
+      2376444.75,
+      28964034.0
+     ]
+    },
+    {
+     "alerts": [],
+     "id": "uc3_port_bottleneck",
+     "kpis": [
+      {
+       "label": "Value better protected",
+       "status": "medium",
+       "value": "USD 1.4-17M"
+      },
+      {
+       "label": "Ports clear",
+       "status": "clear",
+       "value": "0 / 3"
+      },
+      {
+       "label": "Ports at risk",
+       "status": "high",
+       "value": "3"
+      },
+      {
+       "label": "Terminals monitored",
+       "status": "neutral",
+       "value": "3"
+      }
+     ],
+     "locator": {
+      "bounds": [
+       99.5,
+       -6.615295,
+       116.4,
+       2.7619949999999998
+      ],
+      "points": [
+       {
+        "lat": -5.5333,
+        "lon": 105.3167,
+        "site_id": "tarahan_terminal",
+        "status": "medium"
+       },
+       {
+        "lat": 1.68,
+        "lon": 101.45,
+        "site_id": "dumai_terminal",
+        "status": "medium"
+       },
+       {
+        "lat": -3.7,
+        "lon": 114.45,
+        "site_id": "taboneo_anchorage",
+        "status": "medium"
+       }
+      ]
+     },
+     "ports": [
+      {
+       "access_exposure": 0.0,
+       "bottleneck_score": 42.3,
+       "coastal_flood_pct": 30.8,
+       "commodity": "coal",
+       "days_to_clear": 2.5,
+       "name": "Tarahan Coal Terminal",
+       "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+       "site_id": "tarahan_terminal",
+       "status": "medium",
+       "status_text": "Elevated",
+       "var_label": "USD 0.4-4.6M",
+       "var_usd": [
+        377527.5,
+        4619160.0
+       ],
+       "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+       "yard_change_pct": 100.0
+      },
+      {
+       "access_exposure": 0.0,
+       "bottleneck_score": 41.0,
+       "coastal_flood_pct": 27.5,
+       "commodity": "cpo",
+       "days_to_clear": 2.5,
+       "name": "Dumai Terminal",
+       "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+       "site_id": "dumai_terminal",
+       "status": "medium",
+       "status_text": "Elevated",
+       "var_label": "USD 0.2-2.8M",
+       "var_usd": [
+        223860.0,
+        2814240.0
+       ],
+       "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+       "yard_change_pct": 100.0
+      },
+      {
+       "access_exposure": 0.0,
+       "bottleneck_score": 41.0,
+       "coastal_flood_pct": 27.5,
+       "commodity": "coal",
+       "days_to_clear": 2.5,
+       "name": "Taboneo Anchorage",
+       "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+       "site_id": "taboneo_anchorage",
+       "status": "medium",
+       "status_text": "Elevated",
+       "var_label": "USD 0.8-9.6M",
+       "var_usd": [
+        784125.0,
+        9593999.999999998
+       ],
+       "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+       "yard_change_pct": 100.0
+      }
+     ],
+     "subtitle": "Export continuity and logistics resilience",
+     "tiles": [
+      {
+       "headline_metric": "2.5 d to clear",
+       "img": "tiles/tarahan_terminal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Tarahan Coal Terminal",
+       "metrics": {
+        "access_exposure": 0.0,
+        "bottleneck_score": 42.3,
+        "coastal_flood_pct": 30.8,
+        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+        "yard_change_pct": 100.0
+       },
+       "site_id": "tarahan_terminal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "2.5 d to clear",
+       "img": "tiles/dumai_terminal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Dumai Terminal",
+       "metrics": {
+        "access_exposure": 0.0,
+        "bottleneck_score": 41.0,
+        "coastal_flood_pct": 27.5,
+        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+        "yard_change_pct": 100.0
+       },
+       "site_id": "dumai_terminal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "2.5 d to clear",
+       "img": "tiles/taboneo_anchorage_optical_after.png",
+       "kind": "optical_after",
+       "label": "Taboneo Anchorage",
+       "metrics": {
+        "access_exposure": 0.0,
+        "bottleneck_score": 41.0,
+        "coastal_flood_pct": 27.5,
+        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+        "yard_change_pct": 100.0
+       },
+       "site_id": "taboneo_anchorage",
+       "status": "medium",
+       "status_text": "Elevated"
+      }
+     ],
+     "title": "Port, Coastal and Export Corridor Bottleneck Early Warning",
+     "var_label": "USD 1.4-17M",
+     "var_usd": [
+      1385512.5,
+      17027400.0
+     ]
+    }
+   ]
+  },
+  {
+   "headline": {
+    "total_var_label": "USD 34-316M",
+    "total_var_usd": [
+     34387508.25,
+     316268058.0
+    ]
+   },
+   "name": "Central Sulawesi Seismic Event",
+   "scenario_id": "sulawesi_seismic",
+   "scenes": [
+    {
+     "alerts": [
+      "FLOOD, SEISMIC, WILDFIRE - Riau CPO Corridor - High exposure - USD 2.4-23M",
+      "SEISMIC - Sulawesi Ferro Alloy Corridor - High exposure - USD 10-93M"
+     ],
+     "id": "overview",
+     "kpis": [],
+     "locator": {
+      "bounds": [
+       97.578295,
+       -6.670795,
+       125.355005,
+       3.1874949999999997
+      ],
+      "points": [
+       {
+        "lat": -2.1833,
+        "lon": 115.4667,
+        "site_id": "adaro_tabalong",
+        "status": "high"
+       },
+       {
+        "lat": 2.05,
+        "lon": 117.35,
+        "site_id": "berau_coal",
+        "status": "high"
+       },
+       {
+        "lat": -3.75,
+        "lon": 103.78,
+        "site_id": "bukit_asam",
+        "status": "high"
+       },
+       {
+        "lat": 1.68,
+        "lon": 101.45,
+        "site_id": "dumai_terminal",
+        "status": "high"
+       },
+       {
+        "lat": -2.62,
+        "lon": 121.95,
+        "site_id": "imip_morowali",
+        "status": "high"
+       },
+       {
+        "lat": -1.6333,
+        "lon": 116.15,
+        "site_id": "kideco_paser",
+        "status": "high"
+       },
+       {
+        "lat": -3.95,
+        "lon": 122.15,
+        "site_id": "konawe_smelter",
+        "status": "high"
+       },
+       {
+        "lat": -0.15,
+        "lon": 102.0,
+        "site_id": "pelalawan",
+        "status": "high"
+       },
+       {
+        "lat": 0.9833,
+        "lon": 100.7833,
+        "site_id": "rokan_hulu",
+        "status": "high"
+       },
+       {
+        "lat": -3.7,
+        "lon": 114.45,
+        "site_id": "taboneo_anchorage",
+        "status": "high"
+       },
+       {
+        "lat": -5.5333,
+        "lon": 105.3167,
+        "site_id": "tarahan_terminal",
+        "status": "high"
+       },
+       {
+        "lat": -2.65,
+        "lon": 111.6667,
+        "site_id": "kotawaringin",
+        "status": "clear"
+       }
+      ]
+     },
+     "panels": [
+      {
+       "bullets": [
+        "Exposure across mines, mills, smelters, roads, rail, barge, and ports",
+        "Corridors ranked for CPO, Coal, and Ferro Alloy exports",
+        "Supports pre-positioning of inspections and contingency action"
+       ],
+       "number": 1,
+       "subtitle": "Supply corridor exposure and disruption assessment",
+       "tiles": [
+        {
+         "headline_metric": "USD 5.2-37M",
+         "img": "tiles/adaro_tabalong_optical_after.png",
+         "kind": "optical_after",
+         "label": "Adaro - Tabalong",
+         "metrics": {
+          "asset_type": "mine",
+          "commodity": "coal"
+         },
+         "site_id": "adaro_tabalong",
+         "status": "high",
+         "status_text": "High exposure"
+        },
+        {
+         "headline_metric": "USD 3.0-26M",
+         "img": "tiles/berau_coal_optical_after.png",
+         "kind": "optical_after",
+         "label": "Berau Coal - Berau",
+         "metrics": {
+          "asset_type": "mine",
+          "commodity": "coal"
+         },
+         "site_id": "berau_coal",
+         "status": "high",
+         "status_text": "High exposure"
+        }
+       ],
+       "title": "Disaster Corridor Early Warning",
+       "var_label": "USD 31-270M",
+       "var_usd": [
+        30625551.0,
+        270276624.0
+       ]
+      },
+      {
+       "bullets": [
+        "Plantations, mine areas, and smelter surroundings monitored remotely",
+        "Land-use change, vegetation stress, and flood scars detected",
+        "Sites prioritised for field review by elevated change"
+       ],
+       "number": 2,
+       "subtitle": "Environmental footprint and operational change monitoring",
+       "tiles": [
+        {
+         "headline_metric": "41.2 ha changed",
+         "img": "tiles/berau_coal_optical_before.png",
+         "kind": "optical_before",
+         "label": "Berau Coal - Berau - optical before",
+         "metrics": {
+          "excursion_pct": 0.0,
+          "growth_pct": 100.0,
+          "review_priority": 54.1
+         },
+         "site_id": "berau_coal",
+         "status": "medium",
+         "status_text": "Elevated"
+        },
+        {
+         "headline_metric": "41.2 ha changed",
+         "img": "tiles/berau_coal_optical_after.png",
+         "kind": "optical_after",
+         "label": "Berau Coal - Berau - optical after",
+         "metrics": {
+          "excursion_pct": 0.0,
+          "growth_pct": 100.0,
+          "review_priority": 54.1
+         },
+         "site_id": "berau_coal",
+         "status": "medium",
+         "status_text": "Elevated"
+        }
+       ],
+       "title": "Land-Use and Operational Change",
+       "var_label": "USD 2.4-29M",
+       "var_usd": [
+        2376444.75,
+        28964034.0
+       ]
+      },
+      {
+       "bullets": [
+        "Coastal flooding, route accessibility, and queue proxies monitored",
+        "Disruption around export terminals detected earlier",
+        "High-value export corridors prioritised dynamically"
+       ],
+       "number": 3,
+       "subtitle": "Export continuity and logistics resilience",
+       "tiles": [
+        {
+         "headline_metric": "2.5 d to clear",
+         "img": "tiles/tarahan_terminal_optical_after.png",
+         "kind": "optical_after",
+         "label": "Tarahan Coal Terminal",
+         "metrics": {
+          "access_exposure": 0.0,
+          "bottleneck_score": 42.3,
+          "coastal_flood_pct": 30.8,
+          "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+          "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+          "yard_change_pct": 100.0
+         },
+         "site_id": "tarahan_terminal",
+         "status": "medium",
+         "status_text": "Elevated"
+        },
+        {
+         "headline_metric": "2.5 d to clear",
+         "img": "tiles/dumai_terminal_optical_after.png",
+         "kind": "optical_after",
+         "label": "Dumai Terminal",
+         "metrics": {
+          "access_exposure": 0.0,
+          "bottleneck_score": 41.0,
+          "coastal_flood_pct": 27.5,
+          "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+          "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+          "yard_change_pct": 100.0
+         },
+         "site_id": "dumai_terminal",
+         "status": "medium",
+         "status_text": "Elevated"
+        }
+       ],
+       "title": "Port and Export Corridor Bottleneck",
+       "var_label": "USD 1.4-17M",
+       "var_usd": [
+        1385512.5,
+        17027400.0
+       ]
+      }
+     ],
+     "subtitle": "Three use cases for CPO, Coal, and Ferro Alloy risk intelligence",
+     "tiles": [
+      {
+       "headline_metric": "USD 5.2-37M",
+       "img": "tiles/adaro_tabalong_optical_after.png",
+       "kind": "optical_after",
+       "label": "Adaro - Tabalong",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "adaro_tabalong",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 3.0-26M",
+       "img": "tiles/berau_coal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Berau Coal - Berau",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "berau_coal",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_optical_before.png",
+       "kind": "optical_before",
+       "label": "Berau Coal - Berau - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Berau Coal - Berau - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "2.5 d to clear",
+       "img": "tiles/tarahan_terminal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Tarahan Coal Terminal",
+       "metrics": {
+        "access_exposure": 0.0,
+        "bottleneck_score": 42.3,
+        "coastal_flood_pct": 30.8,
+        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+        "yard_change_pct": 100.0
+       },
+       "site_id": "tarahan_terminal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "2.5 d to clear",
+       "img": "tiles/dumai_terminal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Dumai Terminal",
+       "metrics": {
+        "access_exposure": 0.0,
+        "bottleneck_score": 41.0,
+        "coastal_flood_pct": 27.5,
+        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+        "yard_change_pct": 100.0
+       },
+       "site_id": "dumai_terminal",
+       "status": "medium",
+       "status_text": "Elevated"
+      }
+     ],
+     "title": "Danantara Sumber Daya Indonesia - Geospatial Risk Command",
+     "var_label": "USD 34-316M",
+     "var_usd": [
+      34387508.25,
+      316268058.0
+     ]
+    },
+    {
+     "alerts": [
+      "FLOOD, SEISMIC, WILDFIRE - Riau CPO Corridor - High exposure - USD 2.4-23M",
+      "SEISMIC - Sulawesi Ferro Alloy Corridor - High exposure - USD 10-93M",
+      "LANDSLIDE - Paser Haul Road Corridor - High exposure - USD 5.4-46M",
+      "FLOOD - Barito Barge Corridor - High exposure - USD 5.2-37M",
+      "LANDSLIDE - Berau River Corridor - High exposure - USD 3.0-26M",
+      "FLOOD, VOLCANIC - Tanjung Enim Rail Corridor - High exposure - USD 4.1-44M"
+     ],
+     "corridors": [
+      {
+       "commodity": "cpo",
+       "disruption_days": 20.0,
+       "hazard_types": [
+        "flood",
+        "seismic",
+        "wildfire"
+       ],
+       "id": "riau_cpo",
+       "name": "Riau CPO Corridor",
+       "score": 97.16,
+       "status": "high",
+       "status_text": "High exposure",
+       "var_label": "USD 2.4-23M",
+       "var_usd": [
+        2448432.0,
+        23085216.0
+       ]
+      },
+      {
+       "commodity": "ferro_alloy",
+       "disruption_days": 20.0,
+       "hazard_types": [
+        "seismic"
+       ],
+       "id": "sulawesi_ferro",
+       "name": "Sulawesi Ferro Alloy Corridor",
+       "score": 96.08,
+       "status": "high",
+       "status_text": "High exposure",
+       "var_label": "USD 10-93M",
+       "var_usd": [
+        10376640.0,
+        93389760.0
+       ]
+      },
+      {
+       "commodity": "coal",
+       "disruption_days": 9.5,
+       "hazard_types": [
+        "landslide"
+       ],
+       "id": "paser_haul_road",
+       "name": "Paser Haul Road Corridor",
+       "score": 94.52,
+       "status": "high",
+       "status_text": "High exposure",
+       "var_label": "USD 5.4-46M",
+       "var_usd": [
+        5423085.0,
+        46447128.0
+       ]
+      },
+      {
+       "commodity": "coal",
+       "disruption_days": 5.0,
+       "hazard_types": [
+        "flood"
+       ],
+       "id": "barito_barge",
+       "name": "Barito Barge Corridor",
+       "score": 91.28,
+       "status": "high",
+       "status_text": "High exposure",
+       "var_label": "USD 5.2-37M",
+       "var_usd": [
+        5237190.0,
+        37379160.0
+       ]
+      },
+      {
+       "commodity": "coal",
+       "disruption_days": 9.5,
+       "hazard_types": [
+        "landslide"
+       ],
+       "id": "berau_river",
+       "name": "Berau River Corridor",
+       "score": 67.68,
+       "status": "high",
+       "status_text": "High exposure",
+       "var_label": "USD 3.0-26M",
+       "var_usd": [
+        3020220.0000000005,
+        25867296.000000004
+       ]
+      },
+      {
+       "commodity": "coal",
+       "disruption_days": 13.5,
+       "hazard_types": [
+        "flood",
+        "volcanic"
+       ],
+       "id": "tanjung_enim_rail",
+       "name": "Tanjung Enim Rail Corridor",
+       "score": 67.32,
+       "status": "high",
+       "status_text": "High exposure",
+       "var_label": "USD 4.1-44M",
+       "var_usd": [
+        4119983.999999999,
+        44108063.99999999
+       ]
+      }
+     ],
+     "id": "uc1_disaster_corridor",
+     "kpis": [
+      {
+       "label": "Exposed value",
+       "status": "high",
+       "value": "USD 31-270M"
+      },
+      {
+       "label": "High-exposure corridors",
+       "status": "high",
+       "value": "6"
+      },
+      {
+       "label": "Assets in hazard zone",
+       "status": "medium",
+       "value": "12"
+      },
+      {
+       "label": "Mean disruption estimate",
+       "status": "neutral",
+       "value": "12.9 d"
+      }
+     ],
+     "locator": {
+      "bounds": [
+       97.578295,
+       -6.670795,
+       125.355005,
+       3.1874949999999997
+      ],
+      "points": [
+       {
+        "lat": -2.1833,
+        "lon": 115.4667,
+        "site_id": "adaro_tabalong",
+        "status": "high"
+       },
+       {
+        "lat": 2.05,
+        "lon": 117.35,
+        "site_id": "berau_coal",
+        "status": "high"
+       },
+       {
+        "lat": -3.75,
+        "lon": 103.78,
+        "site_id": "bukit_asam",
+        "status": "high"
+       },
+       {
+        "lat": 1.68,
+        "lon": 101.45,
+        "site_id": "dumai_terminal",
+        "status": "high"
+       },
+       {
+        "lat": -2.62,
+        "lon": 121.95,
+        "site_id": "imip_morowali",
+        "status": "high"
+       },
+       {
+        "lat": -1.6333,
+        "lon": 116.15,
+        "site_id": "kideco_paser",
+        "status": "high"
+       },
+       {
+        "lat": -3.95,
+        "lon": 122.15,
+        "site_id": "konawe_smelter",
+        "status": "high"
+       },
+       {
+        "lat": -0.15,
+        "lon": 102.0,
+        "site_id": "pelalawan",
+        "status": "high"
+       },
+       {
+        "lat": 0.9833,
+        "lon": 100.7833,
+        "site_id": "rokan_hulu",
+        "status": "high"
+       },
+       {
+        "lat": -3.7,
+        "lon": 114.45,
+        "site_id": "taboneo_anchorage",
+        "status": "high"
+       },
+       {
+        "lat": -5.5333,
+        "lon": 105.3167,
+        "site_id": "tarahan_terminal",
+        "status": "high"
+       },
+       {
+        "lat": -2.65,
+        "lon": 111.6667,
+        "site_id": "kotawaringin",
+        "status": "clear"
+       }
+      ]
+     },
+     "subtitle": "Supply corridor exposure and disruption assessment",
+     "tiles": [
+      {
+       "headline_metric": "USD 5.2-37M",
+       "img": "tiles/adaro_tabalong_optical_after.png",
+       "kind": "optical_after",
+       "label": "Adaro - Tabalong",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "adaro_tabalong",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 3.0-26M",
+       "img": "tiles/berau_coal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Berau Coal - Berau",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "berau_coal",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 4.1-44M",
+       "img": "tiles/bukit_asam_optical_after.png",
+       "kind": "optical_after",
+       "label": "Bukit Asam - Muara Enim",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "bukit_asam",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 2.4-23M",
+       "img": "tiles/dumai_terminal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Dumai Terminal",
+       "metrics": {
+        "asset_type": "port",
+        "commodity": "cpo"
+       },
+       "site_id": "dumai_terminal",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 10-93M",
+       "img": "tiles/imip_morowali_optical_after.png",
+       "kind": "optical_after",
+       "label": "IMIP Morowali",
+       "metrics": {
+        "asset_type": "smelter",
+        "commodity": "ferro_alloy"
+       },
+       "site_id": "imip_morowali",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 5.4-46M",
+       "img": "tiles/kideco_paser_optical_after.png",
+       "kind": "optical_after",
+       "label": "Kideco - Paser",
+       "metrics": {
+        "asset_type": "mine",
+        "commodity": "coal"
+       },
+       "site_id": "kideco_paser",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 10-93M",
+       "img": "tiles/konawe_smelter_optical_after.png",
+       "kind": "optical_after",
+       "label": "Konawe Smelter",
+       "metrics": {
+        "asset_type": "smelter",
+        "commodity": "ferro_alloy"
+       },
+       "site_id": "konawe_smelter",
+       "status": "high",
+       "status_text": "High exposure"
+      },
+      {
+       "headline_metric": "USD 2.4-23M",
+       "img": "tiles/pelalawan_optical_after.png",
+       "kind": "optical_after",
+       "label": "Pelalawan Estate and Mill",
+       "metrics": {
+        "asset_type": "mill",
+        "commodity": "cpo"
+       },
+       "site_id": "pelalawan",
+       "status": "high",
+       "status_text": "High exposure"
+      }
+     ],
+     "title": "Disaster Corridor Early Warning",
+     "var_label": "USD 31-270M",
+     "var_usd": [
+      30625551.0,
+      270276624.0
+     ]
+    },
+    {
+     "alerts": [],
+     "id": "uc2_landuse_change",
+     "kpis": [
+      {
+       "label": "Value better protected",
+       "status": "medium",
+       "value": "USD 2.4-29M"
+      },
+      {
+       "label": "Area changed",
+       "status": "medium",
+       "value": "226.4 ha"
+      },
+      {
+       "label": "Sites for field review",
+       "status": "high",
+       "value": "9"
+      },
+      {
+       "label": "Sites monitored",
+       "status": "neutral",
+       "value": "9"
+      }
+     ],
+     "locator": {
+      "bounds": [
+       97.578295,
+       -4.85,
+       125.355005,
+       2.9499999999999997
+      ],
+      "points": [
+       {
+        "lat": 2.05,
+        "lon": 117.35,
+        "site_id": "berau_coal",
+        "status": "medium"
+       },
+       {
+        "lat": -0.15,
+        "lon": 102.0,
+        "site_id": "pelalawan",
+        "status": "medium"
+       },
+       {
+        "lat": -3.95,
+        "lon": 122.15,
+        "site_id": "konawe_smelter",
+        "status": "medium"
+       },
+       {
+        "lat": -1.6333,
+        "lon": 116.15,
+        "site_id": "kideco_paser",
+        "status": "medium"
+       },
+       {
+        "lat": -2.1833,
+        "lon": 115.4667,
+        "site_id": "adaro_tabalong",
+        "status": "medium"
+       },
+       {
+        "lat": -3.75,
+        "lon": 103.78,
+        "site_id": "bukit_asam",
+        "status": "medium"
+       },
+       {
+        "lat": -2.62,
+        "lon": 121.95,
+        "site_id": "imip_morowali",
+        "status": "medium"
+       },
+       {
+        "lat": 0.9833,
+        "lon": 100.7833,
+        "site_id": "rokan_hulu",
+        "status": "medium"
+       },
+       {
+        "lat": -2.65,
+        "lon": 111.6667,
+        "site_id": "kotawaringin",
+        "status": "medium"
+       }
+      ]
+     },
+     "sites": [
+      {
+       "changed_ha": 41.2,
+       "commodity": "coal",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Berau Coal - Berau",
+       "review_priority": 54.1,
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 16.1,
+       "var_label": "USD 0.2-3.0M",
+       "var_usd": [
+        241421.25,
+        2953860.0
+       ]
+      },
+      {
+       "changed_ha": 20.6,
+       "commodity": "cpo",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Pelalawan Estate and Mill",
+       "review_priority": 53.5,
+       "site_id": "pelalawan",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 14.7,
+       "var_label": "USD 0.1-1.1M",
+       "var_usd": [
+        87071.25,
+        1094610.0
+       ]
+      },
+      {
+       "changed_ha": 31.8,
+       "commodity": "ferro_alloy",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Konawe Smelter",
+       "review_priority": 53.4,
+       "site_id": "konawe_smelter",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 12.1,
+       "var_label": "USD 0.3-3.5M",
+       "var_usd": [
+        288360.0,
+        3460320.0
+       ]
+      },
+      {
+       "changed_ha": 16.9,
+       "commodity": "coal",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Kideco - Paser",
+       "review_priority": 52.7,
+       "site_id": "kideco_paser",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 8.0,
+       "var_label": "USD 0.3-3.7M",
+       "var_usd": [
+        302366.25,
+        3699540.0
+       ]
+      },
+      {
+       "changed_ha": 29.1,
+       "commodity": "coal",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Adaro - Tabalong",
+       "review_priority": 52.3,
+       "site_id": "adaro_tabalong",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 0.0,
+       "var_label": "USD 0.5-6.5M",
+       "var_usd": [
+        533460.0,
+        6527040.0
+       ]
+      },
+      {
+       "changed_ha": 30.4,
+       "commodity": "coal",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Bukit Asam - Muara Enim",
+       "review_priority": 52.3,
+       "site_id": "bukit_asam",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 0.0,
+       "var_label": "USD 0.3-3.3M",
+       "var_usd": [
+        266730.0,
+        3263520.0
+       ]
+      },
+      {
+       "changed_ha": 18.5,
+       "commodity": "ferro_alloy",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "IMIP Morowali",
+       "review_priority": 52.1,
+       "site_id": "imip_morowali",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 0.0,
+       "var_label": "USD 0.5-6.2M",
+       "var_usd": [
+        515790.0,
+        6189480.0
+       ]
+      },
+      {
+       "changed_ha": 23.8,
+       "commodity": "cpo",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Rokan Hulu Estate",
+       "review_priority": 51.9,
+       "site_id": "rokan_hulu",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 0.0,
+       "var_label": "USD 0.1-0.8M",
+       "var_usd": [
+        65394.0,
+        822096.0
+       ]
+      },
+      {
+       "changed_ha": 14.1,
+       "commodity": "cpo",
+       "excursion_pct": 0.0,
+       "growth_pct": 100.0,
+       "name": "Kotawaringin Estate",
+       "review_priority": 51.6,
+       "site_id": "kotawaringin",
+       "status": "medium",
+       "status_text": "Elevated",
+       "stress_pct": 0.0,
+       "var_label": "USD 0.1-1.0M",
+       "var_usd": [
+        75852.0,
+        953568.0
+       ]
+      }
+     ],
+     "subtitle": "Optical and SAR change monitoring across monitored sites",
+     "tiles": [
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_optical_before.png",
+       "kind": "optical_before",
+       "label": "Berau Coal - Berau - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Berau Coal - Berau - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_sar.png",
+       "kind": "sar",
+       "label": "Berau Coal - Berau - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "41.2 ha changed",
+       "img": "tiles/berau_coal_change.png",
+       "kind": "change",
+       "label": "Berau Coal - Berau - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 54.1
+       },
+       "site_id": "berau_coal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "20.6 ha changed",
+       "img": "tiles/pelalawan_optical_before.png",
+       "kind": "optical_before",
+       "label": "Pelalawan Estate and Mill - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.5
+       },
+       "site_id": "pelalawan",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "20.6 ha changed",
+       "img": "tiles/pelalawan_optical_after.png",
+       "kind": "optical_after",
+       "label": "Pelalawan Estate and Mill - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.5
+       },
+       "site_id": "pelalawan",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "20.6 ha changed",
+       "img": "tiles/pelalawan_sar.png",
+       "kind": "sar",
+       "label": "Pelalawan Estate and Mill - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.5
+       },
+       "site_id": "pelalawan",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "20.6 ha changed",
+       "img": "tiles/pelalawan_change.png",
+       "kind": "change",
+       "label": "Pelalawan Estate and Mill - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.5
+       },
+       "site_id": "pelalawan",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "31.8 ha changed",
+       "img": "tiles/konawe_smelter_optical_before.png",
+       "kind": "optical_before",
+       "label": "Konawe Smelter - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.4
+       },
+       "site_id": "konawe_smelter",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "31.8 ha changed",
+       "img": "tiles/konawe_smelter_optical_after.png",
+       "kind": "optical_after",
+       "label": "Konawe Smelter - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.4
+       },
+       "site_id": "konawe_smelter",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "31.8 ha changed",
+       "img": "tiles/konawe_smelter_sar.png",
+       "kind": "sar",
+       "label": "Konawe Smelter - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.4
+       },
+       "site_id": "konawe_smelter",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "31.8 ha changed",
+       "img": "tiles/konawe_smelter_change.png",
+       "kind": "change",
+       "label": "Konawe Smelter - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 53.4
+       },
+       "site_id": "konawe_smelter",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "16.9 ha changed",
+       "img": "tiles/kideco_paser_optical_before.png",
+       "kind": "optical_before",
+       "label": "Kideco - Paser - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.7
+       },
+       "site_id": "kideco_paser",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "16.9 ha changed",
+       "img": "tiles/kideco_paser_optical_after.png",
+       "kind": "optical_after",
+       "label": "Kideco - Paser - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.7
+       },
+       "site_id": "kideco_paser",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "16.9 ha changed",
+       "img": "tiles/kideco_paser_sar.png",
+       "kind": "sar",
+       "label": "Kideco - Paser - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.7
+       },
+       "site_id": "kideco_paser",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "16.9 ha changed",
+       "img": "tiles/kideco_paser_change.png",
+       "kind": "change",
+       "label": "Kideco - Paser - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.7
+       },
+       "site_id": "kideco_paser",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "29.1 ha changed",
+       "img": "tiles/adaro_tabalong_optical_before.png",
+       "kind": "optical_before",
+       "label": "Adaro - Tabalong - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "adaro_tabalong",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "29.1 ha changed",
+       "img": "tiles/adaro_tabalong_optical_after.png",
+       "kind": "optical_after",
+       "label": "Adaro - Tabalong - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "adaro_tabalong",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "29.1 ha changed",
+       "img": "tiles/adaro_tabalong_sar.png",
+       "kind": "sar",
+       "label": "Adaro - Tabalong - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "adaro_tabalong",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "29.1 ha changed",
+       "img": "tiles/adaro_tabalong_change.png",
+       "kind": "change",
+       "label": "Adaro - Tabalong - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "adaro_tabalong",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "30.4 ha changed",
+       "img": "tiles/bukit_asam_optical_before.png",
+       "kind": "optical_before",
+       "label": "Bukit Asam - Muara Enim - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "bukit_asam",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "30.4 ha changed",
+       "img": "tiles/bukit_asam_optical_after.png",
+       "kind": "optical_after",
+       "label": "Bukit Asam - Muara Enim - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "bukit_asam",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "30.4 ha changed",
+       "img": "tiles/bukit_asam_sar.png",
+       "kind": "sar",
+       "label": "Bukit Asam - Muara Enim - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "bukit_asam",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "30.4 ha changed",
+       "img": "tiles/bukit_asam_change.png",
+       "kind": "change",
+       "label": "Bukit Asam - Muara Enim - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.3
+       },
+       "site_id": "bukit_asam",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "18.5 ha changed",
+       "img": "tiles/imip_morowali_optical_before.png",
+       "kind": "optical_before",
+       "label": "IMIP Morowali - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.1
+       },
+       "site_id": "imip_morowali",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "18.5 ha changed",
+       "img": "tiles/imip_morowali_optical_after.png",
+       "kind": "optical_after",
+       "label": "IMIP Morowali - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.1
+       },
+       "site_id": "imip_morowali",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "18.5 ha changed",
+       "img": "tiles/imip_morowali_sar.png",
+       "kind": "sar",
+       "label": "IMIP Morowali - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.1
+       },
+       "site_id": "imip_morowali",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "18.5 ha changed",
+       "img": "tiles/imip_morowali_change.png",
+       "kind": "change",
+       "label": "IMIP Morowali - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 52.1
+       },
+       "site_id": "imip_morowali",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "23.8 ha changed",
+       "img": "tiles/rokan_hulu_optical_before.png",
+       "kind": "optical_before",
+       "label": "Rokan Hulu Estate - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.9
+       },
+       "site_id": "rokan_hulu",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "23.8 ha changed",
+       "img": "tiles/rokan_hulu_optical_after.png",
+       "kind": "optical_after",
+       "label": "Rokan Hulu Estate - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.9
+       },
+       "site_id": "rokan_hulu",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "23.8 ha changed",
+       "img": "tiles/rokan_hulu_sar.png",
+       "kind": "sar",
+       "label": "Rokan Hulu Estate - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.9
+       },
+       "site_id": "rokan_hulu",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "23.8 ha changed",
+       "img": "tiles/rokan_hulu_change.png",
+       "kind": "change",
+       "label": "Rokan Hulu Estate - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.9
+       },
+       "site_id": "rokan_hulu",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "14.1 ha changed",
+       "img": "tiles/kotawaringin_optical_before.png",
+       "kind": "optical_before",
+       "label": "Kotawaringin Estate - optical before",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.6
+       },
+       "site_id": "kotawaringin",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "14.1 ha changed",
+       "img": "tiles/kotawaringin_optical_after.png",
+       "kind": "optical_after",
+       "label": "Kotawaringin Estate - optical after",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.6
+       },
+       "site_id": "kotawaringin",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "14.1 ha changed",
+       "img": "tiles/kotawaringin_sar.png",
+       "kind": "sar",
+       "label": "Kotawaringin Estate - SAR",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.6
+       },
+       "site_id": "kotawaringin",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "14.1 ha changed",
+       "img": "tiles/kotawaringin_change.png",
+       "kind": "change",
+       "label": "Kotawaringin Estate - changed areas",
+       "metrics": {
+        "excursion_pct": 0.0,
+        "growth_pct": 100.0,
+        "review_priority": 51.6
+       },
+       "site_id": "kotawaringin",
+       "status": "medium",
+       "status_text": "Elevated"
+      }
+     ],
+     "title": "Land-Use, Environmental Footprint and Operational Change",
+     "var_label": "USD 2.4-29M",
+     "var_usd": [
+      2376444.75,
+      28964034.0
+     ]
+    },
+    {
+     "alerts": [],
+     "id": "uc3_port_bottleneck",
+     "kpis": [
+      {
+       "label": "Value better protected",
+       "status": "medium",
+       "value": "USD 1.4-17M"
+      },
+      {
+       "label": "Ports clear",
+       "status": "clear",
+       "value": "0 / 3"
+      },
+      {
+       "label": "Ports at risk",
+       "status": "high",
+       "value": "3"
+      },
+      {
+       "label": "Terminals monitored",
+       "status": "neutral",
+       "value": "3"
+      }
+     ],
+     "locator": {
+      "bounds": [
+       99.5,
+       -6.615295,
+       116.4,
+       2.7619949999999998
+      ],
+      "points": [
+       {
+        "lat": -5.5333,
+        "lon": 105.3167,
+        "site_id": "tarahan_terminal",
+        "status": "medium"
+       },
+       {
+        "lat": 1.68,
+        "lon": 101.45,
+        "site_id": "dumai_terminal",
+        "status": "medium"
+       },
+       {
+        "lat": -3.7,
+        "lon": 114.45,
+        "site_id": "taboneo_anchorage",
+        "status": "medium"
+       }
+      ]
+     },
+     "ports": [
+      {
+       "access_exposure": 0.0,
+       "bottleneck_score": 42.3,
+       "coastal_flood_pct": 30.8,
+       "commodity": "coal",
+       "days_to_clear": 2.5,
+       "name": "Tarahan Coal Terminal",
+       "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+       "site_id": "tarahan_terminal",
+       "status": "medium",
+       "status_text": "Elevated",
+       "var_label": "USD 0.4-4.6M",
+       "var_usd": [
+        377527.5,
+        4619160.0
+       ],
+       "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+       "yard_change_pct": 100.0
+      },
+      {
+       "access_exposure": 0.0,
+       "bottleneck_score": 41.0,
+       "coastal_flood_pct": 27.5,
+       "commodity": "cpo",
+       "days_to_clear": 2.5,
+       "name": "Dumai Terminal",
+       "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+       "site_id": "dumai_terminal",
+       "status": "medium",
+       "status_text": "Elevated",
+       "var_label": "USD 0.2-2.8M",
+       "var_usd": [
+        223860.0,
+        2814240.0
+       ],
+       "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+       "yard_change_pct": 100.0
+      },
+      {
+       "access_exposure": 0.0,
+       "bottleneck_score": 41.0,
+       "coastal_flood_pct": 27.5,
+       "commodity": "coal",
+       "days_to_clear": 2.5,
+       "name": "Taboneo Anchorage",
+       "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+       "site_id": "taboneo_anchorage",
+       "status": "medium",
+       "status_text": "Elevated",
+       "var_label": "USD 0.8-9.6M",
+       "var_usd": [
+        784125.0,
+        9593999.999999998
+       ],
+       "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+       "yard_change_pct": 100.0
+      }
+     ],
+     "subtitle": "Export continuity and logistics resilience",
+     "tiles": [
+      {
+       "headline_metric": "2.5 d to clear",
+       "img": "tiles/tarahan_terminal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Tarahan Coal Terminal",
+       "metrics": {
+        "access_exposure": 0.0,
+        "bottleneck_score": 42.3,
+        "coastal_flood_pct": 30.8,
+        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+        "yard_change_pct": 100.0
+       },
+       "site_id": "tarahan_terminal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "2.5 d to clear",
+       "img": "tiles/dumai_terminal_optical_after.png",
+       "kind": "optical_after",
+       "label": "Dumai Terminal",
+       "metrics": {
+        "access_exposure": 0.0,
+        "bottleneck_score": 41.0,
+        "coastal_flood_pct": 27.5,
+        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+        "yard_change_pct": 100.0
+       },
+       "site_id": "dumai_terminal",
+       "status": "medium",
+       "status_text": "Elevated"
+      },
+      {
+       "headline_metric": "2.5 d to clear",
+       "img": "tiles/taboneo_anchorage_optical_after.png",
+       "kind": "optical_after",
+       "label": "Taboneo Anchorage",
+       "metrics": {
+        "access_exposure": 0.0,
+        "bottleneck_score": 41.0,
+        "coastal_flood_pct": 27.5,
+        "queue_note": "Area proxy for queue build-up on port access ways, inferred from stationary-vehicle footprint. Not a truck count.",
+        "yard_change_note": "Area proxy for loading and stockpile activity. Sentinel-2 at 10 m cannot resolve individual piles or vessels -- this is a footprint change percentage, not a vessel count.",
+        "yard_change_pct": 100.0
+       },
+       "site_id": "taboneo_anchorage",
+       "status": "medium",
+       "status_text": "Elevated"
+      }
+     ],
+     "title": "Port, Coastal and Export Corridor Bottleneck Early Warning",
+     "var_label": "USD 1.4-17M",
+     "var_usd": [
+      1385512.5,
+      17027400.0
+     ]
+    }
+   ]
+  }
+ ]
+}
