@@ -1,6 +1,5 @@
 import numpy as np
 import pytest
-import torch
 
 from dsi_command_center.core.lulc import (
     DISTURBANCE_CLASSES, FLOODED_VEG_CLASS, PIXEL_AREA_HA, TREES_CLASS, WATER_CLASS,
@@ -10,7 +9,6 @@ from dsi_command_center.pipeline.analyze import (
 )
 
 SIZE = 10
-PIXELS = SIZE * SIZE
 
 
 def _uniform(class_id):
@@ -46,14 +44,17 @@ def test_extract_lulc_classes_reduces_unbatched_3d_logits():
 
 def test_extract_lulc_classes_unwraps_a_dict_of_named_outputs():
     """TerraMind's generate() returns {"LULC": tensor, ...}; only the tensor matters."""
-    logits = np.zeros((1, 10, SIZE, SIZE), dtype=np.float32)
+    import torch
+    logits = torch.zeros((1, 10, SIZE, SIZE), dtype=torch.float32)
     logits[0, 2] = 5.0  # trees win everywhere
     result = extract_lulc_classes({"LULC": logits})
+    assert isinstance(result, np.ndarray)
     assert result.shape == (SIZE, SIZE)
     assert np.all(result == 2)
 
 
 def test_extract_lulc_classes_handles_a_torch_tensor_directly():
+    import torch
     logits = torch.zeros((1, 10, SIZE, SIZE), dtype=torch.float32)
     logits[0, 4] = 5.0  # flooded vegetation wins everywhere
     result = extract_lulc_classes(logits)

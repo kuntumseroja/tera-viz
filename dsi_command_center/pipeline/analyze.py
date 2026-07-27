@@ -155,7 +155,7 @@ def port_metrics(lulc_t0, lulc_t1, coastal_susceptibility, access_exposure):
     """
     growth = compute_footprint_growth(
         lulc_t0, lulc_t1, PIXEL_AREA_HA, DISTURBANCE_CLASSES)
-    yard_change_pct = min(100.0, abs(growth["growth_pct"]))
+    yard_change_pct = min(100.0, growth["growth_pct"])
 
     observed_water_pct = _fraction_pct(np.isin(lulc_t1, [WATER_CLASS, FLOODED_VEG_CLASS]))
     coastal_flood_pct = min(100.0, max(observed_water_pct,
