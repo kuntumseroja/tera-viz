@@ -1,0 +1,345 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "hazard_type": "flood",
+    "band": "high"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       114.2,
+       -3.9
+      ],
+      [
+       115.6,
+       -3.9
+      ],
+      [
+       115.6,
+       -2.0
+      ],
+      [
+       114.2,
+       -2.0
+      ],
+      [
+       114.2,
+       -3.9
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "hazard_type": "flood",
+    "band": "medium"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.5,
+       -5.8
+      ],
+      [
+       105.6,
+       -5.8
+      ],
+      [
+       105.6,
+       -3.5
+      ],
+      [
+       103.5,
+       -3.5
+      ],
+      [
+       103.5,
+       -5.8
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "hazard_type": "flood",
+    "band": "high"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.0,
+       1.3
+      ],
+      [
+       101.8,
+       1.3
+      ],
+      [
+       101.8,
+       1.95
+      ],
+      [
+       101.0,
+       1.95
+      ],
+      [
+       101.0,
+       1.3
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "hazard_type": "landslide",
+    "band": "high"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       116.0,
+       -1.9
+      ],
+      [
+       116.7,
+       -1.9
+      ],
+      [
+       116.7,
+       -1.45
+      ],
+      [
+       116.0,
+       -1.45
+      ],
+      [
+       116.0,
+       -1.9
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "hazard_type": "landslide",
+    "band": "medium"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       117.2,
+       1.9
+      ],
+      [
+       117.95,
+       1.9
+      ],
+      [
+       117.95,
+       2.35
+      ],
+      [
+       117.2,
+       2.35
+      ],
+      [
+       117.2,
+       1.9
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "hazard_type": "wildfire",
+    "band": "high"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       100.5,
+       -0.4
+      ],
+      [
+       102.3,
+       -0.4
+      ],
+      [
+       102.3,
+       1.2
+      ],
+      [
+       100.5,
+       1.2
+      ],
+      [
+       100.5,
+       -0.4
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "hazard_type": "wildfire",
+    "band": "medium"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       111.4,
+       -2.9
+      ],
+      [
+       112.0,
+       -2.9
+      ],
+      [
+       112.0,
+       -2.35
+      ],
+      [
+       111.4,
+       -2.35
+      ],
+      [
+       111.4,
+       -2.9
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "hazard_type": "volcanic",
+    "band": "medium"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       105.1,
+       -5.8
+      ],
+      [
+       105.6,
+       -5.8
+      ],
+      [
+       105.6,
+       -5.3
+      ],
+      [
+       105.1,
+       -5.3
+      ],
+      [
+       105.1,
+       -5.8
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "hazard_type": "seismic",
+    "band": "high"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       121.6,
+       -4.2
+      ],
+      [
+       122.6,
+       -4.2
+      ],
+      [
+       122.6,
+       -2.1
+      ],
+      [
+       121.6,
+       -2.1
+      ],
+      [
+       121.6,
+       -4.2
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "hazard_type": "seismic",
+    "band": "medium"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       100.4,
+       -0.6
+      ],
+      [
+       102.4,
+       -0.6
+      ],
+      [
+       102.4,
+       1.3
+      ],
+      [
+       100.4,
+       1.3
+      ],
+      [
+       100.4,
+       -0.6
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
