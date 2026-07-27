@@ -4,7 +4,7 @@ Geometries stay as raw GeoJSON dicts rather than shapely objects so these
 models remain trivially serializable and the core modules stay import-light.
 Callers that need geometry operations construct shapely shapes on demand.
 """
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any, Dict, List
 
 COMMODITIES = ("coal", "cpo", "ferro_alloy")
@@ -72,4 +72,4 @@ class Registry:
     hazards: List[HazardBand]
     scenarios: Dict[str, Scenario]
     economics: Dict[str, Any]
-    hash: str = field(default="")
+    hash: str = ""

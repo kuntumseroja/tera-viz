@@ -6,7 +6,9 @@ import pytest
 from dsi_command_center.core.registry import RegistryError, load_registry
 
 
-def _write_registry(tmp_path, assets_extra=None, corridor_asset_ids=None):
+def _write_registry(tmp_path, assets_extra=None, corridor_asset_ids=None,
+                     corridor_props=None, hazards_extra=None,
+                     scenario_json=None, extra_scenarios=None):
     """Build a minimal but valid registry on disk; callers mutate it to test failures."""
     reg = tmp_path / "registry"
     (reg / "scenarios").mkdir(parents=True)
@@ -26,36 +28,45 @@ def _write_registry(tmp_path, assets_extra=None, corridor_asset_ids=None):
     (reg / "assets.geojson").write_text(json.dumps(
         {"type": "FeatureCollection", "features": features}))
 
+    default_corridor_props = {
+        "id": "barito_barge", "name": "Barito Barge", "commodity": "coal",
+        "asset_ids": corridor_asset_ids if corridor_asset_ids is not None else ["kideco_paser"],
+        "segments": [{"mode": "barge", "throughput_tpd": 90000.0,
+                      "coordinates": [[116.14, -1.64], [116.20, -1.70]]}],
+    }
     (reg / "corridors.geojson").write_text(json.dumps({
         "type": "FeatureCollection",
         "features": [{
             "type": "Feature",
-            "properties": {
-                "id": "barito_barge", "name": "Barito Barge", "commodity": "coal",
-                "asset_ids": corridor_asset_ids if corridor_asset_ids is not None else ["kideco_paser"],
-                "segments": [{"mode": "barge", "throughput_tpd": 90000.0,
-                              "coordinates": [[116.14, -1.64], [116.20, -1.70]]}],
-            },
+            "properties": corridor_props if corridor_props is not None else default_corridor_props,
             "geometry": None,
         }],
     }))
 
+    hazard_features = [{
+        "type": "Feature",
+        "properties": {"hazard_type": "flood", "band": "high"},
+        "geometry": {"type": "Polygon", "coordinates": [[
+            [116.10, -1.70], [116.30, -1.70], [116.30, -1.60], [116.10, -1.60], [116.10, -1.70]]]},
+    }]
+    if hazards_extra:
+        hazard_features.extend(hazards_extra)
     (reg / "hazard_susceptibility.geojson").write_text(json.dumps({
         "type": "FeatureCollection",
-        "features": [{
-            "type": "Feature",
-            "properties": {"hazard_type": "flood", "band": "high"},
-            "geometry": {"type": "Polygon", "coordinates": [[
-                [116.10, -1.70], [116.30, -1.70], [116.30, -1.60], [116.10, -1.60], [116.10, -1.70]]]},
-        }],
+        "features": hazard_features,
     }))
 
-    (reg / "scenarios" / "barito_flood.json").write_text(json.dumps({
+    default_scenario = {
         "id": "barito_flood", "name": "Barito Basin Flood", "hazard_type": "flood",
         "band": "high", "window": "2026-02-01/2026-02-28",
         "geometry": {"type": "Polygon", "coordinates": [[
             [116.10, -1.75], [116.35, -1.75], [116.35, -1.55], [116.10, -1.55], [116.10, -1.75]]]},
-    }))
+    }
+    (reg / "scenarios" / "barito_flood.json").write_text(json.dumps(
+        scenario_json if scenario_json is not None else default_scenario))
+    if extra_scenarios:
+        for filename, content in extra_scenarios.items():
+            (reg / "scenarios" / filename).write_text(json.dumps(content))
 
     (reg / "economics.yaml").write_text(
         "price_usd_per_tonne:\n"
@@ -133,3 +144,146 @@ def test_rejects_missing_price_for_present_commodity(tmp_path):
         )
     with pytest.raises(RegistryError, match="no price"):
         load_registry(path)
+
+
+# --- Finding 1: duplicate scenario ids across files must be rejected ---
+
+def test_rejects_duplicate_scenario_id(tmp_path):
+    path = _write_registry(tmp_path, extra_scenarios={
+        "barito_flood_2.json": {
+            "id": "barito_flood", "name": "Duplicate Flood", "hazard_type": "flood",
+            "band": "low", "window": "2026-03-01/2026-03-15",
+            "geometry": {"type": "Polygon", "coordinates": [[
+                [116.10, -1.75], [116.35, -1.75], [116.35, -1.55], [116.10, -1.55], [116.10, -1.75]]]},
+        },
+    })
+    with pytest.raises(RegistryError, match=r"barito_flood.*barito_flood_2\.json"):
+        load_registry(path)
+
+
+# --- Finding 2: required fields read via unguarded dict[...] must raise RegistryError ---
+
+def test_rejects_asset_missing_name(tmp_path):
+    bad = {
+        "type": "Feature",
+        "properties": {
+            "id": "no_name", "commodity": "coal",
+            "asset_type": "mine", "lon": 100.0, "lat": 0.0,
+            "throughput_tpd": 1.0, "source": "test",
+        },
+        "geometry": {"type": "Polygon", "coordinates": [[
+            [99.9, -0.1], [100.1, -0.1], [100.1, 0.1], [99.9, 0.1], [99.9, -0.1]]]},
+    }
+    with pytest.raises(RegistryError, match="no_name.*name"):
+        load_registry(_write_registry(tmp_path, assets_extra=[bad]))
+
+
+def test_rejects_asset_missing_lon(tmp_path):
+    bad = {
+        "type": "Feature",
+        "properties": {
+            "id": "no_lon", "name": "No Lon", "commodity": "coal",
+            "asset_type": "mine", "lat": 0.0,
+            "throughput_tpd": 1.0, "source": "test",
+        },
+        "geometry": {"type": "Polygon", "coordinates": [[
+            [99.9, -0.1], [100.1, -0.1], [100.1, 0.1], [99.9, 0.1], [99.9, -0.1]]]},
+    }
+    with pytest.raises(RegistryError, match="no_lon.*lon"):
+        load_registry(_write_registry(tmp_path, assets_extra=[bad]))
+
+
+def test_rejects_asset_non_numeric_lon(tmp_path):
+    bad = {
+        "type": "Feature",
+        "properties": {
+            "id": "bad_lon", "name": "Bad Lon", "commodity": "coal",
+            "asset_type": "mine", "lon": "abc", "lat": 0.0,
+            "throughput_tpd": 1.0, "source": "test",
+        },
+        "geometry": {"type": "Polygon", "coordinates": [[
+            [99.9, -0.1], [100.1, -0.1], [100.1, 0.1], [99.9, 0.1], [99.9, -0.1]]]},
+    }
+    with pytest.raises(RegistryError, match="bad_lon.*lon"):
+        load_registry(_write_registry(tmp_path, assets_extra=[bad]))
+
+
+def test_rejects_asset_missing_throughput(tmp_path):
+    bad = {
+        "type": "Feature",
+        "properties": {
+            "id": "no_tp", "name": "No Throughput", "commodity": "coal",
+            "asset_type": "mine", "lon": 100.0, "lat": 0.0,
+            "source": "test",
+        },
+        "geometry": {"type": "Polygon", "coordinates": [[
+            [99.9, -0.1], [100.1, -0.1], [100.1, 0.1], [99.9, 0.1], [99.9, -0.1]]]},
+    }
+    with pytest.raises(RegistryError, match="no_tp.*throughput_tpd"):
+        load_registry(_write_registry(tmp_path, assets_extra=[bad]))
+
+
+def test_rejects_corridor_missing_name(tmp_path):
+    props = {
+        "id": "barito_barge", "commodity": "coal",
+        "asset_ids": ["kideco_paser"],
+        "segments": [{"mode": "barge", "throughput_tpd": 90000.0,
+                      "coordinates": [[116.14, -1.64], [116.20, -1.70]]}],
+    }
+    with pytest.raises(RegistryError, match="barito_barge.*name"):
+        load_registry(_write_registry(tmp_path, corridor_props=props))
+
+
+def test_rejects_segment_missing_throughput(tmp_path):
+    props = {
+        "id": "barito_barge", "name": "Barito Barge", "commodity": "coal",
+        "asset_ids": ["kideco_paser"],
+        "segments": [{"mode": "barge",
+                      "coordinates": [[116.14, -1.64], [116.20, -1.70]]}],
+    }
+    with pytest.raises(RegistryError, match="barito_barge.*segment 0.*throughput_tpd"):
+        load_registry(_write_registry(tmp_path, corridor_props=props))
+
+
+def test_rejects_segment_non_numeric_throughput(tmp_path):
+    props = {
+        "id": "barito_barge", "name": "Barito Barge", "commodity": "coal",
+        "asset_ids": ["kideco_paser"],
+        "segments": [{"mode": "barge", "throughput_tpd": "lots",
+                      "coordinates": [[116.14, -1.64], [116.20, -1.70]]}],
+    }
+    with pytest.raises(RegistryError, match="barito_barge.*segment 0.*throughput_tpd"):
+        load_registry(_write_registry(tmp_path, corridor_props=props))
+
+
+def test_rejects_scenario_missing_name(tmp_path):
+    scenario = {
+        "id": "barito_flood", "hazard_type": "flood",
+        "band": "high", "window": "2026-02-01/2026-02-28",
+        "geometry": {"type": "Polygon", "coordinates": [[
+            [116.10, -1.75], [116.35, -1.75], [116.35, -1.55], [116.10, -1.55], [116.10, -1.75]]]},
+    }
+    with pytest.raises(RegistryError, match="barito_flood.*name"):
+        load_registry(_write_registry(tmp_path, scenario_json=scenario))
+
+
+def test_rejects_scenario_missing_geometry(tmp_path):
+    scenario = {
+        "id": "barito_flood", "name": "Barito Basin Flood", "hazard_type": "flood",
+        "band": "high", "window": "2026-02-01/2026-02-28",
+    }
+    with pytest.raises(RegistryError, match="barito_flood.*geometry"):
+        load_registry(_write_registry(tmp_path, scenario_json=scenario))
+
+
+# --- Finding 3: hazard validation errors must identify which feature failed ---
+
+def test_hazard_error_identifies_feature_index(tmp_path):
+    bad_hazard = {
+        "type": "Feature",
+        "properties": {"hazard_type": "not_a_hazard", "band": "high"},
+        "geometry": {"type": "Polygon", "coordinates": [[
+            [116.10, -1.70], [116.30, -1.70], [116.30, -1.60], [116.10, -1.60], [116.10, -1.70]]]},
+    }
+    with pytest.raises(RegistryError, match=r"(feature|hazard).*1.*hazard_type"):
+        load_registry(_write_registry(tmp_path, hazards_extra=[bad_hazard]))

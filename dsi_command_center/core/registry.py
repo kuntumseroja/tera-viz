@@ -31,6 +31,14 @@ def _require(condition, message):
         raise RegistryError(message)
 
 
+def _require_float(value, message):
+    """Convert `value` to float, raising RegistryError (not ValueError/TypeError) on failure."""
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        raise RegistryError(message)
+
+
 def _read_json(path):
     if not os.path.exists(path):
         raise RegistryError(f"registry file not found: {path}")
@@ -71,7 +79,7 @@ def _load_assets(registry_dir):
     for feature in collection.get("features", []):
         props = feature.get("properties", {})
         asset_id = props.get("id")
-        _require(asset_id, "asset feature is missing an 'id' property")
+        _require(asset_id, f"{ASSETS_FILE} has a feature missing an 'id' property")
         _require(asset_id not in assets, f"duplicate asset id {asset_id!r}")
         _require(
             props.get("commodity") in COMMODITIES,
@@ -84,18 +92,35 @@ def _load_assets(registry_dir):
             f"expected one of {ASSET_TYPES}",
         )
         _require(feature.get("geometry"), f"asset {asset_id!r} has no AOI geometry")
+        _require("name" in props, f"asset {asset_id!r} is missing required field 'name'")
+        _require("lon" in props, f"asset {asset_id!r} is missing required field 'lon'")
+        _require("lat" in props, f"asset {asset_id!r} is missing required field 'lat'")
+        _require(
+            "throughput_tpd" in props,
+            f"asset {asset_id!r} is missing required field 'throughput_tpd'",
+        )
+        lon = _require_float(
+            props["lon"], f"asset {asset_id!r} has non-numeric lon {props['lon']!r}"
+        )
+        lat = _require_float(
+            props["lat"], f"asset {asset_id!r} has non-numeric lat {props['lat']!r}"
+        )
+        throughput_tpd = _require_float(
+            props["throughput_tpd"],
+            f"asset {asset_id!r} has non-numeric throughput_tpd {props['throughput_tpd']!r}",
+        )
         assets[asset_id] = Asset(
             id=asset_id,
             name=props["name"],
             commodity=props["commodity"],
             asset_type=props["asset_type"],
-            lon=float(props["lon"]),
-            lat=float(props["lat"]),
-            throughput_tpd=float(props["throughput_tpd"]),
+            lon=lon,
+            lat=lat,
+            throughput_tpd=throughput_tpd,
             source=props.get("source", "unspecified"),
             geometry=feature["geometry"],
         )
-    _require(assets, "registry contains no assets")
+    _require(assets, f"{ASSETS_FILE} contains no assets")
     return assets
 
 
@@ -105,7 +130,7 @@ def _load_corridors(registry_dir, assets):
     for feature in collection.get("features", []):
         props = feature.get("properties", {})
         corridor_id = props.get("id")
-        _require(corridor_id, "corridor feature is missing an 'id' property")
+        _require(corridor_id, f"{CORRIDORS_FILE} has a feature missing an 'id' property")
         _require(corridor_id not in corridors, f"duplicate corridor id {corridor_id!r}")
         _require(
             props.get("commodity") in COMMODITIES,
@@ -134,12 +159,23 @@ def _load_corridors(registry_dir, assets):
                 len(raw.get("coordinates") or []) >= 2,
                 f"corridor {corridor_id!r} segment {index} needs at least two coordinates",
             )
+            _require(
+                "throughput_tpd" in raw,
+                f"corridor {corridor_id!r} segment {index} is missing required field "
+                "'throughput_tpd'",
+            )
+            segment_throughput = _require_float(
+                raw["throughput_tpd"],
+                f"corridor {corridor_id!r} segment {index} has non-numeric throughput_tpd "
+                f"{raw['throughput_tpd']!r}",
+            )
             segments.append(Segment(
                 mode=raw["mode"],
-                throughput_tpd=float(raw["throughput_tpd"]),
+                throughput_tpd=segment_throughput,
                 coordinates=raw["coordinates"],
             ))
 
+        _require("name" in props, f"corridor {corridor_id!r} is missing required field 'name'")
         corridors[corridor_id] = Corridor(
             id=corridor_id,
             name=props["name"],
@@ -147,25 +183,29 @@ def _load_corridors(registry_dir, assets):
             asset_ids=list(asset_ids),
             segments=segments,
         )
-    _require(corridors, "registry contains no corridors")
+    _require(corridors, f"{CORRIDORS_FILE} contains no corridors")
     return corridors
 
 
 def _load_hazards(registry_dir):
     collection = _read_json(os.path.join(registry_dir, HAZARDS_FILE))
     hazards = []
-    for feature in collection.get("features", []):
+    for index, feature in enumerate(collection.get("features", [])):
         props = feature.get("properties", {})
         _require(
             props.get("hazard_type") in HAZARD_TYPES,
-            f"hazard has hazard_type {props.get('hazard_type')!r}, "
+            f"{HAZARDS_FILE} feature {index} has hazard_type {props.get('hazard_type')!r}, "
             f"expected one of {HAZARD_TYPES}",
         )
         _require(
             props.get("band") in BANDS,
-            f"hazard has band {props.get('band')!r}, expected one of {BANDS}",
+            f"{HAZARDS_FILE} feature {index} has band {props.get('band')!r}, "
+            f"expected one of {BANDS}",
         )
-        _require(feature.get("geometry"), "hazard feature has no geometry")
+        _require(
+            feature.get("geometry"),
+            f"{HAZARDS_FILE} feature {index} has no geometry",
+        )
         hazards.append(HazardBand(
             hazard_type=props["hazard_type"],
             band=props["band"],
@@ -186,6 +226,10 @@ def _load_scenarios(registry_dir):
         scenario_id = raw.get("id")
         _require(scenario_id, f"scenario {name} is missing an 'id'")
         _require(
+            scenario_id not in scenarios,
+            f"duplicate scenario id {scenario_id!r}: already defined before {name}",
+        )
+        _require(
             raw.get("hazard_type") in HAZARD_TYPES,
             f"scenario {scenario_id!r} has hazard_type {raw.get('hazard_type')!r}, "
             f"expected one of {HAZARD_TYPES}",
@@ -193,6 +237,14 @@ def _load_scenarios(registry_dir):
         _require(
             raw.get("band") in BANDS,
             f"scenario {scenario_id!r} has band {raw.get('band')!r}, expected one of {BANDS}",
+        )
+        _require(
+            "name" in raw,
+            f"scenario {scenario_id!r} in {name} is missing required field 'name'",
+        )
+        _require(
+            "geometry" in raw,
+            f"scenario {scenario_id!r} in {name} is missing required field 'geometry'",
         )
         scenarios[scenario_id] = Scenario(
             id=scenario_id,
