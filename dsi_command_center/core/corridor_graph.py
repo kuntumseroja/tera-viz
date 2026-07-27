@@ -108,7 +108,7 @@ def corridor_exposure(corridor, hazards, eo_signals, weights, eo_gain):
 
     return {
         "corridor_id": corridor.id,
-        "score": score,
+        "score": round(score, 2),
         "status": status_for(score),
         "max_segment": max_segment,
         "mean_segment": round(mean_segment, 1),

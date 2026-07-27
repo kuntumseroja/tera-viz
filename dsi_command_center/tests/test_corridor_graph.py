@@ -137,3 +137,29 @@ def test_active_scenario_is_appended_as_an_extra_hazard_band():
 def test_unknown_scenario_id_is_ignored_rather_than_crashing_the_wall():
     baseline = [_hazard()]
     assert active_hazards(baseline, {}, ["does_not_exist"]) == baseline
+
+
+def test_corridor_score_float_noise_is_rounded_to_two_decimals():
+    """An unrounded score reaches the display verbatim, sitting beside neatly rounded fields.
+
+    Verify that a realistic 3-segment corridor with exposures [85.0, 55.0, 0.0]
+    produces score = 73.5 exactly, not 73.49999999999999 or similar float artifacts.
+    """
+    high_segment = Segment(mode="barge", throughput_tpd=1000.0,
+                          coordinates=[[99.9, 0.0], [100.1, 0.0]])
+    medium_segment = Segment(mode="barge", throughput_tpd=1000.0,
+                            coordinates=[[100.9, 0.0], [101.1, 0.0]])
+    clear_segment = Segment(mode="rail", throughput_tpd=1000.0,
+                           coordinates=[[130.0, -8.0], [131.0, -8.0]])
+
+    hazards = [
+        _hazard(band="high", bbox=(99.5, -0.5, 100.5, 0.5)),
+        _hazard(band="medium", bbox=(100.5, -0.5, 101.5, 0.5)),
+    ]
+
+    result = corridor_exposure(_corridor([high_segment, medium_segment, clear_segment]),
+                              hazards, eo_signals={}, weights=WEIGHTS, eo_gain=0.4)
+
+    # max_segment = 85.0, mean_segment = (85 + 55 + 0) / 3 = 46.67
+    # score = 0.7 * 85.0 + 0.3 * 46.67 = 73.5
+    assert result["score"] == 73.5
