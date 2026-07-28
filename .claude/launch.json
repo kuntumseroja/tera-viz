@@ -4,8 +4,13 @@
     {
       "name": "dsi-command-center-wall",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8777",
-                      "--directory", "dsi_command_center/wall"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8777",
+        "--directory",
+        "dsi_command_center/wall"
+      ],
       "port": 8777
     },
     {
@@ -16,9 +21,23 @@
     {
       "name": "dsi-landing",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8778",
-                      "--directory", "deploy/hf-spaces-landing"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8778",
+        "--directory",
+        "deploy/hf-spaces-landing"
+      ],
       "port": 8778
+    },
+    {
+      "name": "pln-terragrid",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "venv/bin/streamlit run pln_demo/app.py --server.headless true --server.port 8502"
+      ],
+      "port": 8502
     }
   ]
 }

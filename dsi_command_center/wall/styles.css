@@ -222,8 +222,27 @@ body::after {
 .scene--usecase {
   display: grid;
   grid-template-rows: auto 1fr;
-  gap: var(--space-3);
+  gap: var(--space-2);
   min-height: 0;
+}
+
+/* The land-use scene inserts a third top-level child (.coverage-note)
+   between the KPI rail and .usecase-main that the generic two-row
+   "auto 1fr" definition above was never updated for. With only two explicit
+   tracks and three children, the coverage note (item 2) lands on the
+   explicit 1fr row -- where it only ever claims its own one-line
+   max-content height, never more -- while .usecase-main (item 3, the row
+   that actually holds the imagery) falls into an IMPLICIT row sized by
+   grid-auto-rows: auto, i.e. content-driven rather than "whatever is left".
+   That is backwards for a scene whose entire premise is imagery-first: the
+   row with the pairs of images should be the one with a guaranteed,
+   fill-the-rest share, not the one-line disclaimer above it. Three explicit
+   rows -- kpi rail auto, coverage note auto, main 1fr -- fixes the
+   assignment so .usecase-main (and the pairs-grid inside it) gets 100% of
+   whatever height the kpi rail and coverage note do not need, instead of
+   being at the mercy of its own children's intrinsic sizing. */
+.scene--landuse {
+  grid-template-rows: auto auto 1fr;
 }
 
 .kpi-rail {
@@ -239,7 +258,14 @@ body::after {
   border: 1px solid var(--glass-border);
   border-left: 4px solid var(--interactive);
   box-shadow: var(--shadow-panel), inset 0 1px 0 var(--glass-border-top);
-  padding: var(--space-2) var(--space-3);
+  /* Vertical padding trimmed to --space-1 (horizontal stays --space-3): the
+     KPI rail's own footprint is part of the land-use scene's vertical
+     budget, competing with the pairs-grid below it for the same fixed scene
+     height. This and the matching trims on .legend-note/.pairs-col/.pair
+     below give the imagery a meaningfully larger floor without touching any
+     figure, label, or the type floor itself -- only the breathing room
+     around them. */
+  padding: var(--space-1) var(--space-3);
 }
 
 .kpi--high { border-left-color: var(--status-high); }
@@ -701,7 +727,7 @@ body.is-wall-mode .pairs-grid { cursor: default; }
 .pairs-col {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-1);
   min-height: 0;
   /* .pairs-col is a grid item of .usecase-main (grid-template-columns:
      3.2fr 1fr); a grid item's default min-width is auto (its content's
@@ -721,6 +747,7 @@ body.is-wall-mode .pairs-grid { cursor: default; }
 .legend-note {
   margin: 0;
   font-size: var(--fs-body);
+  line-height: 1.25;
   color: var(--text-helper);
   background: var(--glass-bg);
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
@@ -728,7 +755,12 @@ body.is-wall-mode .pairs-grid { cursor: default; }
   border: 1px solid var(--glass-border);
   border-left: 4px solid var(--interactive);
   box-shadow: var(--shadow-panel);
-  padding: var(--space-2);
+  /* This is the bright-bare-surface/TerraMind-proxy disclosure -- required
+     reading, not decoration, so its four lines of text stay in full. Only
+     the padding is trimmed (--space-2 -> --space-1) to give the pairs-grid
+     below a larger share of the scene's fixed height; see the .kpi comment
+     above for the same trade. */
+  padding: var(--space-1) var(--space-2);
 }
 
 /* A single row, not a 2x2 split -- splitting the same vertical budget into
@@ -756,9 +788,24 @@ body.is-wall-mode .pairs-grid { cursor: default; }
   gap: var(--space-3);
 }
 
+/* The images row carries a real floor -- minmax(7rem, 1fr), not
+   minmax(0, 1fr) -- so it is the row that WINS when the panel is tight,
+   not the one that loses. Previously every row here was sized off the
+   same "whatever's left" 1fr track with a zero floor: the per-class
+   legend shares and the 3-line caption (both added deliberately, both
+   correct, see the .legend__share and .pair__caption comments) grew their
+   own auto rows, and since auto rows are sized to their own content
+   first, the fr row absorbed 100% of the deficit -- collapsing to 0px on
+   the panels with the most legend classes or the longest captions, i.e.
+   exactly the sites most worth looking at. A firm floor means the images
+   can never be crushed away entirely; the trade only shows up on the
+   worst-case panel (most legend classes + longest caption), where the
+   "Also available" buttons row (.pair-more) is what yields instead --
+   see its own comment below. Every other row (head/legend/caption) keeps
+   its full, untruncated content in every panel this build has produced. */
 .pair {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  grid-template-rows: auto minmax(7rem, 1fr) auto auto auto;
   gap: var(--space-1);
   flex: 1 1 20rem;
   min-width: 20rem;
@@ -768,7 +815,10 @@ body.is-wall-mode .pairs-grid { cursor: default; }
   border: 1px solid var(--glass-border);
   border-top-width: 4px;
   box-shadow: var(--shadow-panel);
-  padding: var(--space-2);
+  /* Vertical padding trimmed to --space-1 (horizontal stays --space-2) for
+     the same reason as .kpi/.legend-note above: reclaim breathing room,
+     not content, for the imagery. */
+  padding: var(--space-1) var(--space-2);
   min-height: 0;
   overflow: hidden;
 }
@@ -882,14 +932,45 @@ body.is-wall-mode .pairs-grid { cursor: default; }
   -webkit-line-clamp: 3;
   line-clamp: 3;
   overflow: hidden;
+  /* -webkit-line-clamp only caps the RENDERED height -- it does not raise
+     the box's min-content contribution, which without this is a single
+     line. Once the images row above gained a real floor (see the .pair
+     comment), the fixed-height .pair panel no longer has enough slack to
+     hand every "auto" row its full max-content size, and the grid track
+     sizing algorithm shrinks auto rows toward their min-content first --
+     so this caption was quietly losing its 2nd and 3rd lines (the growth
+     percentage that is the entire point of the caption, see the comment
+     above) even though line-clamp: 3 was still in force. An explicit
+     min-height pinned to 3 lines (3 * 1.3 * 20px body floor) keeps this
+     row's floor equal to its intended full content, the same fix in kind
+     as the images row's own minmax() floor. */
+  min-height: 4.9rem;
 }
 
+/* Deliberately nowrap + horizontal scroll, not flex-wrap: when this row
+   wrapped its three buttons onto a second line at a ~415px panel width, its
+   own grid row grew from one button-height to two -- and because this is
+   the LAST row in .pair's grid, that growth did not shrink anything else;
+   it simply pushed the row's own bottom edge past the panel's fixed height
+   and .pair's overflow: hidden clipped it, silently cutting off the "Change
+   overlay" button (unclickable, not just invisible) on panels with a long
+   caption or many legend classes. A fixed single-line height removes that
+   failure mode entirely, on every panel and at every viewport width, by
+   construction -- the same horizontal-scroll-over-vertical-wrap pattern
+   already used for .tile-wall/.pairs-grid above, just at button-row scale.
+   All three buttons stay reachable (scrolled into view rather than clipped)
+   with no change to what a click on any of them does. */
 .pair-more {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
+
+.pair-more::-webkit-scrollbar { display: none; height: 0; }
 
 /* "Also available:" reads as a section label (like .rail-label), which
    would put it at the 20px body floor rather than the short-identifying-
@@ -909,6 +990,7 @@ body.is-wall-mode .pairs-grid { cursor: default; }
 }
 
 .pair-more__btn {
+  flex: none;
   background: var(--ui-02);
   border: 1px solid var(--ui-03);
   color: var(--text-02);
@@ -916,6 +998,7 @@ body.is-wall-mode .pairs-grid { cursor: default; }
   font-size: var(--fs-tile);
   padding: 0.2rem 0.7rem;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .pair-more__btn:hover,
