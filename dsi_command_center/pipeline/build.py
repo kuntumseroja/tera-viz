@@ -2,7 +2,7 @@
 """Build the wall artifact.
 
     venv/bin/python -m dsi_command_center.pipeline.build --synthetic
-    venv/bin/python -m dsi_command_center.pipeline.build --model-size base --timesteps 6
+    venv/bin/python -m dsi_command_center.pipeline.build --model-size base --timesteps 10
 
 Synthetic mode needs no network, no GPU, and no model download. Default mode
 fetches Sentinel-2 and Sentinel-1 imagery and runs TerraMind, which takes
@@ -78,7 +78,7 @@ ACCESS_EXPOSURE = None
 
 
 def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
-        model_size="base", timesteps=6, no_fetch=False):
+        model_size="base", timesteps=10, no_fetch=False):
     """Run the whole pipeline and write wall.json plus tiles into `out_dir`."""
     registry = load_registry(registry_dir)
     print(f"[build] registry {registry.hash} - {len(registry.assets)} assets, "
@@ -201,7 +201,7 @@ def main(argv=None):
                         help="Use deterministic synthetic rasters; no network or model")
     parser.add_argument("--model-size", default="base",
                         choices=["tiny", "small", "base", "large"])
-    parser.add_argument("--timesteps", type=int, default=6)
+    parser.add_argument("--timesteps", type=int, default=10)
     parser.add_argument("--no-fetch", action="store_true",
                         help="Use only imagery already on disk; download nothing. "
                              "Sites without cached imagery render as unavailable.")

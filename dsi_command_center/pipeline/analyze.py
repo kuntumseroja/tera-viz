@@ -33,12 +33,34 @@ class CommandCenterAnalyzer:
 
     Mirrors dsi_demo.dsi_analysis.DSITerraMindAnalyzer rather than importing it,
     because the two apps deploy as independent Spaces and must not couple.
+
+    `s2l2a_offset` declares the DN offset baked into our Sentinel-2 L2A input
+    before it reaches TerraMind's standardization, exactly like the official
+    reference (see notebooks/terramind_generation.ipynb: `offset={'S2L2A':
+    1000}  # Optional offset in your data. The offset is also applied to the
+    generation.`). Sentinel-2 processing baseline 04.00 (in effect from
+    2022-01-25 onward) adds a +1000 DN "BOA offset" to L2A reflectance so
+    dark pixels don't clip at zero; true reflectance is `(DN - offset) /
+    10000`. Every scene this pipeline fetches comes from the Element84
+    earth-search `sentinel-2-l2a` STAC collection (geo_core/s2_ingest.py)
+    over date ranges 2023-06-01/2023-12-31 and 2025-06-01/2026-06-30
+    (pipeline/fetch_imagery.py), all well after that cutover. Verified
+    directly against one of our own scenes' STAC item
+    (S2A_48MUA_20260602_0_L2A): `earthsearch:boa_offset_applied: True`,
+    `s2:processing_baseline: 05.12`, and `raster:bands` giving `scale:
+    0.0001, offset: -0.1` -- i.e. `(DN - 1000) / 10000`. Feeding TerraMind
+    raw DN without declaring this offset shifts every band by +1000 relative
+    to what the pretraining statistics assume. Default 1000 is therefore
+    correct for this pipeline's imagery; pass 0 (or None) only if a caller
+    supplies scenes from before the 2022-01-25 baseline-04.00 cutover, which
+    do not carry the offset.
     """
 
-    def __init__(self, model_size="base", device=None, timesteps=6):
+    def __init__(self, model_size="base", device=None, timesteps=10, s2l2a_offset=1000):
         self.device = device or select_device()
         self.model_size = model_size
         self.timesteps = timesteps
+        self.s2l2a_offset = s2l2a_offset
         self._models = {}
         print(f"[dsi-cc] Device: {self.device} | terramind_v1_{model_size}_generate")
 
@@ -47,10 +69,14 @@ class CommandCenterAnalyzer:
 
         key = (tuple(input_modalities), tuple(output_modalities))
         if key not in self._models:
-            model = FULL_MODEL_REGISTRY.build(
-                f"terramind_v1_{self.model_size}_generate",
+            build_kwargs = dict(
                 modalities=input_modalities, output_modalities=output_modalities,
                 pretrained=True, standardize=True,
+            )
+            if self.s2l2a_offset and "S2L2A" in input_modalities:
+                build_kwargs["offset"] = {"S2L2A": self.s2l2a_offset}
+            model = FULL_MODEL_REGISTRY.build(
+                f"terramind_v1_{self.model_size}_generate", **build_kwargs,
             )
             self._models[key] = model.to(self.device).eval()
         return self._models[key]
