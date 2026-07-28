@@ -14,11 +14,11 @@ A single static page presenting the three TerraMind-based Earth observation
 demos built for Danantara Sumber Daya Indonesia (DSI), as a progression:
 
 1. **PLN / TerraGrid** — a grid-monitoring proof of concept (Streamlit app)
-   at [terancammuda/terajana-demo](https://huggingface.co/spaces/terancammuda/terajana-demo).
+   at [terancammuda/tera-viz-pln](https://huggingface.co/spaces/terancammuda/tera-viz-pln).
 2. **DSI Export Governance** — an export-governance analysis tool
-   (Streamlit app) at [kuntumseroja/dsi-terramind-demo](https://huggingface.co/spaces/kuntumseroja/dsi-terramind-demo).
+   (Streamlit app) at [terancammuda/tera-viz-dsi](https://huggingface.co/spaces/terancammuda/tera-viz-dsi).
 3. **DSI Geospatial Risk Command Center** — a command-center wall display
-   (static, no server) at [kuntumseroja/dsi-command-center](https://huggingface.co/spaces/kuntumseroja/dsi-command-center).
+   (static, no server) at [terancammuda/tera-viz-command-center](https://huggingface.co/spaces/terancammuda/tera-viz-command-center).
 
 This page itself has no backend and no build step: `index.html`, `styles.css`,
 and `tokens.css` are hand-written, and `images/` holds three small PNGs

@@ -56,10 +56,10 @@ jobs:
           api = HfApi(token=os.environ["HF_TOKEN"])
           api.upload_folder(
               folder_path="/tmp/hf-deploy-dsi",
-              repo_id="kuntumseroja/dsi-terramind-demo",
+              repo_id="terancammuda/tera-viz-dsi",
               repo_type="space",
               commit_message=f"Auto-deploy from GitHub (commit: {os.environ.get('GITHUB_SHA', 'unknown')[:8]})",
               delete_patterns=["*"],
           )
-          print("Deployed to https://huggingface.co/spaces/kuntumseroja/dsi-terramind-demo")
+          print("Deployed to https://huggingface.co/spaces/terancammuda/tera-viz-dsi")
           PYEOF

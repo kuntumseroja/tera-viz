@@ -74,10 +74,10 @@ jobs:
 
           api.upload_folder(
               folder_path="/tmp/hf-deploy",
-              repo_id="terancammuda/terajana-demo",
+              repo_id="terancammuda/tera-viz-pln",
               repo_type="space",
               commit_message=f"Auto-deploy from GitHub (commit: {os.environ.get('GITHUB_SHA', 'unknown')[:8]})",
               delete_patterns=["*"],  # clean old files before uploading
           )
-          print("Deployed to https://huggingface.co/spaces/terancammuda/terajana-demo")
+          print("Deployed to https://huggingface.co/spaces/terancammuda/tera-viz-pln")
           PYEOF

@@ -7,7 +7,7 @@
 #   1. Create a HF account at https://huggingface.co
 #   2. Create a new Space:
 #      - Go to https://huggingface.co/new-space
-#      - Name: terajana-demo
+#      - Name: tera-viz-pln
 #      - SDK: Docker
 #      - Visibility: Public
 #   3. Create an access token:
@@ -28,7 +28,7 @@
 set -e
 
 HF_USER="${1:?Usage: bash deploy/deploy_to_hf.sh <hf-username>}"
-SPACE_NAME="terajana-demo"
+SPACE_NAME="tera-viz-pln"
 REPO_URL="https://huggingface.co/spaces/${HF_USER}/${SPACE_NAME}"
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"

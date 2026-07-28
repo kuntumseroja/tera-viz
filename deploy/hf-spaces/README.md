@@ -34,5 +34,5 @@ AI-powered satellite infrastructure monitoring for **PLN (Perusahaan Listrik Neg
 - **Streamlit** - Interactive web dashboard
 
 ## Source
-- [GitHub Repository](https://github.com/kuntumseroja/terajana-demo)
+- [GitHub Repository](https://github.com/kuntumseroja/tera-viz)
 - [TerraMind Paper](https://arxiv.org/abs/2504.11171)
