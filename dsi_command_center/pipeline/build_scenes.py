@@ -276,7 +276,12 @@ LEGEND_PROXY_NOTE = (
     "TerraMind classifies land cover only -- it has no category for mines, "
     "stockpiles, or vessels. Bare ground, built area, and scrub (shown below "
     "where present) stand in as a visual proxy for cleared or disturbed "
-    "ground, not a detection of mining activity."
+    "ground, not a detection of mining activity. TerraMind also emits a "
+    "Snow/Ice class; every site on this wall is equatorial lowland "
+    "Indonesia, where snow and ice are physically impossible, so this wall "
+    "reads that class as bright bare surface -- spoil, exposed rock, or "
+    "cloud -- instead. It may include cloud rather than ground, so a "
+    "heavily clouded scene can overstate disturbance."
 )
 
 

@@ -22,7 +22,8 @@ LULC_PALETTE = {
     6: (159, 132, 84),    # Scrub/Shrub
     7: (250, 77, 86),     # Built Area
     8: (198, 198, 198),   # Bare Ground
-    9: (244, 244, 244),   # Snow/Ice
+    9: (193, 68, 14),     # Bright bare surface (spoil, rock, or cloud) -- rust/laterite,
+                           # not the near-white this used to be (that read as snow).
 }
 
 CHANGE_TINT = np.array([250, 77, 86], dtype=np.float32)  # support-error

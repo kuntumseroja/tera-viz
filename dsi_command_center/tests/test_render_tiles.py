@@ -20,6 +20,20 @@ def test_palette_covers_every_lulc_class():
         assert all(0 <= channel <= 255 for channel in rgb)
 
 
+def test_class_9_palette_colour_no_longer_reads_as_snow():
+    """Class 9 used to be near-white (244, 244, 244), which is exactly what
+    made the classification maps look like snowfields at these equatorial
+    sites. It must now read as bare/spoil, not snow, and stay visually
+    distinct from every other class -- including class 8 (Bare Ground), the
+    other bare-ground-family colour it sits next to in the legend."""
+    old_snow_white = (244, 244, 244)
+    assert LULC_PALETTE[9] != old_snow_white
+    assert LULC_PALETTE[9] != LULC_PALETTE[8]
+    for class_id, rgb in LULC_PALETTE.items():
+        if class_id != 9:
+            assert rgb != LULC_PALETTE[9]
+
+
 def test_s2_to_rgb_produces_a_uint8_image_from_a_12_band_tile():
     tile = np.random.rand(12, SIZE, SIZE).astype(np.float32) * 3000
     rgb = s2_to_rgb(tile)

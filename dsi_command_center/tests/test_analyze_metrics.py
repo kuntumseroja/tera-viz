@@ -167,4 +167,9 @@ def test_port_metrics_reports_access_exposure_as_absent_when_none_is_supplied():
 
 
 def test_disturbance_classes_match_the_documented_proxy_set():
-    assert DISTURBANCE_CLASSES == {6, 7, 8}
+    """Class 9 ("Bright bare surface (spoil, rock, or cloud)") is included:
+    on these equatorial lowland sites it is TerraMind's Snow/Ice class
+    falling on pit floors and spoil heaps, not snow, and it must count
+    toward the disturbed-footprint proxy alongside bare ground, built area,
+    and scrub."""
+    assert DISTURBANCE_CLASSES == {6, 7, 8, 9}

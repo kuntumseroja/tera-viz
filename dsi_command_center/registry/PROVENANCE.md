@@ -47,6 +47,29 @@ named inline. `protection_uplift` is the least defensible figure in the system
 and is stated as a wide range for that reason. The whole file is rendered
 verbatim in the wall's Assumptions panel.
 
+## Land-cover classification: TerraMind's "Snow/Ice" class
+
+TerraMind classifies every scene into its own ESA WorldCover-style scheme,
+which includes a class 9 the model itself calls "Snow/Ice". Every asset in
+`assets.geojson` is equatorial lowland Indonesia -- latitudes roughly 6S to
+3N, near sea level -- where snow and ice are physically impossible. Measured
+on the real classified rasters, class 9 covers a large share of some sites
+(for example, well over half of Adaro Tabalong and Bukit Asam), sitting on
+pits and spoil heaps, not snowfields.
+
+This wall therefore relabels class 9 as "Bright bare surface (spoil, rock,
+or cloud)" everywhere it is shown -- the legend, the palette, and
+`core/lulc.py` -- and counts it toward the disturbed-footprint proxy
+alongside bare ground, built area, and scrub, since excluding the brightest,
+most obviously mined ground from that metric was undercounting the largest
+sites.
+
+The honest limitation of this fix: distinguishing spoil from cloud reliably
+needs the Sentinel-2 scene-classification band, which this pipeline does not
+fetch. A heavily clouded scene can therefore inflate a site's class-9 share
+and, with it, its disturbed-footprint figure. This is a known limitation to
+disclose, not a bug to silently correct here.
+
 ## Scope: twelve sites, not a national portfolio
 
 Every value-at-risk figure this wall shows -- the headline total and every
