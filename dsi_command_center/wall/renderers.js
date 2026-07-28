@@ -130,6 +130,169 @@
     return figure;
   }
 
+  /* ---------- Use case 2: satellite / classification pair panels ----------
+   *
+   * The land-use scene used to put every kind (before/after/SAR/change) for
+   * every monitored site on the wall at once -- 9 sites x 4 kinds = 36
+   * postage-stamp tiles, illegible from 3-8 metres and with no legend
+   * anywhere explaining what the colour-blotched classification tile meant.
+   * pipeline/build_scenes.py._uc2_pairs replaces that with a handful of large
+   * panels (scene.pairs, capped at UC2_PAIR_COUNT -- see scene.coverage_note
+   * for the "top N of M" statement so the cut is visible, never silent):
+   * one satellite photo beside the model's land-cover classification of that
+   * same scene, a legend of only the classes actually present, and a
+   * plain-English caption. Before/SAR/change stay reachable per site via a
+   * row of small "also available" buttons rather than competing for wall
+   * space.
+   */
+
+  function legendEl(entries) {
+    var wrap = el('div', 'legend');
+    (entries || []).forEach(function (entry) {
+      var item = el('div', 'legend__item');
+      var swatch = el('span', 'legend__swatch');
+      swatch.style.background = entry.color;
+      item.appendChild(swatch);
+      item.appendChild(el('span', 'legend__name', entry.name));
+      wrap.appendChild(item);
+    });
+    return wrap;
+  }
+
+  function pairImageEl(tile, kicker) {
+    var figure = el('figure', 'pair-image');
+    figure.setAttribute('tabindex', '0');
+    figure.setAttribute('role', 'button');
+    figure.setAttribute('aria-label', kicker + ': ' + tile.label);
+
+    figure.appendChild(el('p', 'pair-image__kicker', kicker));
+
+    var frame = el('div', 'pair-image__frame');
+    var src = tileImgSrc(tile);
+    if (src) {
+      var img = el('img', 'pair-image__img');
+      img.src = src;
+      img.alt = tile.label;
+      img.loading = 'eager';
+      frame.appendChild(img);
+    } else {
+      var placeholder = el('div', 'tile__unavailable');
+      placeholder.appendChild(el('span', null, 'Imagery unavailable'));
+      frame.appendChild(placeholder);
+    }
+    figure.appendChild(frame);
+
+    function open() { window.wallApp.openLightbox(tile); }
+    figure.addEventListener('click', open);
+    figure.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); }
+    });
+
+    return figure;
+  }
+
+  // Short, plain-language buttons for the kinds a pair panel does not lead
+  // with -- the earlier photo, the radar scene, and the change overlay stay
+  // one click away (the lightbox) instead of vanishing from the wall.
+  var MORE_TILE_LABELS = {
+    optical_before: 'Before', sar: 'Radar', change: 'Change overlay'
+  };
+
+  function moreTilesEl(tiles) {
+    var wrap = el('div', 'pair-more');
+    wrap.appendChild(el('span', 'pair-more__label', 'Also available:'));
+    tiles.forEach(function (tile) {
+      var button = el('button', 'pair-more__btn',
+        MORE_TILE_LABELS[tile.kind] || tile.kind);
+      button.type = 'button';
+      button.addEventListener('click', function () { window.wallApp.openLightbox(tile); });
+      wrap.appendChild(button);
+    });
+    return wrap;
+  }
+
+  function pairEl(pair) {
+    var node = el('section', 'pair pair--' + pair.status);
+
+    var head = el('header', 'pair__head');
+    head.appendChild(el('span', 'pair__name', pair.name));
+    head.appendChild(statusDot(pair.status, pair.status_text));
+    node.appendChild(head);
+
+    var images = el('div', 'pair__images');
+    images.appendChild(pairImageEl(pair.satellite_tile, 'What the satellite saw'));
+    images.appendChild(pairImageEl(pair.classification_tile, 'What the model identified'));
+    node.appendChild(images);
+
+    if (pair.legend && pair.legend.length) {
+      node.appendChild(legendEl(pair.legend));
+    }
+
+    node.appendChild(el('p', 'pair__caption', pair.caption));
+
+    if (pair.more_tiles && pair.more_tiles.length) {
+      node.appendChild(moreTilesEl(pair.more_tiles));
+    }
+
+    return node;
+  }
+
+  /* Shared right rail (locator + watchlist + var footer) for every use-case
+     scene, including the land-use scene's paired-panel layout below. */
+  function railEl(scene, data, listLabel) {
+    var rail = el('aside', 'usecase-rail');
+
+    var locatorBox = el('div', 'locator-box');
+    locatorBox.appendChild(el('p', 'rail-label', 'Locator'));
+    locatorBox.appendChild(locatorSvg(scene.locator));
+    rail.appendChild(locatorBox);
+
+    var listBox = el('div', 'rail-list');
+    var rows = scene.corridors || scene.sites || scene.ports || [];
+    listBox.appendChild(el('p', 'rail-label', listLabel));
+
+    rows.slice(0, 6).forEach(function (row) {
+      var item = el('div', 'rail-list__row');
+      item.appendChild(el('span', 'rail-list__name', row.name));
+      item.appendChild(statusDot(row.status, row.status_text));
+      item.appendChild(el('span', 'rail-list__value', row.var_label || ''));
+      listBox.appendChild(item);
+    });
+    rail.appendChild(listBox);
+
+    rail.appendChild(varFooter(scene.var_label, data.disclaimer,
+      data.headline.scope_label));
+    return rail;
+  }
+
+  function landUseChange(scene, data) {
+    var root = el('div', 'scene scene--usecase scene--landuse');
+
+    var kpis = el('div', 'kpi-rail');
+    (scene.kpis || []).forEach(function (kpi) { kpis.appendChild(kpiEl(kpi)); });
+    root.appendChild(kpis);
+
+    if (scene.coverage_note) {
+      root.appendChild(el('p', 'coverage-note', scene.coverage_note));
+    }
+
+    var main = el('div', 'usecase-main');
+
+    var col = el('div', 'pairs-col');
+    if (scene.legend_note) {
+      col.appendChild(el('p', 'legend-note', scene.legend_note));
+    }
+    var grid = el('div', 'pairs-grid');
+    (scene.pairs || []).forEach(function (pair) { grid.appendChild(pairEl(pair)); });
+    col.appendChild(grid);
+    main.appendChild(col);
+
+    main.appendChild(railEl(scene, data, 'Sites for review'));
+
+    root.appendChild(main);
+    return root;
+  }
+
   function kpiEl(kpi) {
     var node = el('div', 'kpi kpi--' + kpi.status);
     node.appendChild(el('span', 'kpi__value', kpi.value));
@@ -168,31 +331,9 @@
     (scene.tiles || []).forEach(function (tile) { wall.appendChild(tileEl(tile)); });
     main.appendChild(wall);
 
-    var rail = el('aside', 'usecase-rail');
-
-    var locatorBox = el('div', 'locator-box');
-    locatorBox.appendChild(el('p', 'rail-label', 'Locator'));
-    locatorBox.appendChild(locatorSvg(scene.locator));
-    rail.appendChild(locatorBox);
-
-    var listBox = el('div', 'rail-list');
-    var rows = scene.corridors || scene.sites || scene.ports || [];
-    listBox.appendChild(el('p', 'rail-label',
-      scene.corridors ? 'Corridor watchlist'
-        : scene.ports ? 'Terminal status' : 'Sites for review'));
-
-    rows.slice(0, 6).forEach(function (row) {
-      var item = el('div', 'rail-list__row');
-      item.appendChild(el('span', 'rail-list__name', row.name));
-      item.appendChild(statusDot(row.status, row.status_text));
-      item.appendChild(el('span', 'rail-list__value', row.var_label || ''));
-      listBox.appendChild(item);
-    });
-    rail.appendChild(listBox);
-
-    rail.appendChild(varFooter(scene.var_label, data.disclaimer,
-      data.headline.scope_label));
-    main.appendChild(rail);
+    var listLabel = scene.corridors ? 'Corridor watchlist'
+      : scene.ports ? 'Terminal status' : 'Sites for review';
+    main.appendChild(railEl(scene, data, listLabel));
 
     root.appendChild(main);
     return root;
@@ -252,7 +393,7 @@
   }
 
   window.wallRenderers = {
-    overview: overview, useCase: useCase,
+    overview: overview, useCase: useCase, landUseChange: landUseChange,
     locatorSvg: locatorSvg, tileEl: tileEl, tileImgSrc: tileImgSrc
   };
 }());

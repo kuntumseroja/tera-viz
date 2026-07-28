@@ -100,6 +100,11 @@ def render_site_tiles(asset_id, arrays, tiles_dir):
     classified. Those kinds are omitted from the result, so the wall renders a
     labelled 'imagery unavailable' state rather than a broken image.
 
+    `arrays["lulc"]` is the classification to render as a colour-coded map
+    (the "classification" kind) -- callers pass the post-change map
+    (`lulc_t1`) so it depicts the same scene and moment as `optical_after`,
+    the tile the wall pairs it beside.
+
     Returned paths are relative to `tiles_dir`'s parent (e.g. "tiles/foo.png"),
     which is why `tiles_dir` is normalised before taking its basename: a
     trailing slash (or any other os.path oddity) would otherwise make
@@ -121,5 +126,7 @@ def render_site_tiles(asset_id, arrays, tiles_dir):
         emit("sar", sar_to_rgb(arrays["sar"]))
     if arrays.get("change_mask") is not None and arrays.get("s2_t1") is not None:
         emit("change", change_overlay(s2_to_rgb(arrays["s2_t1"]), arrays["change_mask"]))
+    if arrays.get("lulc") is not None:
+        emit("classification", lulc_to_rgb(arrays["lulc"]))
 
     return rendered

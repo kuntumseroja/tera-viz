@@ -50,6 +50,33 @@
         "analysis": {"type": "string", "minLength": 1}
       }
     },
+    "legend_entry": {
+      "type": "object",
+      "required": ["class_id", "name", "color"],
+      "additionalProperties": false,
+      "properties": {
+        "class_id": {"type": "integer", "minimum": 0},
+        "name": {"type": "string", "minLength": 1},
+        "color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}
+      }
+    },
+    "pair": {
+      "type": "object",
+      "required": ["site_id", "name", "status", "status_text", "caption",
+                   "satellite_tile", "classification_tile", "legend", "more_tiles"],
+      "additionalProperties": false,
+      "properties": {
+        "site_id": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "status": {"enum": ["high", "medium", "clear"]},
+        "status_text": {"type": "string", "minLength": 1},
+        "caption": {"type": "string", "minLength": 1},
+        "satellite_tile": {"$ref": "#/definitions/tile"},
+        "classification_tile": {"$ref": "#/definitions/tile"},
+        "legend": {"type": "array", "items": {"$ref": "#/definitions/legend_entry"}},
+        "more_tiles": {"type": "array", "items": {"$ref": "#/definitions/tile"}}
+      }
+    },
     "watchlist_row": {
       "type": "object",
       "required": ["name", "status", "status_text", "var_label"],
@@ -122,7 +149,10 @@
         "panels": {"type": "array", "items": {"$ref": "#/definitions/panel"}},
         "corridors": {"type": "array", "items": {"$ref": "#/definitions/watchlist_row"}},
         "sites": {"type": "array", "items": {"$ref": "#/definitions/watchlist_row"}},
-        "ports": {"type": "array", "items": {"$ref": "#/definitions/watchlist_row"}}
+        "ports": {"type": "array", "items": {"$ref": "#/definitions/watchlist_row"}},
+        "pairs": {"type": "array", "items": {"$ref": "#/definitions/pair"}},
+        "coverage_note": {"type": "string", "minLength": 1},
+        "legend_note": {"type": "string", "minLength": 1}
       }
     },
     "scenario_ref": {

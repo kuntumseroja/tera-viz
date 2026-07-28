@@ -10,8 +10,10 @@ import os
 
 import jsonschema
 
+from dsi_command_center.core.lulc import LULC_CLASSES
 from dsi_command_center.core.status import status_text
 from dsi_command_center.core.value_at_risk import DISCLAIMER, aggregate, format_range
+from dsi_command_center.pipeline.render_tiles import LULC_PALETTE
 
 SCHEMA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wall_schema.json")
 
@@ -60,13 +62,17 @@ def _tile_analysis(kind, metrics):
 
     Composed purely from `kind` and the real `metrics` already on the tile --
     never canned filler, never a number that isn't in `metrics`. This is the
-    single place the wording lives, so the four `kind` meanings and the
-    project's honesty rules only have to be gotten right once:
+    single place the wording lives, so the five `kind` meanings and the
+    project's honesty rules only have to be gotten right once. Wording is
+    plain-English on purpose -- this reaches an executive audience with no
+    remote-sensing background, so it says what happened in ordinary words,
+    then the number, rather than a jargon term like "disturbed-footprint
+    growth versus baseline":
 
     - TerraMind's land-cover scheme has no mining/smelter/stockpile class
-      (see core.lulc): bare ground, built area, and scrub are a
-      disturbed-footprint PROXY, so this never says "detected a mine",
-      only "disturbed ground".
+      (see core.lulc): bare ground, built area, and scrub are a disturbance
+      PROXY, so this never says "detected a mine", only "cleared or built-up
+      ground".
     - Port yard-change and access figures are AREA proxies, not vessel or
       truck counts -- kept consistent with `YARD_CHANGE_NOTE` /
       `QUEUE_NOTE` in usecases/uc3_port_bottleneck.py.
@@ -77,41 +83,49 @@ def _tile_analysis(kind, metrics):
       this says less rather than inventing one.
     """
     if kind == "optical_before":
-        return ("Baseline Sentinel-2 acquisition, the pre-change reference "
-                 "this site's growth and disturbance figures are measured against.")
+        return ("The earlier satellite photo of this site -- the starting "
+                 "point this site's other figures are compared against.")
 
     if kind == "sar":
-        return ("Sentinel-1 radar backscatter, not a photograph -- it sees "
-                 "through cloud cover that blocks the optical tiles.")
+        return ("A radar image of this site, not a regular photo -- radar "
+                 "can see through cloud cover that blocks the satellite photos.")
+
+    if kind == "classification":
+        return ("The model's land-cover map of this same scene, colour-coded "
+                 "by class -- see the legend for what each colour means.")
 
     if kind == "change":
         growth_pct = metrics.get("growth_pct")
         if growth_pct is not None:
-            return (f"Highlighted pixels are disturbed ground (bare, built, "
-                     f"or scrub) reclassified since baseline, {growth_pct}% "
-                     f"of the site's footprint -- not a mine or stockpile detection.")
-        return ("Highlighted pixels are disturbed ground reclassified since "
-                 "baseline -- not a mine or stockpile detection.")
+            return (f"The areas highlighted in red show ground cleared, built "
+                     f"on, or turned to scrub since the earlier photo -- about "
+                     f"{growth_pct}% of the site. This flags changed ground, "
+                     f"not a mine or stockpile.")
+        return ("The areas highlighted in red show ground cleared, built on, "
+                 "or turned to scrub since the earlier photo. This flags "
+                 "changed ground, not a mine or stockpile.")
 
     if kind == "optical_after":
         growth_pct = metrics.get("growth_pct")
         if growth_pct is not None:
             if growth_pct > 0:
-                return (f"Current acquisition shows {growth_pct}% "
-                         f"disturbed-footprint growth versus baseline.")
-            return "Current acquisition shows no measurable disturbed-footprint growth versus baseline."
+                return (f"Cleared, built-up, or bare ground at this site grew "
+                         f"by {growth_pct}%, compared with the earlier "
+                         f"satellite image.")
+            return ("Cleared, built-up, or bare ground at this site has not "
+                     "grown since the earlier satellite image.")
 
         yard_change_pct = metrics.get("yard_change_pct")
         if yard_change_pct is not None:
-            return (f"Current acquisition shows a {yard_change_pct}% "
-                     f"yard-footprint area change versus baseline, an area "
-                     f"proxy rather than a vessel or truck count.")
+            return (f"The port's yard footprint changed by {yard_change_pct}% "
+                     f"compared with the earlier image. This is an area "
+                     f"measurement, not a count of vessels or trucks.")
 
         commodity = metrics.get("commodity")
         if commodity:
-            return f"Current Sentinel-2 acquisition monitored for {commodity} corridor exposure at this asset."
+            return f"This site is monitored by satellite for {commodity} supply-corridor risk."
 
-        return "Current Sentinel-2 acquisition for this site."
+        return "The current satellite photo of this site."
 
     return "Imagery for this tile."
 
@@ -220,26 +234,131 @@ def _uc1_all_tiles(uc1_result, registry, tiles_by_site):
     return tiles
 
 
+def _uc2_site_metrics(site):
+    return {"review_priority": site["review_priority"],
+            "growth_pct": site["growth_pct"],
+            "excursion_pct": site["excursion_pct"],
+            "excursion_note": site["excursion_note"]}
+
+
+# Optical-after and classification lead the list -- together they are the
+# pair the uc2 wall display leads with (see _uc2_pairs and the overview's
+# panel 2, which both take the first two of this list), with before/SAR/change
+# following as tiles that stay reachable (schema and lightbox) without
+# competing for wall space.
+UC2_KIND_LABELS = (
+    ("optical_after", "optical after"),
+    ("classification", "land-cover classification"),
+    ("optical_before", "optical before"),
+    ("sar", "SAR"),
+    ("change", "changed areas"),
+)
+
+# Screen-space cap, not a data cap (same pattern as use case 1's 8-tile grid
+# cap): a paired panel -- header, two images, a legend, a caption, and a
+# "more imagery" row -- is a much taller unit than a single tile, and the
+# kpi rail above it already claims a large share of a 1920x1080 frame's
+# vertical budget. Three panels in a single row (wall/styles.css's
+# .pairs-grid) is the count that lets every panel take the *full* height
+# left over, the same "single row, no row-splitting" shape use case 1's
+# 8-tile grid already relies on for legibility -- a 2x2 arrangement of four
+# was tried first and rejected: splitting the same vertical budget into two
+# rows roughly halved each panel's height, which starved the images (the
+# entire point of the redesign) down to a sliver to make room for the
+# header/legend/caption/more-imagery text stacked above and below them. The
+# other sites are never dropped from the wall's informational surface:
+# uc2_result["sites"] (all of them) still back the locator pins, the "Sites
+# for review" watchlist rail, and the KPI count -- see _uc2_coverage_note,
+# which states the cap in the UI rather than truncating silently.
+UC2_PAIR_COUNT = 3
+
+LEGEND_PROXY_NOTE = (
+    "TerraMind classifies land cover only -- it has no category for mines, "
+    "stockpiles, or vessels. Bare ground, built area, and scrub (shown below "
+    "where present) stand in as a visual proxy for cleared or disturbed "
+    "ground, not a detection of mining activity."
+)
+
+
+def _uc2_coverage_note(shown, total):
+    if shown >= total:
+        return f"Showing all {total} monitored sites, worst first by review priority."
+    return (f"Showing the {shown} highest-priority sites of {total} "
+             f"monitored, ranked by review priority -- see the site list for "
+             f"the rest.")
+
+
+def _legend_entries(class_ids):
+    """Legend rows for a set of class ids, in TerraMind's own vocabulary.
+
+    Colour comes from render_tiles.LULC_PALETTE -- the same palette the
+    classification PNG was actually painted with, so the legend can never
+    show a colour the image itself does not use.
+    """
+    return [
+        {"class_id": class_id, "name": LULC_CLASSES[class_id],
+         "color": "#%02x%02x%02x" % LULC_PALETTE[class_id]}
+        for class_id in class_ids
+    ]
+
+
 def _uc2_tiles(uc2_result, tiles_by_site):
-    """Four kinds per site -- optical before, optical after, SAR, change."""
+    """Five kinds per site -- optical after, its classification, optical
+    before, SAR, and the change overlay (see UC2_KIND_LABELS)."""
     tiles = []
     for site in uc2_result["sites"]:
-        metrics = {"review_priority": site["review_priority"],
-                   "growth_pct": site["growth_pct"],
-                   "excursion_pct": site["excursion_pct"],
-                   "excursion_note": site["excursion_note"]}
-        for kind, label_suffix in (
-            ("optical_before", "optical before"),
-            ("optical_after", "optical after"),
-            ("sar", "SAR"),
-            ("change", "changed areas"),
-        ):
+        metrics = _uc2_site_metrics(site)
+        for kind, label_suffix in UC2_KIND_LABELS:
             tiles.append(_tile(
                 site["site_id"], f"{site['name']} - {label_suffix}",
                 site["status"], site["status_text"], tiles_by_site, kind,
                 f"{site['changed_ha']} ha changed", metrics,
             ))
     return tiles
+
+
+def _uc2_pairs(uc2_result, tiles_by_site, legend_by_site):
+    """The top `UC2_PAIR_COUNT` sites as satellite/classification pairs.
+
+    This -- not the full `_uc2_tiles` list -- is what the uc2 scene puts on
+    the wall: one panel per site, satellite photo beside the model's
+    land-cover classification of that same scene, sized to stay legible at
+    3-8 metres instead of the 36-tile grid this redesign replaces.
+    Before/SAR/change stay reachable per site via `more_tiles`, which omits
+    any kind this site has no image for rather than offering a dead thumbnail.
+    """
+    pairs = []
+    for site in uc2_result["sites"][:UC2_PAIR_COUNT]:
+        site_id = site["site_id"]
+        metrics = _uc2_site_metrics(site)
+
+        def make(kind, label_suffix):
+            return _tile(site_id, f"{site['name']} - {label_suffix}",
+                         site["status"], site["status_text"], tiles_by_site,
+                         kind, f"{site['changed_ha']} ha changed", metrics)
+
+        satellite_tile = make("optical_after", "optical after")
+        classification_tile = make("classification", "land-cover classification")
+        more_tiles = [
+            make(kind, label_suffix)
+            for kind, label_suffix in (("optical_before", "optical before"),
+                                       ("sar", "SAR"),
+                                       ("change", "changed areas"))
+            if tiles_by_site.get(site_id, {}).get(kind) is not None
+        ]
+
+        pairs.append({
+            "site_id": site_id,
+            "name": site["name"],
+            "status": site["status"],
+            "status_text": site["status_text"],
+            "caption": satellite_tile["analysis"],
+            "satellite_tile": satellite_tile,
+            "classification_tile": classification_tile,
+            "legend": _legend_entries(legend_by_site.get(site_id, [])),
+            "more_tiles": more_tiles,
+        })
+    return pairs
 
 
 def _uc3_tiles(uc3_result, tiles_by_site):
@@ -289,7 +408,8 @@ def _overview_scene(uc1_result, uc2_result, uc3_result, uc1_tiles, uc2_tiles,
     }
 
 
-def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site):
+def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site,
+                     legend_by_site=None):
     """The four scenes and their combined headline for one scenario state.
 
     Called once for the baseline and once per scenario variant. Use cases 1
@@ -301,11 +421,20 @@ def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site)
     Use case 1's tile *grid* is capped at eight (screen space, not data): the
     full, uncapped list still backs the locator pins and the registry-wide
     KPI counts, so no site silently disappears from the wall's informational
-    surface even when it drops out of the visual grid.
+    surface even when it drops out of the visual grid. Use case 2's paired
+    panels (see UC2_PAIR_COUNT) follow the same pattern.
+
+    `legend_by_site` maps a site id to the list of land-cover class ids
+    actually present in its classification (core.lulc.classes_present) --
+    optional and defaulted to `{}` so callers that never populate a uc2 pair's
+    legend (e.g. existing tests) do not have to thread a new required
+    argument through every call site.
     """
+    legend_by_site = legend_by_site or {}
     uc1_all_tiles = _uc1_all_tiles(uc1_result, registry, tiles_by_site)
     uc1_tiles = uc1_all_tiles[:8]
     uc2_tiles = _uc2_tiles(uc2_result, tiles_by_site)
+    uc2_pairs = _uc2_pairs(uc2_result, tiles_by_site, legend_by_site)
     uc3_tiles = _uc3_tiles(uc3_result, tiles_by_site)
 
     uc1_locator = _locator(_asset_locator_points(uc1_all_tiles, registry))
@@ -363,6 +492,9 @@ def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site)
             "var_usd": uc2_result["var_usd"],
             "var_label": uc2_result["var_label"],
             "locator": uc2_locator,
+            "pairs": uc2_pairs,
+            "coverage_note": _uc2_coverage_note(len(uc2_pairs), len(uc2_result["sites"])),
+            "legend_note": LEGEND_PROXY_NOTE,
         },
         {
             "id": "uc3_port_bottleneck",

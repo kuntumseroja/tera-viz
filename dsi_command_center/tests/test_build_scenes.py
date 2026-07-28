@@ -70,19 +70,25 @@ TILES = {
     "mine_a": {"optical_before": "tiles/mine_a_optical_before.png",
                "optical_after": "tiles/mine_a_optical_after.png",
                "sar": "tiles/mine_a_sar.png",
-               "change": "tiles/mine_a_change.png"},
+               "change": "tiles/mine_a_change.png",
+               "classification": "tiles/mine_a_classification.png"},
     "port_a": {"optical_after": "tiles/port_a_optical_after.png"},
 }
 
-
-def _scene_set(registry, tiles_by_site=TILES, uc1_result=UC1):
-    return build_scenes.build_scene_set(registry, uc1_result, UC2, UC3, tiles_by_site)
+LEGEND_BY_SITE = {"mine_a": [1, 7, 8]}  # Water, Built Area, Bare Ground
 
 
-def _build(tiles_by_site=TILES, variants=()):
+def _scene_set(registry, tiles_by_site=TILES, uc1_result=UC1,
+               legend_by_site=LEGEND_BY_SITE):
+    return build_scenes.build_scene_set(
+        registry, uc1_result, UC2, UC3, tiles_by_site,
+        legend_by_site=legend_by_site)
+
+
+def _build(tiles_by_site=TILES, variants=(), legend_by_site=LEGEND_BY_SITE):
     registry = _registry()
     return build_scenes.build(
-        registry, _scene_set(registry, tiles_by_site),
+        registry, _scene_set(registry, tiles_by_site, legend_by_site=legend_by_site),
         BUILT_AT, variants=variants)
 
 
@@ -329,14 +335,16 @@ def test_every_tile_carries_a_non_empty_analysis():
             assert tile["analysis"].strip()
 
 
-def test_uc2_analysis_differs_across_the_four_kinds_for_the_same_site():
-    """One site's four tiles (before/after/SAR/change) show different
-    imagery for different reasons, so their captions must not be identical."""
+def test_uc2_analysis_differs_across_the_five_kinds_for_the_same_site():
+    """One site's five tiles (before/after/classification/SAR/change) show
+    different imagery for different reasons, so their captions must not be
+    identical."""
     uc2_scene = _build()["scenes"][2]
     by_kind = {t["kind"]: t["analysis"] for t in uc2_scene["tiles"]
                if t["site_id"] == "mine_a"}
-    assert set(by_kind) == {"optical_before", "optical_after", "sar", "change"}
-    assert len(set(by_kind.values())) == 4
+    assert set(by_kind) == {"optical_before", "optical_after", "sar",
+                            "change", "classification"}
+    assert len(set(by_kind.values())) == 5
 
 
 def test_analysis_never_claims_a_mine_or_stockpile_was_detected():
@@ -381,5 +389,150 @@ def test_validate_rejects_a_tile_missing_analysis():
 def test_validate_rejects_a_tile_with_an_empty_analysis_string():
     payload = _build()
     payload["scenes"][1]["tiles"][0]["analysis"] = ""
+    with pytest.raises(jsonschema.ValidationError):
+        build_scenes.validate(payload)
+
+
+# ---------- Use case 2 satellite/classification pairs ----------
+
+def _many_uc2_sites(n):
+    """`n` sites, already worst-first by review_priority -- build_scene_set
+    does not re-sort uc2_result["sites"], it trusts the order uc2.score()
+    (or, here, the test) hands it."""
+    sites = [
+        {"site_id": f"site_{i}", "name": f"Site {i}", "commodity": "coal",
+         "changed_ha": 10.0 + i, "growth_pct": 50.0 - i, "excursion_pct": 0.0,
+         "excursion_note": "Boundary excursion caveat.", "stress_pct": 0.0,
+         "review_priority": 90.0 - i, "status": "high", "status_text": "High exposure",
+         "var_usd": [1e8, 2e8], "var_label": "USD 0.1-0.2B"}
+        for i in range(n)
+    ]
+    return {"sites": sites, "total_changed_ha": sum(s["changed_ha"] for s in sites),
+            "sites_for_review": n, "var_usd": [1e8, 2e8], "var_label": "USD 0.1-0.2B"}
+
+
+def _many_uc2_registry(n):
+    assets = {f"site_{i}": _asset(f"site_{i}", lon=100.0 + i * 0.1) for i in range(n)}
+    assets["mine_a"] = _asset("mine_a")
+    assets["port_a"] = _asset("port_a", asset_type="port")
+    return Registry(assets=assets, corridors={}, hazards=[], scenarios={},
+                     economics=ECONOMICS, hash="manyuc2")
+
+
+def test_uc2_pairs_are_capped_but_every_site_still_reaches_the_locator_and_watchlist():
+    """The pair grid is a screen-space cap (UC2_PAIR_COUNT), not a data cap --
+    the same pattern use case 1's 8-tile grid uses. Every site must still
+    surface through the locator and the site watchlist even when it drops out
+    of the paired-panel grid."""
+    n = 6
+    registry = _many_uc2_registry(n)
+    uc2_result = _many_uc2_sites(n)
+    tiles_by_site = {
+        f"site_{i}": {"optical_after": f"tiles/site_{i}_optical_after.png",
+                      "classification": f"tiles/site_{i}_classification.png"}
+        for i in range(n)
+    }
+
+    scene_set = build_scenes.build_scene_set(registry, UC1, uc2_result, UC3, tiles_by_site)
+    uc2_scene = scene_set["scenes"][2]
+
+    assert len(uc2_scene["pairs"]) == build_scenes.UC2_PAIR_COUNT
+    assert build_scenes.UC2_PAIR_COUNT < n
+    assert len(uc2_scene["sites"]) == n
+    assert len(uc2_scene["locator"]["points"]) == n
+    # The pairs shown must be the worst-first prefix, not an arbitrary subset.
+    assert [p["site_id"] for p in uc2_scene["pairs"]] == \
+        [f"site_{i}" for i in range(build_scenes.UC2_PAIR_COUNT)]
+
+
+def test_uc2_coverage_note_states_the_cap_rather_than_truncating_silently():
+    n = 6
+    registry = _many_uc2_registry(n)
+    uc2_result = _many_uc2_sites(n)
+    tiles_by_site = {f"site_{i}": {"optical_after": "x", "classification": "y"}
+                     for i in range(n)}
+
+    scene_set = build_scenes.build_scene_set(registry, UC1, uc2_result, UC3, tiles_by_site)
+    note = scene_set["scenes"][2]["coverage_note"]
+
+    assert str(build_scenes.UC2_PAIR_COUNT) in note
+    assert str(n) in note
+
+
+def test_uc2_coverage_note_says_all_sites_shown_when_the_count_is_not_exceeded():
+    payload = _build()
+    note = payload["scenes"][2]["coverage_note"]
+    assert "all 1" in note
+    assert "highest-priority" not in note
+
+
+def test_uc2_pair_legend_lists_only_the_classes_present_at_that_site():
+    """LEGEND_BY_SITE says mine_a's classification contains water (1), built
+    area (7), and bare ground (8) -- not all ten TerraMind classes."""
+    payload = _build()
+    pair = payload["scenes"][2]["pairs"][0]
+
+    assert {entry["class_id"] for entry in pair["legend"]} == {1, 7, 8}
+    names = {entry["name"] for entry in pair["legend"]}
+    assert names == {"Water", "Built Area", "Bare Ground"}
+    for entry in pair["legend"]:
+        assert entry["color"].startswith("#")
+        assert len(entry["color"]) == 7
+
+
+def test_uc2_legend_note_states_the_land_cover_versus_mining_caveat():
+    """The client's ask: 'the legend must not let someone read the model
+    found a mine' -- so the note stating the disturbance-proxy substitution
+    must ship alongside the legend it explains."""
+    payload = _build()
+    note = payload["scenes"][2]["legend_note"]
+    assert "mine" in note.lower()
+    assert "land cover" in note.lower()
+
+
+def test_uc2_pair_caption_states_the_change_in_plain_language_with_the_number():
+    payload = _build()
+    pair = payload["scenes"][2]["pairs"][0]
+    # UC2 fixture's mine_a has growth_pct == 22.0.
+    assert "22.0%" in pair["caption"]
+    assert "disturbed-footprint" not in pair["caption"]
+    assert pair["caption"] == pair["satellite_tile"]["analysis"]
+
+
+def test_uc2_pair_more_tiles_carries_before_sar_and_change_but_not_the_pair_kinds():
+    payload = _build()
+    pair = payload["scenes"][2]["pairs"][0]
+    kinds = {t["kind"] for t in pair["more_tiles"]}
+    assert kinds == {"optical_before", "sar", "change"}
+
+
+def test_uc2_pair_more_tiles_omits_a_kind_with_no_image_for_that_site():
+    registry = _registry()
+    tiles_by_site = dict(TILES)
+    tiles_by_site["mine_a"] = {k: v for k, v in TILES["mine_a"].items() if k != "sar"}
+
+    scene_set = build_scenes.build_scene_set(
+        registry, UC1, UC2, UC3, tiles_by_site, legend_by_site=LEGEND_BY_SITE)
+    pair = scene_set["scenes"][2]["pairs"][0]
+
+    kinds = {t["kind"] for t in pair["more_tiles"]}
+    assert kinds == {"optical_before", "change"}
+    assert "sar" not in kinds
+
+
+def test_uc2_pairs_validate_against_the_schema():
+    build_scenes.validate(_build())
+
+
+def test_validate_rejects_a_pair_missing_its_legend():
+    payload = _build()
+    del payload["scenes"][2]["pairs"][0]["legend"]
+    with pytest.raises(jsonschema.ValidationError):
+        build_scenes.validate(payload)
+
+
+def test_validate_rejects_a_legend_entry_with_a_malformed_color():
+    payload = _build()
+    payload["scenes"][2]["pairs"][0]["legend"][0]["color"] = "not-a-hex-color"
     with pytest.raises(jsonschema.ValidationError):
         build_scenes.validate(payload)

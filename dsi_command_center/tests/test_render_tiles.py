@@ -121,6 +121,34 @@ def test_render_site_tiles_writes_all_four_kinds(tmp_path):
         assert os.path.exists(tmp_path / relative)
 
 
+def test_render_site_tiles_writes_a_classification_tile_when_lulc_is_present(tmp_path):
+    """The wall's satellite/classification pair (build_scenes._uc2_pairs)
+    needs a fifth kind alongside the original four: the model's own
+    land-cover map of the same scene, painted with lulc_to_rgb."""
+    tiles_dir = tmp_path / "tiles"
+    arrays = {
+        "s2_t0": np.random.rand(12, SIZE, SIZE).astype(np.float32) * 3000,
+        "s2_t1": np.random.rand(12, SIZE, SIZE).astype(np.float32) * 3000,
+        "sar": np.random.rand(2, SIZE, SIZE).astype(np.float32),
+        "change_mask": np.zeros((SIZE, SIZE), dtype=bool),
+        "lulc": np.random.randint(0, 10, size=(SIZE, SIZE)),
+    }
+    result = render_site_tiles("kideco_paser", arrays, str(tiles_dir))
+
+    assert set(result) == {"optical_before", "optical_after", "sar", "change",
+                           "classification"}
+    assert os.path.exists(tmp_path / result["classification"])
+
+
+def test_render_site_tiles_omits_classification_when_lulc_is_absent(tmp_path):
+    arrays = {
+        "s2_t0": np.random.rand(12, SIZE, SIZE).astype(np.float32) * 3000,
+        "s2_t1": None, "sar": None, "change_mask": None,
+    }
+    result = render_site_tiles("site_e", arrays, str(tmp_path / "tiles"))
+    assert "classification" not in result
+
+
 def test_render_site_tiles_omits_kinds_whose_source_is_missing(tmp_path):
     """A site with no SAR scene gets no SAR tile, not a broken image path."""
     arrays = {

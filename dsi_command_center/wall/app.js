@@ -119,8 +119,8 @@
     // throw here should cost the scene body, not the header, ticker, and
     // filmstrip that a presenter or wall viewer relies on to stay oriented.
     try {
-      var rendered = scene.id === 'overview'
-        ? renderers.overview(scene, data)
+      var rendered = scene.id === 'overview' ? renderers.overview(scene, data)
+        : scene.id === 'uc2_landuse_change' ? renderers.landUseChange(scene, data)
         : renderers.useCase(scene, data);
       body.appendChild(rendered);
 

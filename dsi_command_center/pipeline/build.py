@@ -15,6 +15,7 @@ import sys
 
 import numpy as np
 
+from dsi_command_center.core import lulc
 from dsi_command_center.core.corridor_graph import (
     active_hazards, coastal_susceptibility_score,
 )
@@ -96,6 +97,10 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
     eo_signals_by_asset = {}
     uc2_entries = []
     port_lulc_by_asset = {}
+    # Which land-cover classes are actually present in each site's current
+    # (t1) classification -- feeds the wall's legend, which shows only the
+    # classes a scene actually contains (dsi_command_center/core/lulc.classes_present).
+    legend_by_site = {}
 
     for asset in registry.assets.values():
         if synthetic:
@@ -110,6 +115,7 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
             metrics = site_change_metrics(lulc_t0, lulc_t1, BOUNDARY_MASK)
             change_mask = metrics["new_disturbance_mask"]
             eo_signals_by_asset[asset.id] = eo_signal_for_site(lulc_t1)
+            legend_by_site[asset.id] = lulc.classes_present(lulc_t1)
 
             if asset.asset_type == "port":
                 # Deferred to uc3_result_for below: coastal_susceptibility
@@ -122,7 +128,8 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
         tiles_by_site[asset.id] = render_tiles.render_site_tiles(
             asset.id,
             {"s2_t0": arrays.get("s2_t0"), "s2_t1": arrays.get("s2_t1"),
-             "sar": arrays.get("sar"), "change_mask": change_mask},
+             "sar": arrays.get("sar"), "change_mask": change_mask,
+             "lulc": lulc_t1},
             tiles_dir)
 
     # A corridor inherits the strongest observed signal among its assets.
@@ -155,7 +162,8 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
     def scene_set_for(scenario_ids):
         return build_scenes.build_scene_set(
             registry, uc1.score(registry, eo_signals, scenario_ids),
-            uc2_result, uc3_result_for(scenario_ids), tiles_by_site)
+            uc2_result, uc3_result_for(scenario_ids), tiles_by_site,
+            legend_by_site=legend_by_site)
 
     # Every scenario ships in the payload so the wall can switch between them
     # instantly. Use cases 1 and 3 both read the hazard layer and are rescored
