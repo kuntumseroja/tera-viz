@@ -55,3 +55,32 @@ def classes_present(lulc):
     if len(ids) > 1 and 0 in ids:
         ids.remove(0)
     return ids
+
+
+def class_shares(lulc):
+    """Each present class's share of the scene, keyed by class id.
+
+    Feeds the wall's legend percentages (see
+    dsi_command_center/pipeline/build_scenes.py._legend_entries): a viewer
+    should be able to read, per class, how much of the classified ground it
+    covers -- not just that the class is present.
+
+    The denominator is pixels in `classes_present(lulc)` only -- exactly the
+    classes the legend itself lists, with the same 0 ("No Data") treatment:
+    dropped from both the legend and this denominator whenever a real class
+    is also present, so an unclassified pixel never dilutes every real
+    class's share. The returned fractions therefore always sum to 1.0 (up to
+    floating-point rounding) over the classes actually listed -- a viewer
+    summing the legend's percentages sees the whole scene, not a fraction of
+    it padded out by pixels the model never classified at all.
+    """
+    arr = np.asarray(lulc)
+    ids = classes_present(arr)
+    if not ids:
+        return {}
+    values, counts = np.unique(arr, return_counts=True)
+    counts_by_id = {int(v): int(c) for v, c in zip(values, counts)}
+    total = sum(counts_by_id.get(class_id, 0) for class_id in ids)
+    if total == 0:
+        return {class_id: 0.0 for class_id in ids}
+    return {class_id: counts_by_id.get(class_id, 0) / total for class_id in ids}

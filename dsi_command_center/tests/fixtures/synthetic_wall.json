@@ -318,7 +318,7 @@
      "subtitle": "Environmental footprint and operational change monitoring",
      "tiles": [
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_optical_after.png",
        "kind": "optical_after",
@@ -442,7 +442,7 @@
      "status_text": "High exposure"
     },
     {
-     "analysis": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+     "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
      "headline_metric": "24.6 ha changed",
      "img": "tiles/kotawaringin_optical_after.png",
      "kind": "optical_after",
@@ -953,13 +953,45 @@
    },
    "pairs": [
     {
-     "caption": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+     "caption": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
      "classification_tile": {
       "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
       "headline_metric": "24.6 ha changed",
       "img": "tiles/kotawaringin_classification.png",
       "kind": "classification",
       "label": "Kotawaringin Estate - land-cover classification",
+      "legend": [
+       {
+        "class_id": 1,
+        "color": "#4589ff",
+        "name": "Water",
+        "share_label": "16%"
+       },
+       {
+        "class_id": 2,
+        "color": "#24a148",
+        "name": "Trees",
+        "share_label": "53%"
+       },
+       {
+        "class_id": 4,
+        "color": "#007d79",
+        "name": "Flooded Vegetation",
+        "share_label": "14%"
+       },
+       {
+        "class_id": 5,
+        "color": "#f1c21b",
+        "name": "Crops",
+        "share_label": "10%"
+       },
+       {
+        "class_id": 9,
+        "color": "#c1440e",
+        "name": "Bright bare surface (spoil, rock, or cloud)",
+        "share_label": "8%"
+       }
+      ],
       "metrics": {
        "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
        "excursion_pct": 0.0,
@@ -974,27 +1006,32 @@
       {
        "class_id": 1,
        "color": "#4589ff",
-       "name": "Water"
+       "name": "Water",
+       "share_label": "16%"
       },
       {
        "class_id": 2,
        "color": "#24a148",
-       "name": "Trees"
+       "name": "Trees",
+       "share_label": "53%"
       },
       {
        "class_id": 4,
        "color": "#007d79",
-       "name": "Flooded Vegetation"
+       "name": "Flooded Vegetation",
+       "share_label": "14%"
       },
       {
        "class_id": 5,
        "color": "#f1c21b",
-       "name": "Crops"
+       "name": "Crops",
+       "share_label": "10%"
       },
       {
        "class_id": 9,
        "color": "#c1440e",
-       "name": "Bright bare surface (spoil, rock, or cloud)"
+       "name": "Bright bare surface (spoil, rock, or cloud)",
+       "share_label": "8%"
       }
      ],
      "more_tiles": [
@@ -1049,7 +1086,7 @@
      ],
      "name": "Kotawaringin Estate",
      "satellite_tile": {
-      "analysis": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+      "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
       "headline_metric": "24.6 ha changed",
       "img": "tiles/kotawaringin_optical_after.png",
       "kind": "optical_after",
@@ -1069,13 +1106,45 @@
      "status_text": "High exposure"
     },
     {
-     "caption": "Cleared, built-up, or bare ground at this site grew by 184.0%, compared with the earlier satellite image.",
+     "caption": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
      "classification_tile": {
       "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
       "headline_metric": "34.0 ha changed",
       "img": "tiles/imip_morowali_classification.png",
       "kind": "classification",
       "label": "IMIP Morowali - land-cover classification",
+      "legend": [
+       {
+        "class_id": 1,
+        "color": "#4589ff",
+        "name": "Water",
+        "share_label": "16%"
+       },
+       {
+        "class_id": 2,
+        "color": "#24a148",
+        "name": "Trees",
+        "share_label": "55%"
+       },
+       {
+        "class_id": 4,
+        "color": "#007d79",
+        "name": "Flooded Vegetation",
+        "share_label": "9%"
+       },
+       {
+        "class_id": 5,
+        "color": "#f1c21b",
+        "name": "Crops",
+        "share_label": "10%"
+       },
+       {
+        "class_id": 9,
+        "color": "#c1440e",
+        "name": "Bright bare surface (spoil, rock, or cloud)",
+        "share_label": "10%"
+       }
+      ],
       "metrics": {
        "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
        "excursion_pct": 0.0,
@@ -1090,27 +1159,32 @@
       {
        "class_id": 1,
        "color": "#4589ff",
-       "name": "Water"
+       "name": "Water",
+       "share_label": "16%"
       },
       {
        "class_id": 2,
        "color": "#24a148",
-       "name": "Trees"
+       "name": "Trees",
+       "share_label": "55%"
       },
       {
        "class_id": 4,
        "color": "#007d79",
-       "name": "Flooded Vegetation"
+       "name": "Flooded Vegetation",
+       "share_label": "9%"
       },
       {
        "class_id": 5,
        "color": "#f1c21b",
-       "name": "Crops"
+       "name": "Crops",
+       "share_label": "10%"
       },
       {
        "class_id": 9,
        "color": "#c1440e",
-       "name": "Bright bare surface (spoil, rock, or cloud)"
+       "name": "Bright bare surface (spoil, rock, or cloud)",
+       "share_label": "10%"
       }
      ],
      "more_tiles": [
@@ -1165,7 +1239,7 @@
      ],
      "name": "IMIP Morowali",
      "satellite_tile": {
-      "analysis": "Cleared, built-up, or bare ground at this site grew by 184.0%, compared with the earlier satellite image.",
+      "analysis": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
       "headline_metric": "34.0 ha changed",
       "img": "tiles/imip_morowali_optical_after.png",
       "kind": "optical_after",
@@ -1185,13 +1259,39 @@
      "status_text": "High exposure"
     },
     {
-     "caption": "Cleared, built-up, or bare ground at this site grew by 170.8%, compared with the earlier satellite image.",
+     "caption": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
      "classification_tile": {
       "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
       "headline_metric": "35.3 ha changed",
       "img": "tiles/pelalawan_classification.png",
       "kind": "classification",
       "label": "Pelalawan Estate and Mill - land-cover classification",
+      "legend": [
+       {
+        "class_id": 1,
+        "color": "#4589ff",
+        "name": "Water",
+        "share_label": "16%"
+       },
+       {
+        "class_id": 2,
+        "color": "#24a148",
+        "name": "Trees",
+        "share_label": "63%"
+       },
+       {
+        "class_id": 5,
+        "color": "#f1c21b",
+        "name": "Crops",
+        "share_label": "11%"
+       },
+       {
+        "class_id": 9,
+        "color": "#c1440e",
+        "name": "Bright bare surface (spoil, rock, or cloud)",
+        "share_label": "11%"
+       }
+      ],
       "metrics": {
        "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
        "excursion_pct": 0.0,
@@ -1206,22 +1306,26 @@
       {
        "class_id": 1,
        "color": "#4589ff",
-       "name": "Water"
+       "name": "Water",
+       "share_label": "16%"
       },
       {
        "class_id": 2,
        "color": "#24a148",
-       "name": "Trees"
+       "name": "Trees",
+       "share_label": "63%"
       },
       {
        "class_id": 5,
        "color": "#f1c21b",
-       "name": "Crops"
+       "name": "Crops",
+       "share_label": "11%"
       },
       {
        "class_id": 9,
        "color": "#c1440e",
-       "name": "Bright bare surface (spoil, rock, or cloud)"
+       "name": "Bright bare surface (spoil, rock, or cloud)",
+       "share_label": "11%"
       }
      ],
      "more_tiles": [
@@ -1276,7 +1380,7 @@
      ],
      "name": "Pelalawan Estate and Mill",
      "satellite_tile": {
-      "analysis": "Cleared, built-up, or bare ground at this site grew by 170.8%, compared with the earlier satellite image.",
+      "analysis": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
       "headline_metric": "35.3 ha changed",
       "img": "tiles/pelalawan_optical_after.png",
       "kind": "optical_after",
@@ -1296,13 +1400,39 @@
      "status_text": "High exposure"
     },
     {
-     "caption": "Cleared, built-up, or bare ground at this site grew by 100.1%, compared with the earlier satellite image.",
+     "caption": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
      "classification_tile": {
       "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
       "headline_metric": "31.8 ha changed",
       "img": "tiles/konawe_smelter_classification.png",
       "kind": "classification",
       "label": "Konawe Smelter - land-cover classification",
+      "legend": [
+       {
+        "class_id": 1,
+        "color": "#4589ff",
+        "name": "Water",
+        "share_label": "16%"
+       },
+       {
+        "class_id": 2,
+        "color": "#24a148",
+        "name": "Trees",
+        "share_label": "61%"
+       },
+       {
+        "class_id": 5,
+        "color": "#f1c21b",
+        "name": "Crops",
+        "share_label": "11%"
+       },
+       {
+        "class_id": 9,
+        "color": "#c1440e",
+        "name": "Bright bare surface (spoil, rock, or cloud)",
+        "share_label": "13%"
+       }
+      ],
       "metrics": {
        "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
        "excursion_pct": 0.0,
@@ -1317,22 +1447,26 @@
       {
        "class_id": 1,
        "color": "#4589ff",
-       "name": "Water"
+       "name": "Water",
+       "share_label": "16%"
       },
       {
        "class_id": 2,
        "color": "#24a148",
-       "name": "Trees"
+       "name": "Trees",
+       "share_label": "61%"
       },
       {
        "class_id": 5,
        "color": "#f1c21b",
-       "name": "Crops"
+       "name": "Crops",
+       "share_label": "11%"
       },
       {
        "class_id": 9,
        "color": "#c1440e",
-       "name": "Bright bare surface (spoil, rock, or cloud)"
+       "name": "Bright bare surface (spoil, rock, or cloud)",
+       "share_label": "13%"
       }
      ],
      "more_tiles": [
@@ -1387,7 +1521,7 @@
      ],
      "name": "Konawe Smelter",
      "satellite_tile": {
-      "analysis": "Cleared, built-up, or bare ground at this site grew by 100.1%, compared with the earlier satellite image.",
+      "analysis": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
       "headline_metric": "31.8 ha changed",
       "img": "tiles/konawe_smelter_optical_after.png",
       "kind": "optical_after",
@@ -1407,13 +1541,39 @@
      "status_text": "High exposure"
     },
     {
-     "caption": "Cleared, built-up, or bare ground at this site grew by 104.4%, compared with the earlier satellite image.",
+     "caption": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
      "classification_tile": {
       "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
       "headline_metric": "30.4 ha changed",
       "img": "tiles/adaro_tabalong_classification.png",
       "kind": "classification",
       "label": "Adaro - Tabalong - land-cover classification",
+      "legend": [
+       {
+        "class_id": 1,
+        "color": "#4589ff",
+        "name": "Water",
+        "share_label": "16%"
+       },
+       {
+        "class_id": 2,
+        "color": "#24a148",
+        "name": "Trees",
+        "share_label": "62%"
+       },
+       {
+        "class_id": 5,
+        "color": "#f1c21b",
+        "name": "Crops",
+        "share_label": "11%"
+       },
+       {
+        "class_id": 9,
+        "color": "#c1440e",
+        "name": "Bright bare surface (spoil, rock, or cloud)",
+        "share_label": "12%"
+       }
+      ],
       "metrics": {
        "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
        "excursion_pct": 0.0,
@@ -1428,22 +1588,26 @@
       {
        "class_id": 1,
        "color": "#4589ff",
-       "name": "Water"
+       "name": "Water",
+       "share_label": "16%"
       },
       {
        "class_id": 2,
        "color": "#24a148",
-       "name": "Trees"
+       "name": "Trees",
+       "share_label": "62%"
       },
       {
        "class_id": 5,
        "color": "#f1c21b",
-       "name": "Crops"
+       "name": "Crops",
+       "share_label": "11%"
       },
       {
        "class_id": 9,
        "color": "#c1440e",
-       "name": "Bright bare surface (spoil, rock, or cloud)"
+       "name": "Bright bare surface (spoil, rock, or cloud)",
+       "share_label": "12%"
       }
      ],
      "more_tiles": [
@@ -1498,7 +1662,7 @@
      ],
      "name": "Adaro - Tabalong",
      "satellite_tile": {
-      "analysis": "Cleared, built-up, or bare ground at this site grew by 104.4%, compared with the earlier satellite image.",
+      "analysis": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
       "headline_metric": "30.4 ha changed",
       "img": "tiles/adaro_tabalong_optical_after.png",
       "kind": "optical_after",
@@ -1518,13 +1682,39 @@
      "status_text": "High exposure"
     },
     {
-     "caption": "Cleared, built-up, or bare ground at this site grew by 109.4%, compared with the earlier satellite image.",
+     "caption": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
      "classification_tile": {
       "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
       "headline_metric": "33.3 ha changed",
       "img": "tiles/bukit_asam_classification.png",
       "kind": "classification",
       "label": "Bukit Asam - Muara Enim - land-cover classification",
+      "legend": [
+       {
+        "class_id": 1,
+        "color": "#4589ff",
+        "name": "Water",
+        "share_label": "16%"
+       },
+       {
+        "class_id": 2,
+        "color": "#24a148",
+        "name": "Trees",
+        "share_label": "61%"
+       },
+       {
+        "class_id": 5,
+        "color": "#f1c21b",
+        "name": "Crops",
+        "share_label": "10%"
+       },
+       {
+        "class_id": 9,
+        "color": "#c1440e",
+        "name": "Bright bare surface (spoil, rock, or cloud)",
+        "share_label": "13%"
+       }
+      ],
       "metrics": {
        "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
        "excursion_pct": 0.0,
@@ -1539,22 +1729,26 @@
       {
        "class_id": 1,
        "color": "#4589ff",
-       "name": "Water"
+       "name": "Water",
+       "share_label": "16%"
       },
       {
        "class_id": 2,
        "color": "#24a148",
-       "name": "Trees"
+       "name": "Trees",
+       "share_label": "61%"
       },
       {
        "class_id": 5,
        "color": "#f1c21b",
-       "name": "Crops"
+       "name": "Crops",
+       "share_label": "10%"
       },
       {
        "class_id": 9,
        "color": "#c1440e",
-       "name": "Bright bare surface (spoil, rock, or cloud)"
+       "name": "Bright bare surface (spoil, rock, or cloud)",
+       "share_label": "13%"
       }
      ],
      "more_tiles": [
@@ -1609,7 +1803,7 @@
      ],
      "name": "Bukit Asam - Muara Enim",
      "satellite_tile": {
-      "analysis": "Cleared, built-up, or bare ground at this site grew by 109.4%, compared with the earlier satellite image.",
+      "analysis": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
       "headline_metric": "33.3 ha changed",
       "img": "tiles/bukit_asam_optical_after.png",
       "kind": "optical_after",
@@ -1629,13 +1823,45 @@
      "status_text": "High exposure"
     },
     {
-     "caption": "Cleared, built-up, or bare ground at this site grew by 96.1%, compared with the earlier satellite image.",
+     "caption": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
      "classification_tile": {
       "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
       "headline_metric": "16.2 ha changed",
       "img": "tiles/kideco_paser_classification.png",
       "kind": "classification",
       "label": "Kideco - Paser - land-cover classification",
+      "legend": [
+       {
+        "class_id": 1,
+        "color": "#4589ff",
+        "name": "Water",
+        "share_label": "16%"
+       },
+       {
+        "class_id": 2,
+        "color": "#24a148",
+        "name": "Trees",
+        "share_label": "57%"
+       },
+       {
+        "class_id": 4,
+        "color": "#007d79",
+        "name": "Flooded Vegetation",
+        "share_label": "10%"
+       },
+       {
+        "class_id": 5,
+        "color": "#f1c21b",
+        "name": "Crops",
+        "share_label": "10%"
+       },
+       {
+        "class_id": 9,
+        "color": "#c1440e",
+        "name": "Bright bare surface (spoil, rock, or cloud)",
+        "share_label": "7%"
+       }
+      ],
       "metrics": {
        "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
        "excursion_pct": 0.0,
@@ -1650,27 +1876,32 @@
       {
        "class_id": 1,
        "color": "#4589ff",
-       "name": "Water"
+       "name": "Water",
+       "share_label": "16%"
       },
       {
        "class_id": 2,
        "color": "#24a148",
-       "name": "Trees"
+       "name": "Trees",
+       "share_label": "57%"
       },
       {
        "class_id": 4,
        "color": "#007d79",
-       "name": "Flooded Vegetation"
+       "name": "Flooded Vegetation",
+       "share_label": "10%"
       },
       {
        "class_id": 5,
        "color": "#f1c21b",
-       "name": "Crops"
+       "name": "Crops",
+       "share_label": "10%"
       },
       {
        "class_id": 9,
        "color": "#c1440e",
-       "name": "Bright bare surface (spoil, rock, or cloud)"
+       "name": "Bright bare surface (spoil, rock, or cloud)",
+       "share_label": "7%"
       }
      ],
      "more_tiles": [
@@ -1725,7 +1956,7 @@
      ],
      "name": "Kideco - Paser",
      "satellite_tile": {
-      "analysis": "Cleared, built-up, or bare ground at this site grew by 96.1%, compared with the earlier satellite image.",
+      "analysis": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
       "headline_metric": "16.2 ha changed",
       "img": "tiles/kideco_paser_optical_after.png",
       "kind": "optical_after",
@@ -1745,13 +1976,45 @@
      "status_text": "High exposure"
     },
     {
-     "caption": "Cleared, built-up, or bare ground at this site grew by 74.7%, compared with the earlier satellite image.",
+     "caption": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
      "classification_tile": {
       "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
       "headline_metric": "17.8 ha changed",
       "img": "tiles/rokan_hulu_classification.png",
       "kind": "classification",
       "label": "Rokan Hulu Estate - land-cover classification",
+      "legend": [
+       {
+        "class_id": 1,
+        "color": "#4589ff",
+        "name": "Water",
+        "share_label": "16%"
+       },
+       {
+        "class_id": 2,
+        "color": "#24a148",
+        "name": "Trees",
+        "share_label": "59%"
+       },
+       {
+        "class_id": 4,
+        "color": "#007d79",
+        "name": "Flooded Vegetation",
+        "share_label": "7%"
+       },
+       {
+        "class_id": 5,
+        "color": "#f1c21b",
+        "name": "Crops",
+        "share_label": "10%"
+       },
+       {
+        "class_id": 9,
+        "color": "#c1440e",
+        "name": "Bright bare surface (spoil, rock, or cloud)",
+        "share_label": "8%"
+       }
+      ],
       "metrics": {
        "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
        "excursion_pct": 0.0,
@@ -1766,27 +2029,32 @@
       {
        "class_id": 1,
        "color": "#4589ff",
-       "name": "Water"
+       "name": "Water",
+       "share_label": "16%"
       },
       {
        "class_id": 2,
        "color": "#24a148",
-       "name": "Trees"
+       "name": "Trees",
+       "share_label": "59%"
       },
       {
        "class_id": 4,
        "color": "#007d79",
-       "name": "Flooded Vegetation"
+       "name": "Flooded Vegetation",
+       "share_label": "7%"
       },
       {
        "class_id": 5,
        "color": "#f1c21b",
-       "name": "Crops"
+       "name": "Crops",
+       "share_label": "10%"
       },
       {
        "class_id": 9,
        "color": "#c1440e",
-       "name": "Bright bare surface (spoil, rock, or cloud)"
+       "name": "Bright bare surface (spoil, rock, or cloud)",
+       "share_label": "8%"
       }
      ],
      "more_tiles": [
@@ -1841,7 +2109,7 @@
      ],
      "name": "Rokan Hulu Estate",
      "satellite_tile": {
-      "analysis": "Cleared, built-up, or bare ground at this site grew by 74.7%, compared with the earlier satellite image.",
+      "analysis": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
       "headline_metric": "17.8 ha changed",
       "img": "tiles/rokan_hulu_optical_after.png",
       "kind": "optical_after",
@@ -1861,13 +2129,45 @@
      "status_text": "Elevated"
     },
     {
-     "caption": "Cleared, built-up, or bare ground at this site grew by 13.2%, compared with the earlier satellite image.",
+     "caption": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
      "classification_tile": {
       "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
       "headline_metric": "6.8 ha changed",
       "img": "tiles/berau_coal_classification.png",
       "kind": "classification",
       "label": "Berau Coal - Berau - land-cover classification",
+      "legend": [
+       {
+        "class_id": 1,
+        "color": "#4589ff",
+        "name": "Water",
+        "share_label": "16%"
+       },
+       {
+        "class_id": 2,
+        "color": "#24a148",
+        "name": "Trees",
+        "share_label": "53%"
+       },
+       {
+        "class_id": 4,
+        "color": "#007d79",
+        "name": "Flooded Vegetation",
+        "share_label": "10%"
+       },
+       {
+        "class_id": 5,
+        "color": "#f1c21b",
+        "name": "Crops",
+        "share_label": "10%"
+       },
+       {
+        "class_id": 9,
+        "color": "#c1440e",
+        "name": "Bright bare surface (spoil, rock, or cloud)",
+        "share_label": "12%"
+       }
+      ],
       "metrics": {
        "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
        "excursion_pct": 0.0,
@@ -1882,27 +2182,32 @@
       {
        "class_id": 1,
        "color": "#4589ff",
-       "name": "Water"
+       "name": "Water",
+       "share_label": "16%"
       },
       {
        "class_id": 2,
        "color": "#24a148",
-       "name": "Trees"
+       "name": "Trees",
+       "share_label": "53%"
       },
       {
        "class_id": 4,
        "color": "#007d79",
-       "name": "Flooded Vegetation"
+       "name": "Flooded Vegetation",
+       "share_label": "10%"
       },
       {
        "class_id": 5,
        "color": "#f1c21b",
-       "name": "Crops"
+       "name": "Crops",
+       "share_label": "10%"
       },
       {
        "class_id": 9,
        "color": "#c1440e",
-       "name": "Bright bare surface (spoil, rock, or cloud)"
+       "name": "Bright bare surface (spoil, rock, or cloud)",
+       "share_label": "12%"
       }
      ],
      "more_tiles": [
@@ -1957,7 +2262,7 @@
      ],
      "name": "Berau Coal - Berau",
      "satellite_tile": {
-      "analysis": "Cleared, built-up, or bare ground at this site grew by 13.2%, compared with the earlier satellite image.",
+      "analysis": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
       "headline_metric": "6.8 ha changed",
       "img": "tiles/berau_coal_optical_after.png",
       "kind": "optical_after",
@@ -2144,7 +2449,7 @@
    "subtitle": "Optical and SAR change monitoring across monitored sites",
    "tiles": [
     {
-     "analysis": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+     "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
      "headline_metric": "24.6 ha changed",
      "img": "tiles/kotawaringin_optical_after.png",
      "kind": "optical_after",
@@ -2224,7 +2529,7 @@
      "status_text": "High exposure"
     },
     {
-     "analysis": "Cleared, built-up, or bare ground at this site grew by 184.0%, compared with the earlier satellite image.",
+     "analysis": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
      "headline_metric": "34.0 ha changed",
      "img": "tiles/imip_morowali_optical_after.png",
      "kind": "optical_after",
@@ -2304,7 +2609,7 @@
      "status_text": "High exposure"
     },
     {
-     "analysis": "Cleared, built-up, or bare ground at this site grew by 170.8%, compared with the earlier satellite image.",
+     "analysis": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
      "headline_metric": "35.3 ha changed",
      "img": "tiles/pelalawan_optical_after.png",
      "kind": "optical_after",
@@ -2384,7 +2689,7 @@
      "status_text": "High exposure"
     },
     {
-     "analysis": "Cleared, built-up, or bare ground at this site grew by 100.1%, compared with the earlier satellite image.",
+     "analysis": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
      "headline_metric": "31.8 ha changed",
      "img": "tiles/konawe_smelter_optical_after.png",
      "kind": "optical_after",
@@ -2464,7 +2769,7 @@
      "status_text": "High exposure"
     },
     {
-     "analysis": "Cleared, built-up, or bare ground at this site grew by 104.4%, compared with the earlier satellite image.",
+     "analysis": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
      "headline_metric": "30.4 ha changed",
      "img": "tiles/adaro_tabalong_optical_after.png",
      "kind": "optical_after",
@@ -2544,7 +2849,7 @@
      "status_text": "High exposure"
     },
     {
-     "analysis": "Cleared, built-up, or bare ground at this site grew by 109.4%, compared with the earlier satellite image.",
+     "analysis": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
      "headline_metric": "33.3 ha changed",
      "img": "tiles/bukit_asam_optical_after.png",
      "kind": "optical_after",
@@ -2624,7 +2929,7 @@
      "status_text": "High exposure"
     },
     {
-     "analysis": "Cleared, built-up, or bare ground at this site grew by 96.1%, compared with the earlier satellite image.",
+     "analysis": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
      "headline_metric": "16.2 ha changed",
      "img": "tiles/kideco_paser_optical_after.png",
      "kind": "optical_after",
@@ -2704,7 +3009,7 @@
      "status_text": "High exposure"
     },
     {
-     "analysis": "Cleared, built-up, or bare ground at this site grew by 74.7%, compared with the earlier satellite image.",
+     "analysis": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
      "headline_metric": "17.8 ha changed",
      "img": "tiles/rokan_hulu_optical_after.png",
      "kind": "optical_after",
@@ -2784,7 +3089,7 @@
      "status_text": "Elevated"
     },
     {
-     "analysis": "Cleared, built-up, or bare ground at this site grew by 13.2%, compared with the earlier satellite image.",
+     "analysis": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
      "headline_metric": "6.8 ha changed",
      "img": "tiles/berau_coal_optical_after.png",
      "kind": "optical_after",
@@ -3207,7 +3512,7 @@
        "subtitle": "Environmental footprint and operational change monitoring",
        "tiles": [
         {
-         "analysis": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+         "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
          "headline_metric": "24.6 ha changed",
          "img": "tiles/kotawaringin_optical_after.png",
          "kind": "optical_after",
@@ -3331,7 +3636,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_optical_after.png",
        "kind": "optical_after",
@@ -3842,13 +4147,45 @@
      },
      "pairs": [
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "24.6 ha changed",
         "img": "tiles/kotawaringin_classification.png",
         "kind": "classification",
         "label": "Kotawaringin Estate - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "53%"
+         },
+         {
+          "class_id": 4,
+          "color": "#007d79",
+          "name": "Flooded Vegetation",
+          "share_label": "14%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "8%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -3863,27 +4200,32 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "53%"
         },
         {
          "class_id": 4,
          "color": "#007d79",
-         "name": "Flooded Vegetation"
+         "name": "Flooded Vegetation",
+         "share_label": "14%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "10%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "8%"
         }
        ],
        "more_tiles": [
@@ -3938,7 +4280,7 @@
        ],
        "name": "Kotawaringin Estate",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
         "headline_metric": "24.6 ha changed",
         "img": "tiles/kotawaringin_optical_after.png",
         "kind": "optical_after",
@@ -3958,13 +4300,45 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 184.0%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "34.0 ha changed",
         "img": "tiles/imip_morowali_classification.png",
         "kind": "classification",
         "label": "IMIP Morowali - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "55%"
+         },
+         {
+          "class_id": 4,
+          "color": "#007d79",
+          "name": "Flooded Vegetation",
+          "share_label": "9%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "10%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -3979,27 +4353,32 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "55%"
         },
         {
          "class_id": 4,
          "color": "#007d79",
-         "name": "Flooded Vegetation"
+         "name": "Flooded Vegetation",
+         "share_label": "9%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "10%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "10%"
         }
        ],
        "more_tiles": [
@@ -4054,7 +4433,7 @@
        ],
        "name": "IMIP Morowali",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 184.0%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
         "headline_metric": "34.0 ha changed",
         "img": "tiles/imip_morowali_optical_after.png",
         "kind": "optical_after",
@@ -4074,13 +4453,39 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 170.8%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "35.3 ha changed",
         "img": "tiles/pelalawan_classification.png",
         "kind": "classification",
         "label": "Pelalawan Estate and Mill - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "63%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "11%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "11%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -4095,22 +4500,26 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "63%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "11%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "11%"
         }
        ],
        "more_tiles": [
@@ -4165,7 +4574,7 @@
        ],
        "name": "Pelalawan Estate and Mill",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 170.8%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
         "headline_metric": "35.3 ha changed",
         "img": "tiles/pelalawan_optical_after.png",
         "kind": "optical_after",
@@ -4185,13 +4594,39 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 100.1%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "31.8 ha changed",
         "img": "tiles/konawe_smelter_classification.png",
         "kind": "classification",
         "label": "Konawe Smelter - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "61%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "11%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "13%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -4206,22 +4641,26 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "61%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "11%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "13%"
         }
        ],
        "more_tiles": [
@@ -4276,7 +4715,7 @@
        ],
        "name": "Konawe Smelter",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 100.1%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
         "headline_metric": "31.8 ha changed",
         "img": "tiles/konawe_smelter_optical_after.png",
         "kind": "optical_after",
@@ -4296,13 +4735,39 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 104.4%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "30.4 ha changed",
         "img": "tiles/adaro_tabalong_classification.png",
         "kind": "classification",
         "label": "Adaro - Tabalong - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "62%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "11%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "12%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -4317,22 +4782,26 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "62%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "11%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "12%"
         }
        ],
        "more_tiles": [
@@ -4387,7 +4856,7 @@
        ],
        "name": "Adaro - Tabalong",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 104.4%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
         "headline_metric": "30.4 ha changed",
         "img": "tiles/adaro_tabalong_optical_after.png",
         "kind": "optical_after",
@@ -4407,13 +4876,39 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 109.4%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "33.3 ha changed",
         "img": "tiles/bukit_asam_classification.png",
         "kind": "classification",
         "label": "Bukit Asam - Muara Enim - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "61%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "13%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -4428,22 +4923,26 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "61%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "10%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "13%"
         }
        ],
        "more_tiles": [
@@ -4498,7 +4997,7 @@
        ],
        "name": "Bukit Asam - Muara Enim",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 109.4%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
         "headline_metric": "33.3 ha changed",
         "img": "tiles/bukit_asam_optical_after.png",
         "kind": "optical_after",
@@ -4518,13 +5017,45 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 96.1%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "16.2 ha changed",
         "img": "tiles/kideco_paser_classification.png",
         "kind": "classification",
         "label": "Kideco - Paser - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "57%"
+         },
+         {
+          "class_id": 4,
+          "color": "#007d79",
+          "name": "Flooded Vegetation",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "7%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -4539,27 +5070,32 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "57%"
         },
         {
          "class_id": 4,
          "color": "#007d79",
-         "name": "Flooded Vegetation"
+         "name": "Flooded Vegetation",
+         "share_label": "10%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "10%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "7%"
         }
        ],
        "more_tiles": [
@@ -4614,7 +5150,7 @@
        ],
        "name": "Kideco - Paser",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 96.1%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
         "headline_metric": "16.2 ha changed",
         "img": "tiles/kideco_paser_optical_after.png",
         "kind": "optical_after",
@@ -4634,13 +5170,45 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 74.7%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "17.8 ha changed",
         "img": "tiles/rokan_hulu_classification.png",
         "kind": "classification",
         "label": "Rokan Hulu Estate - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "59%"
+         },
+         {
+          "class_id": 4,
+          "color": "#007d79",
+          "name": "Flooded Vegetation",
+          "share_label": "7%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "8%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -4655,27 +5223,32 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "59%"
         },
         {
          "class_id": 4,
          "color": "#007d79",
-         "name": "Flooded Vegetation"
+         "name": "Flooded Vegetation",
+         "share_label": "7%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "10%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "8%"
         }
        ],
        "more_tiles": [
@@ -4730,7 +5303,7 @@
        ],
        "name": "Rokan Hulu Estate",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 74.7%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
         "headline_metric": "17.8 ha changed",
         "img": "tiles/rokan_hulu_optical_after.png",
         "kind": "optical_after",
@@ -4750,13 +5323,45 @@
        "status_text": "Elevated"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 13.2%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "6.8 ha changed",
         "img": "tiles/berau_coal_classification.png",
         "kind": "classification",
         "label": "Berau Coal - Berau - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "53%"
+         },
+         {
+          "class_id": 4,
+          "color": "#007d79",
+          "name": "Flooded Vegetation",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "12%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -4771,27 +5376,32 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "53%"
         },
         {
          "class_id": 4,
          "color": "#007d79",
-         "name": "Flooded Vegetation"
+         "name": "Flooded Vegetation",
+         "share_label": "10%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "10%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "12%"
         }
        ],
        "more_tiles": [
@@ -4846,7 +5456,7 @@
        ],
        "name": "Berau Coal - Berau",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 13.2%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
         "headline_metric": "6.8 ha changed",
         "img": "tiles/berau_coal_optical_after.png",
         "kind": "optical_after",
@@ -5033,7 +5643,7 @@
      "subtitle": "Optical and SAR change monitoring across monitored sites",
      "tiles": [
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_optical_after.png",
        "kind": "optical_after",
@@ -5113,7 +5723,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 184.0%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_optical_after.png",
        "kind": "optical_after",
@@ -5193,7 +5803,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 170.8%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_optical_after.png",
        "kind": "optical_after",
@@ -5273,7 +5883,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 100.1%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_optical_after.png",
        "kind": "optical_after",
@@ -5353,7 +5963,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 104.4%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_optical_after.png",
        "kind": "optical_after",
@@ -5433,7 +6043,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 109.4%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_optical_after.png",
        "kind": "optical_after",
@@ -5513,7 +6123,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 96.1%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_optical_after.png",
        "kind": "optical_after",
@@ -5593,7 +6203,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 74.7%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_optical_after.png",
        "kind": "optical_after",
@@ -5673,7 +6283,7 @@
        "status_text": "Elevated"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 13.2%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_optical_after.png",
        "kind": "optical_after",
@@ -6095,7 +6705,7 @@
        "subtitle": "Environmental footprint and operational change monitoring",
        "tiles": [
         {
-         "analysis": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+         "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
          "headline_metric": "24.6 ha changed",
          "img": "tiles/kotawaringin_optical_after.png",
          "kind": "optical_after",
@@ -6219,7 +6829,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_optical_after.png",
        "kind": "optical_after",
@@ -6730,13 +7340,45 @@
      },
      "pairs": [
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "24.6 ha changed",
         "img": "tiles/kotawaringin_classification.png",
         "kind": "classification",
         "label": "Kotawaringin Estate - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "53%"
+         },
+         {
+          "class_id": 4,
+          "color": "#007d79",
+          "name": "Flooded Vegetation",
+          "share_label": "14%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "8%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -6751,27 +7393,32 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "53%"
         },
         {
          "class_id": 4,
          "color": "#007d79",
-         "name": "Flooded Vegetation"
+         "name": "Flooded Vegetation",
+         "share_label": "14%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "10%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "8%"
         }
        ],
        "more_tiles": [
@@ -6826,7 +7473,7 @@
        ],
        "name": "Kotawaringin Estate",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
         "headline_metric": "24.6 ha changed",
         "img": "tiles/kotawaringin_optical_after.png",
         "kind": "optical_after",
@@ -6846,13 +7493,45 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 184.0%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "34.0 ha changed",
         "img": "tiles/imip_morowali_classification.png",
         "kind": "classification",
         "label": "IMIP Morowali - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "55%"
+         },
+         {
+          "class_id": 4,
+          "color": "#007d79",
+          "name": "Flooded Vegetation",
+          "share_label": "9%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "10%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -6867,27 +7546,32 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "55%"
         },
         {
          "class_id": 4,
          "color": "#007d79",
-         "name": "Flooded Vegetation"
+         "name": "Flooded Vegetation",
+         "share_label": "9%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "10%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "10%"
         }
        ],
        "more_tiles": [
@@ -6942,7 +7626,7 @@
        ],
        "name": "IMIP Morowali",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 184.0%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
         "headline_metric": "34.0 ha changed",
         "img": "tiles/imip_morowali_optical_after.png",
         "kind": "optical_after",
@@ -6962,13 +7646,39 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 170.8%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "35.3 ha changed",
         "img": "tiles/pelalawan_classification.png",
         "kind": "classification",
         "label": "Pelalawan Estate and Mill - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "63%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "11%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "11%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -6983,22 +7693,26 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "63%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "11%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "11%"
         }
        ],
        "more_tiles": [
@@ -7053,7 +7767,7 @@
        ],
        "name": "Pelalawan Estate and Mill",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 170.8%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
         "headline_metric": "35.3 ha changed",
         "img": "tiles/pelalawan_optical_after.png",
         "kind": "optical_after",
@@ -7073,13 +7787,39 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 100.1%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "31.8 ha changed",
         "img": "tiles/konawe_smelter_classification.png",
         "kind": "classification",
         "label": "Konawe Smelter - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "61%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "11%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "13%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -7094,22 +7834,26 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "61%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "11%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "13%"
         }
        ],
        "more_tiles": [
@@ -7164,7 +7908,7 @@
        ],
        "name": "Konawe Smelter",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 100.1%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
         "headline_metric": "31.8 ha changed",
         "img": "tiles/konawe_smelter_optical_after.png",
         "kind": "optical_after",
@@ -7184,13 +7928,39 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 104.4%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "30.4 ha changed",
         "img": "tiles/adaro_tabalong_classification.png",
         "kind": "classification",
         "label": "Adaro - Tabalong - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "62%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "11%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "12%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -7205,22 +7975,26 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "62%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "11%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "12%"
         }
        ],
        "more_tiles": [
@@ -7275,7 +8049,7 @@
        ],
        "name": "Adaro - Tabalong",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 104.4%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
         "headline_metric": "30.4 ha changed",
         "img": "tiles/adaro_tabalong_optical_after.png",
         "kind": "optical_after",
@@ -7295,13 +8069,39 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 109.4%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "33.3 ha changed",
         "img": "tiles/bukit_asam_classification.png",
         "kind": "classification",
         "label": "Bukit Asam - Muara Enim - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "61%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "13%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -7316,22 +8116,26 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "61%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "10%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "13%"
         }
        ],
        "more_tiles": [
@@ -7386,7 +8190,7 @@
        ],
        "name": "Bukit Asam - Muara Enim",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 109.4%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
         "headline_metric": "33.3 ha changed",
         "img": "tiles/bukit_asam_optical_after.png",
         "kind": "optical_after",
@@ -7406,13 +8210,45 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 96.1%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "16.2 ha changed",
         "img": "tiles/kideco_paser_classification.png",
         "kind": "classification",
         "label": "Kideco - Paser - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "57%"
+         },
+         {
+          "class_id": 4,
+          "color": "#007d79",
+          "name": "Flooded Vegetation",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "7%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -7427,27 +8263,32 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "57%"
         },
         {
          "class_id": 4,
          "color": "#007d79",
-         "name": "Flooded Vegetation"
+         "name": "Flooded Vegetation",
+         "share_label": "10%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "10%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "7%"
         }
        ],
        "more_tiles": [
@@ -7502,7 +8343,7 @@
        ],
        "name": "Kideco - Paser",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 96.1%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
         "headline_metric": "16.2 ha changed",
         "img": "tiles/kideco_paser_optical_after.png",
         "kind": "optical_after",
@@ -7522,13 +8363,45 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 74.7%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "17.8 ha changed",
         "img": "tiles/rokan_hulu_classification.png",
         "kind": "classification",
         "label": "Rokan Hulu Estate - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "59%"
+         },
+         {
+          "class_id": 4,
+          "color": "#007d79",
+          "name": "Flooded Vegetation",
+          "share_label": "7%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "8%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -7543,27 +8416,32 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "59%"
         },
         {
          "class_id": 4,
          "color": "#007d79",
-         "name": "Flooded Vegetation"
+         "name": "Flooded Vegetation",
+         "share_label": "7%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "10%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "8%"
         }
        ],
        "more_tiles": [
@@ -7618,7 +8496,7 @@
        ],
        "name": "Rokan Hulu Estate",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 74.7%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
         "headline_metric": "17.8 ha changed",
         "img": "tiles/rokan_hulu_optical_after.png",
         "kind": "optical_after",
@@ -7638,13 +8516,45 @@
        "status_text": "Elevated"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 13.2%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "6.8 ha changed",
         "img": "tiles/berau_coal_classification.png",
         "kind": "classification",
         "label": "Berau Coal - Berau - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "53%"
+         },
+         {
+          "class_id": 4,
+          "color": "#007d79",
+          "name": "Flooded Vegetation",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "12%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -7659,27 +8569,32 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "53%"
         },
         {
          "class_id": 4,
          "color": "#007d79",
-         "name": "Flooded Vegetation"
+         "name": "Flooded Vegetation",
+         "share_label": "10%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "10%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "12%"
         }
        ],
        "more_tiles": [
@@ -7734,7 +8649,7 @@
        ],
        "name": "Berau Coal - Berau",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 13.2%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
         "headline_metric": "6.8 ha changed",
         "img": "tiles/berau_coal_optical_after.png",
         "kind": "optical_after",
@@ -7921,7 +8836,7 @@
      "subtitle": "Optical and SAR change monitoring across monitored sites",
      "tiles": [
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_optical_after.png",
        "kind": "optical_after",
@@ -8001,7 +8916,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 184.0%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_optical_after.png",
        "kind": "optical_after",
@@ -8081,7 +8996,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 170.8%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_optical_after.png",
        "kind": "optical_after",
@@ -8161,7 +9076,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 100.1%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_optical_after.png",
        "kind": "optical_after",
@@ -8241,7 +9156,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 104.4%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_optical_after.png",
        "kind": "optical_after",
@@ -8321,7 +9236,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 109.4%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_optical_after.png",
        "kind": "optical_after",
@@ -8401,7 +9316,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 96.1%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_optical_after.png",
        "kind": "optical_after",
@@ -8481,7 +9396,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 74.7%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_optical_after.png",
        "kind": "optical_after",
@@ -8561,7 +9476,7 @@
        "status_text": "Elevated"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 13.2%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_optical_after.png",
        "kind": "optical_after",
@@ -8983,7 +9898,7 @@
        "subtitle": "Environmental footprint and operational change monitoring",
        "tiles": [
         {
-         "analysis": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+         "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
          "headline_metric": "24.6 ha changed",
          "img": "tiles/kotawaringin_optical_after.png",
          "kind": "optical_after",
@@ -9107,7 +10022,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_optical_after.png",
        "kind": "optical_after",
@@ -9618,13 +10533,45 @@
      },
      "pairs": [
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "24.6 ha changed",
         "img": "tiles/kotawaringin_classification.png",
         "kind": "classification",
         "label": "Kotawaringin Estate - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "53%"
+         },
+         {
+          "class_id": 4,
+          "color": "#007d79",
+          "name": "Flooded Vegetation",
+          "share_label": "14%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "8%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -9639,27 +10586,32 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "53%"
         },
         {
          "class_id": 4,
          "color": "#007d79",
-         "name": "Flooded Vegetation"
+         "name": "Flooded Vegetation",
+         "share_label": "14%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "10%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "8%"
         }
        ],
        "more_tiles": [
@@ -9714,7 +10666,7 @@
        ],
        "name": "Kotawaringin Estate",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
         "headline_metric": "24.6 ha changed",
         "img": "tiles/kotawaringin_optical_after.png",
         "kind": "optical_after",
@@ -9734,13 +10686,45 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 184.0%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "34.0 ha changed",
         "img": "tiles/imip_morowali_classification.png",
         "kind": "classification",
         "label": "IMIP Morowali - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "55%"
+         },
+         {
+          "class_id": 4,
+          "color": "#007d79",
+          "name": "Flooded Vegetation",
+          "share_label": "9%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "10%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -9755,27 +10739,32 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "55%"
         },
         {
          "class_id": 4,
          "color": "#007d79",
-         "name": "Flooded Vegetation"
+         "name": "Flooded Vegetation",
+         "share_label": "9%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "10%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "10%"
         }
        ],
        "more_tiles": [
@@ -9830,7 +10819,7 @@
        ],
        "name": "IMIP Morowali",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 184.0%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
         "headline_metric": "34.0 ha changed",
         "img": "tiles/imip_morowali_optical_after.png",
         "kind": "optical_after",
@@ -9850,13 +10839,39 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 170.8%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "35.3 ha changed",
         "img": "tiles/pelalawan_classification.png",
         "kind": "classification",
         "label": "Pelalawan Estate and Mill - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "63%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "11%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "11%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -9871,22 +10886,26 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "63%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "11%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "11%"
         }
        ],
        "more_tiles": [
@@ -9941,7 +10960,7 @@
        ],
        "name": "Pelalawan Estate and Mill",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 170.8%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
         "headline_metric": "35.3 ha changed",
         "img": "tiles/pelalawan_optical_after.png",
         "kind": "optical_after",
@@ -9961,13 +10980,39 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 100.1%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "31.8 ha changed",
         "img": "tiles/konawe_smelter_classification.png",
         "kind": "classification",
         "label": "Konawe Smelter - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "61%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "11%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "13%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -9982,22 +11027,26 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "61%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "11%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "13%"
         }
        ],
        "more_tiles": [
@@ -10052,7 +11101,7 @@
        ],
        "name": "Konawe Smelter",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 100.1%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
         "headline_metric": "31.8 ha changed",
         "img": "tiles/konawe_smelter_optical_after.png",
         "kind": "optical_after",
@@ -10072,13 +11121,39 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 104.4%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "30.4 ha changed",
         "img": "tiles/adaro_tabalong_classification.png",
         "kind": "classification",
         "label": "Adaro - Tabalong - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "62%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "11%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "12%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -10093,22 +11168,26 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "62%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "11%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "12%"
         }
        ],
        "more_tiles": [
@@ -10163,7 +11242,7 @@
        ],
        "name": "Adaro - Tabalong",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 104.4%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
         "headline_metric": "30.4 ha changed",
         "img": "tiles/adaro_tabalong_optical_after.png",
         "kind": "optical_after",
@@ -10183,13 +11262,39 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 109.4%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "33.3 ha changed",
         "img": "tiles/bukit_asam_classification.png",
         "kind": "classification",
         "label": "Bukit Asam - Muara Enim - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "61%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "13%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -10204,22 +11309,26 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "61%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "10%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "13%"
         }
        ],
        "more_tiles": [
@@ -10274,7 +11383,7 @@
        ],
        "name": "Bukit Asam - Muara Enim",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 109.4%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
         "headline_metric": "33.3 ha changed",
         "img": "tiles/bukit_asam_optical_after.png",
         "kind": "optical_after",
@@ -10294,13 +11403,45 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 96.1%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "16.2 ha changed",
         "img": "tiles/kideco_paser_classification.png",
         "kind": "classification",
         "label": "Kideco - Paser - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "57%"
+         },
+         {
+          "class_id": 4,
+          "color": "#007d79",
+          "name": "Flooded Vegetation",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "7%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -10315,27 +11456,32 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "57%"
         },
         {
          "class_id": 4,
          "color": "#007d79",
-         "name": "Flooded Vegetation"
+         "name": "Flooded Vegetation",
+         "share_label": "10%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "10%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "7%"
         }
        ],
        "more_tiles": [
@@ -10390,7 +11536,7 @@
        ],
        "name": "Kideco - Paser",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 96.1%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
         "headline_metric": "16.2 ha changed",
         "img": "tiles/kideco_paser_optical_after.png",
         "kind": "optical_after",
@@ -10410,13 +11556,45 @@
        "status_text": "High exposure"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 74.7%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "17.8 ha changed",
         "img": "tiles/rokan_hulu_classification.png",
         "kind": "classification",
         "label": "Rokan Hulu Estate - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "59%"
+         },
+         {
+          "class_id": 4,
+          "color": "#007d79",
+          "name": "Flooded Vegetation",
+          "share_label": "7%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "8%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -10431,27 +11609,32 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "59%"
         },
         {
          "class_id": 4,
          "color": "#007d79",
-         "name": "Flooded Vegetation"
+         "name": "Flooded Vegetation",
+         "share_label": "7%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "10%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "8%"
         }
        ],
        "more_tiles": [
@@ -10506,7 +11689,7 @@
        ],
        "name": "Rokan Hulu Estate",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 74.7%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
         "headline_metric": "17.8 ha changed",
         "img": "tiles/rokan_hulu_optical_after.png",
         "kind": "optical_after",
@@ -10526,13 +11709,45 @@
        "status_text": "Elevated"
       },
       {
-       "caption": "Cleared, built-up, or bare ground at this site grew by 13.2%, compared with the earlier satellite image.",
+       "caption": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
         "headline_metric": "6.8 ha changed",
         "img": "tiles/berau_coal_classification.png",
         "kind": "classification",
         "label": "Berau Coal - Berau - land-cover classification",
+        "legend": [
+         {
+          "class_id": 1,
+          "color": "#4589ff",
+          "name": "Water",
+          "share_label": "16%"
+         },
+         {
+          "class_id": 2,
+          "color": "#24a148",
+          "name": "Trees",
+          "share_label": "53%"
+         },
+         {
+          "class_id": 4,
+          "color": "#007d79",
+          "name": "Flooded Vegetation",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 5,
+          "color": "#f1c21b",
+          "name": "Crops",
+          "share_label": "10%"
+         },
+         {
+          "class_id": 9,
+          "color": "#c1440e",
+          "name": "Bright bare surface (spoil, rock, or cloud)",
+          "share_label": "12%"
+         }
+        ],
         "metrics": {
          "excursion_note": "Change falling outside the licensed AOI. Measured only when a licensed boundary polygon is supplied for this site (see BOUNDARY_MASK in pipeline/build.py) -- currently none are. When unavailable, this component is excluded from review priority (the remaining components are reweighted to still sum to full weight) rather than scored as a measured, clean zero.",
          "excursion_pct": 0.0,
@@ -10547,27 +11762,32 @@
         {
          "class_id": 1,
          "color": "#4589ff",
-         "name": "Water"
+         "name": "Water",
+         "share_label": "16%"
         },
         {
          "class_id": 2,
          "color": "#24a148",
-         "name": "Trees"
+         "name": "Trees",
+         "share_label": "53%"
         },
         {
          "class_id": 4,
          "color": "#007d79",
-         "name": "Flooded Vegetation"
+         "name": "Flooded Vegetation",
+         "share_label": "10%"
         },
         {
          "class_id": 5,
          "color": "#f1c21b",
-         "name": "Crops"
+         "name": "Crops",
+         "share_label": "10%"
         },
         {
          "class_id": 9,
          "color": "#c1440e",
-         "name": "Bright bare surface (spoil, rock, or cloud)"
+         "name": "Bright bare surface (spoil, rock, or cloud)",
+         "share_label": "12%"
         }
        ],
        "more_tiles": [
@@ -10622,7 +11842,7 @@
        ],
        "name": "Berau Coal - Berau",
        "satellite_tile": {
-        "analysis": "Cleared, built-up, or bare ground at this site grew by 13.2%, compared with the earlier satellite image.",
+        "analysis": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
         "headline_metric": "6.8 ha changed",
         "img": "tiles/berau_coal_optical_after.png",
         "kind": "optical_after",
@@ -10809,7 +12029,7 @@
      "subtitle": "Optical and SAR change monitoring across monitored sites",
      "tiles": [
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 175.0%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_optical_after.png",
        "kind": "optical_after",
@@ -10889,7 +12109,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 184.0%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_optical_after.png",
        "kind": "optical_after",
@@ -10969,7 +12189,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 170.8%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_optical_after.png",
        "kind": "optical_after",
@@ -11049,7 +12269,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 100.1%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_optical_after.png",
        "kind": "optical_after",
@@ -11129,7 +12349,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 104.4%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_optical_after.png",
        "kind": "optical_after",
@@ -11209,7 +12429,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 109.4%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_optical_after.png",
        "kind": "optical_after",
@@ -11289,7 +12509,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 96.1%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_optical_after.png",
        "kind": "optical_after",
@@ -11369,7 +12589,7 @@
        "status_text": "High exposure"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 74.7%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_optical_after.png",
        "kind": "optical_after",
@@ -11449,7 +12669,7 @@
        "status_text": "Elevated"
       },
       {
-       "analysis": "Cleared, built-up, or bare ground at this site grew by 13.2%, compared with the earlier satellite image.",
+       "analysis": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_optical_after.png",
        "kind": "optical_after",

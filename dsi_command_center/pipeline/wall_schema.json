@@ -47,17 +47,19 @@
         "kind": {"type": "string", "minLength": 1},
         "headline_metric": {"type": "string"},
         "metrics": {"type": "object"},
-        "analysis": {"type": "string", "minLength": 1}
+        "analysis": {"type": "string", "minLength": 1},
+        "legend": {"type": "array", "items": {"$ref": "#/definitions/legend_entry"}}
       }
     },
     "legend_entry": {
       "type": "object",
-      "required": ["class_id", "name", "color"],
+      "required": ["class_id", "name", "color", "share_label"],
       "additionalProperties": false,
       "properties": {
         "class_id": {"type": "integer", "minimum": 0},
         "name": {"type": "string", "minLength": 1},
-        "color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}
+        "color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+        "share_label": {"type": "string", "minLength": 1}
       }
     },
     "pair": {

@@ -193,27 +193,56 @@
     state.panControllers.push(function () { window.cancelAnimationFrame(rafId); });
   }
 
-  // Briefing-mode dragging: pointer events work for mouse and touch alike,
-  // and native click still fires normally afterward (this never calls
-  // preventDefault), so a tap that does not drag still opens the lightbox.
+  // Briefing-mode dragging: pointer events work for mouse and touch alike.
+  //
+  // A press is not a drag until it has actually moved -- DRAG_THRESHOLD_PX
+  // gates that. Below the threshold nothing but bookkeeping happens: no
+  // is-dragging class, and critically no setPointerCapture, because
+  // capturing the pointer on pointerdown redirects the click that a browser
+  // would otherwise fire on mouseup back to the ORIGINAL target (a "Before"/
+  // "Radar"/"Change overlay" button, or a tile figure) -- that redirect is
+  // what was swallowing every real click on this row before this fix, even
+  // though nothing here ever called preventDefault. Only once movement
+  // crosses the threshold do we commit to a drag: add is-dragging and THEN
+  // capture the pointer, past the point any click could still fire for this
+  // gesture.
+  var DRAG_THRESHOLD_PX = 6;
+
   function wireDrag(container) {
     var dragging = false;
+    var pointerId = null;
     var startX = 0;
+    var startY = 0;
     var startScroll = 0;
 
     container.addEventListener('pointerdown', function (event) {
-      dragging = true;
+      dragging = false;
+      pointerId = event.pointerId;
       startX = event.clientX;
+      startY = event.clientY;
       startScroll = container.scrollLeft;
-      container.classList.add('is-dragging');
-      if (container.setPointerCapture) { container.setPointerCapture(event.pointerId); }
     });
     container.addEventListener('pointermove', function (event) {
-      if (!dragging) { return; }
+      if (pointerId === null || event.pointerId !== pointerId) { return; }
+      if (!dragging) {
+        var movedX = event.clientX - startX;
+        var movedY = event.clientY - startY;
+        if (Math.abs(movedX) < DRAG_THRESHOLD_PX && Math.abs(movedY) < DRAG_THRESHOLD_PX) {
+          return; // still within click tolerance -- not a drag yet
+        }
+        dragging = true;
+        container.classList.add('is-dragging');
+        if (container.setPointerCapture) { container.setPointerCapture(pointerId); }
+      }
       container.scrollLeft = startScroll - (event.clientX - startX);
     });
-    function endDrag() {
+    function endDrag(event) {
+      if (pointerId !== null && container.hasPointerCapture &&
+        container.hasPointerCapture(pointerId) && container.releasePointerCapture) {
+        container.releasePointerCapture(pointerId);
+      }
       dragging = false;
+      pointerId = null;
       container.classList.remove('is-dragging');
     }
     container.addEventListener('pointerup', endDrag);
@@ -403,6 +432,23 @@
     });
   }
 
+  // tile.legend is optional (wall_schema.json's tile definition) -- only the
+  // uc2 classification tile carries one (build_scenes._uc2_pairs attaches
+  // the same per-class share breakdown the pair panel's own legend shows,
+  // see wall/renderers.js's legendEl). Every other tile has none, so the box
+  // stays hidden rather than showing an empty "Land cover" label.
+  function renderLightboxLegend(tile) {
+    var box = $('lightbox-legend-box');
+    var mount = $('lightbox-legend');
+    mount.textContent = '';
+    if (tile.legend && tile.legend.length) {
+      mount.appendChild(window.wallRenderers.legendEl(tile.legend));
+      box.hidden = false;
+    } else {
+      box.hidden = true;
+    }
+  }
+
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) { node.className = className; }
@@ -424,6 +470,7 @@
     // imagery, repeated here since the lightbox is the detail view.
     $('lightbox-analysis').textContent = tile.analysis || '';
     renderLightboxMetrics(tile);
+    renderLightboxLegend(tile);
     // The lightbox is a full-screen overlay that covers the page-level
     // #disclaimer -- every monetary figure on the wall carries the
     // disclaimer, and tile.headline_metric above is a USD range for every

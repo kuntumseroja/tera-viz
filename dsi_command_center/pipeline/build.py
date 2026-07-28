@@ -97,9 +97,10 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
     eo_signals_by_asset = {}
     uc2_entries = []
     port_lulc_by_asset = {}
-    # Which land-cover classes are actually present in each site's current
-    # (t1) classification -- feeds the wall's legend, which shows only the
-    # classes a scene actually contains (dsi_command_center/core/lulc.classes_present).
+    # Each land-cover class's share of every site's current (t1)
+    # classification -- feeds the wall's legend, which shows only the
+    # classes a scene actually contains, each with how much of the scene it
+    # covers (dsi_command_center/core/lulc.class_shares).
     legend_by_site = {}
 
     for asset in registry.assets.values():
@@ -115,7 +116,7 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
             metrics = site_change_metrics(lulc_t0, lulc_t1, BOUNDARY_MASK)
             change_mask = metrics["new_disturbance_mask"]
             eo_signals_by_asset[asset.id] = eo_signal_for_site(lulc_t1)
-            legend_by_site[asset.id] = lulc.classes_present(lulc_t1)
+            legend_by_site[asset.id] = lulc.class_shares(lulc_t1)
 
             if asset.asset_type == "port":
                 # Deferred to uc3_result_for below: coastal_susceptibility

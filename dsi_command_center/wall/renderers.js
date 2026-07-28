@@ -160,6 +160,11 @@
    * startHorizontalPan, which drives both).
    */
 
+  // entry.share_label is schema-required (pipeline/wall_schema.json's
+  // legend_entry) and pre-formatted by build_scenes._share_label -- e.g.
+  // "38%" or "<1%" for a class present below this display's rounding
+  // resolution. The wall computes nothing: this only ever places the string
+  // the pipeline already produced next to the swatch/name it belongs to.
   function legendEl(entries) {
     var wrap = el('div', 'legend');
     (entries || []).forEach(function (entry) {
@@ -168,6 +173,9 @@
       swatch.style.background = entry.color;
       item.appendChild(swatch);
       item.appendChild(el('span', 'legend__name', entry.name));
+      if (entry.share_label) {
+        item.appendChild(el('span', 'legend__share', entry.share_label));
+      }
       wrap.appendChild(item);
     });
     return wrap;
@@ -427,6 +435,7 @@
 
   window.wallRenderers = {
     overview: overview, useCase: useCase, landUseChange: landUseChange,
-    locatorSvg: locatorSvg, tileEl: tileEl, tileImgSrc: tileImgSrc
+    locatorSvg: locatorSvg, tileEl: tileEl, tileImgSrc: tileImgSrc,
+    legendEl: legendEl
   };
 }());

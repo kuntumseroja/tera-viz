@@ -1,7 +1,8 @@
 import numpy as np
+import pytest
 
 from dsi_command_center.core.lulc import (
-    DISTURBANCE_CLASSES, LULC_CLASSES, classes_present,
+    DISTURBANCE_CLASSES, LULC_CLASSES, class_shares, classes_present,
 )
 
 
@@ -53,3 +54,33 @@ def test_class_9_counts_toward_the_disturbance_proxy():
 def test_class_9_display_name_no_longer_says_snow():
     assert "snow" not in LULC_CLASSES[9].lower()
     assert "ice" not in LULC_CLASSES[9].lower()
+
+
+def test_class_shares_sums_to_one_over_the_present_classes():
+    lulc = np.array([[1, 1, 7], [8, 8, 8]])  # 2 water, 1 built, 3 bare of 6
+    shares = class_shares(lulc)
+    assert set(shares) == {1, 7, 8}
+    assert shares[1] == pytest.approx(2 / 6)
+    assert shares[7] == pytest.approx(1 / 6)
+    assert shares[8] == pytest.approx(3 / 6)
+    assert sum(shares.values()) == pytest.approx(1.0)
+
+
+def test_class_shares_excludes_no_data_from_the_denominator():
+    """A No Data pixel must not dilute a real class's share -- the two
+    class-2 pixels here are the entire classified scene, not half of a
+    4-pixel one."""
+    lulc = np.array([[0, 0], [2, 2]])
+    shares = class_shares(lulc)
+    assert set(shares) == {2}
+    assert shares[2] == pytest.approx(1.0)
+
+
+def test_class_shares_keeps_no_data_when_it_is_the_only_class():
+    lulc = np.zeros((2, 2), dtype=np.int64)
+    assert class_shares(lulc) == {0: 1.0}
+
+
+def test_class_shares_matches_classes_present_keys():
+    lulc = np.array([[1, 99], [2, -1]])  # stray out-of-scheme values too
+    assert set(class_shares(lulc)) == set(classes_present(lulc))

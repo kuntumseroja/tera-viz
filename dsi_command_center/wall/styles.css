@@ -703,6 +703,19 @@ body.is-wall-mode .pairs-grid { cursor: default; }
   flex-direction: column;
   gap: var(--space-2);
   min-height: 0;
+  /* .pairs-col is a grid item of .usecase-main (grid-template-columns:
+     3.2fr 1fr); a grid item's default min-width is auto (its content's
+     intrinsic min-content size), not 0. Left at that default, the many
+     .pair panels inside .pairs-grid (each floored at min-width: 20rem)
+     push .pairs-col's own minimum width past its 3.2fr share, which grows
+     the grid track to fit rather than letting .pairs-grid's own
+     overflow-x: auto ever engage -- the classic grid-blowout bug. With
+     nothing to overflow, .pairs-grid's scrollWidth never exceeds its
+     clientWidth, so app.js's auto-pan (startHorizontalPan bails out when
+     maxScroll <= 1) and Briefing-mode drag/arrow-key panning both have
+     nothing to move. min-width: 0 lets the column -- and the scrolling
+     row inside it -- shrink to the track's actual width instead. */
+  min-width: 0;
 }
 
 .legend-note {
@@ -836,12 +849,29 @@ body.is-wall-mode .pairs-grid { cursor: default; }
    label and the image kicker above), not interpretive prose. */
 .legend__name { font-size: var(--fs-tile); color: var(--text-02); }
 
+/* entry.share_label ("38%", "<1%" -- build_scenes._share_label) is a short
+   identifying figure, not interpretive prose, so it takes the same 16px
+   tile-label exception .legend__name does. tabular-nums keeps a column of
+   these lining up digit-for-digit when several sit stacked in the lightbox
+   (see .lightbox__legend-box below). */
+.legend__share {
+  font-size: var(--fs-tile);
+  color: var(--text-helper);
+  font-variant-numeric: tabular-nums;
+}
+
 /* The executive-facing sentence: what changed, in plain words, then the
-   number (see build_scenes._tile_analysis). Clamped to two lines so a long
+   number (see build_scenes._tile_analysis). Clamped to three lines so a long
    site name/sentence combination cannot grow the panel past its fixed grid
    track -- the same fixed-height reasoning .tile__analysis already uses,
    just wrapped instead of truncated to one line, since a pair panel has far
-   more room than a dense tile. */
+   more room than a dense tile. Three lines, not two: at this panel's
+   min-width: 20rem floor (the width every panel sits at once more than a
+   handful of sites are on the wall -- the common case, not the exception)
+   the full sentence, including the growth percentage that is the point of
+   it, needs three lines even after build_scenes._tile_analysis's
+   "optical_after" wording was tightened specifically for this caption --
+   two lines was clipping the percentage itself off the wall. */
 .pair__caption {
   margin: 0;
   font-size: var(--fs-body);
@@ -849,8 +879,8 @@ body.is-wall-mode .pairs-grid { cursor: default; }
   color: var(--text-01);
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   overflow: hidden;
 }
 
@@ -1204,6 +1234,29 @@ body.is-wall-mode .filmstrip__item { cursor: default; }
 
 .lightbox__metrics dt { color: var(--text-helper); }
 .lightbox__metrics dd { margin: 0; color: var(--text-02); font-variant-numeric: tabular-nums; }
+
+/* tile.legend is optional -- only the uc2 classification tile carries the
+   per-class share breakdown its pair panel legend also shows (see
+   build_scenes._uc2_pairs and app.js's renderLightboxLegend). Hidden via
+   the `hidden` attribute, not display:none in CSS, so app.js's single
+   box.hidden = ... toggle is the only place that decides visibility. */
+.lightbox__legend-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 70vw;
+}
+
+.lightbox__legend-label {
+  margin: 0;
+  font-size: var(--fs-tile);
+  color: var(--text-helper);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lightbox__legend-box .legend { justify-content: center; }
 
 /* Proxy caveats (UC3's yard_change_note / queue_note) exist specifically so
    an area proxy is never mistaken for a count -- they get their own

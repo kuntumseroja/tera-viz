@@ -109,11 +109,18 @@ def _tile_analysis(kind, metrics):
         growth_pct = metrics.get("growth_pct")
         if growth_pct is not None:
             if growth_pct > 0:
-                return (f"Cleared, built-up, or bare ground at this site grew "
-                         f"by {growth_pct}%, compared with the earlier "
-                         f"satellite image.")
-            return ("Cleared, built-up, or bare ground at this site has not "
-                     "grown since the earlier satellite image.")
+                # Short enough to clear in full inside the uc2 pair panel's
+                # caption (.pair__caption, 3-line clamp at the 20px body
+                # floor and the panel's ~20rem width floor) -- the longer
+                # "compared with the earlier satellite image" phrasing this
+                # replaced needed a 4th line to finish, which is what was
+                # truncating the growth figure itself off the wall (see the
+                # command-center wall bug report). "vs." keeps the same
+                # earlier-image comparison in a third of the words.
+                return (f"Cleared, built-up, or bare ground grew "
+                        f"{growth_pct}% vs. the earlier image.")
+            return ("Cleared, built-up, or bare ground has not grown "
+                     "vs. the earlier image.")
 
         yard_change_pct = metrics.get("yard_change_pct")
         if yard_change_pct is not None:
@@ -275,8 +282,32 @@ def _uc2_coverage_note(total):
     return f"Showing all {total} monitored sites, worst first by review priority."
 
 
-def _legend_entries(class_ids):
-    """Legend rows for a set of class ids, in TerraMind's own vocabulary.
+def _share_label(share):
+    """Format one class's scene share for a wall read at 3-8 metres.
+
+    Whole percentages only -- a decimal place is precision this display
+    cannot use from that distance. Rounding a real, sub-0.5%-share class
+    straight down to "0%" would read as "not present", contradicting the
+    fact that it has its own legend row precisely because it IS present
+    (see core.lulc.class_shares, which never includes a class with a zero
+    pixel count); "<1%" keeps that row honest about being below the
+    display's rounding resolution instead of silently misreporting it as
+    absent. Every other class rounds normally, so the visible percentages
+    still sum to (approximately) the same total a viewer would expect,
+    give or take normal rounding -- the "<1%" rows are the only ones that
+    do not contribute a number to that sum, which is what keeps the sum
+    from reading as short of 100%.
+    """
+    pct = share * 100
+    rounded = round(pct)
+    if rounded == 0 and pct > 0:
+        return "<1%"
+    return f"{rounded}%"
+
+
+def _legend_entries(shares):
+    """Legend rows for one site's class-share map (core.lulc.class_shares),
+    in TerraMind's own vocabulary, sorted by class id for a stable order.
 
     Colour comes from render_tiles.LULC_PALETTE -- the same palette the
     classification PNG was actually painted with, so the legend can never
@@ -284,8 +315,9 @@ def _legend_entries(class_ids):
     """
     return [
         {"class_id": class_id, "name": LULC_CLASSES[class_id],
-         "color": "#%02x%02x%02x" % LULC_PALETTE[class_id]}
-        for class_id in class_ids
+         "color": "#%02x%02x%02x" % LULC_PALETTE[class_id],
+         "share_label": _share_label(share)}
+        for class_id, share in sorted(shares.items())
     ]
 
 
@@ -349,6 +381,14 @@ def _uc2_pairs(uc2_result, tiles_by_site, legend_by_site):
             if tiles_by_site.get(site_id, {}).get(kind) is not None
         ]
 
+        # One legend, computed once, shown in two places: the pair panel
+        # (below both images) and the lightbox (the classification tile's
+        # detail view -- see app.js's openLightbox/renderLightboxLegend and
+        # wall_schema.json's optional tile.legend). The classification tile
+        # is the one image the per-class share breakdown actually describes.
+        legend_entries = _legend_entries(legend_by_site.get(site_id, {}))
+        classification_tile["legend"] = legend_entries
+
         pairs.append({
             "site_id": site_id,
             "name": site["name"],
@@ -357,7 +397,7 @@ def _uc2_pairs(uc2_result, tiles_by_site, legend_by_site):
             "caption": satellite_tile["analysis"],
             "satellite_tile": satellite_tile,
             "classification_tile": classification_tile,
-            "legend": _legend_entries(legend_by_site.get(site_id, [])),
+            "legend": legend_entries,
             "more_tiles": more_tiles,
         })
     return pairs
@@ -428,11 +468,12 @@ def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site,
     panel, in a single horizontal row that scrolls and auto-pans -- there is
     no vertical grid to overflow, so no screen-space cap is needed there.
 
-    `legend_by_site` maps a site id to the list of land-cover class ids
-    actually present in its classification (core.lulc.classes_present) --
-    optional and defaulted to `{}` so callers that never populate a uc2 pair's
-    legend (e.g. existing tests) do not have to thread a new required
-    argument through every call site.
+    `legend_by_site` maps a site id to that site's per-class share of its
+    classification (core.lulc.class_shares: class id -> fraction of the
+    scene, summing to 1.0 over the classes actually present) -- optional and
+    defaulted to `{}` so callers that never populate a uc2 pair's legend
+    (e.g. existing tests) do not have to thread a new required argument
+    through every call site.
     """
     legend_by_site = legend_by_site or {}
     uc1_all_tiles = _uc1_all_tiles(uc1_result, registry, tiles_by_site)

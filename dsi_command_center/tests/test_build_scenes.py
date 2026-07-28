@@ -75,7 +75,7 @@ TILES = {
     "port_a": {"optical_after": "tiles/port_a_optical_after.png"},
 }
 
-LEGEND_BY_SITE = {"mine_a": [1, 7, 8]}  # Water, Built Area, Bare Ground
+LEGEND_BY_SITE = {"mine_a": {1: 0.2, 7: 0.5, 8: 0.3}}  # Water, Built Area, Bare Ground
 
 
 def _scene_set(registry, tiles_by_site=TILES, uc1_result=UC1,
@@ -482,6 +482,39 @@ def test_uc2_pair_legend_lists_only_the_classes_present_at_that_site():
     for entry in pair["legend"]:
         assert entry["color"].startswith("#")
         assert len(entry["color"]) == 7
+
+
+def test_uc2_pair_legend_carries_each_class_share_of_the_scene():
+    """LEGEND_BY_SITE gives mine_a shares 0.2/0.5/0.3 (water/built/bare) --
+    the wall must show how much of the scene each class covers, not just
+    that it is present."""
+    payload = _build()
+    pair = payload["scenes"][2]["pairs"][0]
+    by_id = {entry["class_id"]: entry["share_label"] for entry in pair["legend"]}
+    assert by_id == {1: "20%", 7: "50%", 8: "30%"}
+
+
+def test_uc2_pair_legend_share_of_less_than_half_a_percent_reads_as_under_one_percent():
+    """A present class that rounds to 0% would read as "not here", directly
+    contradicting its own legend row -- "<1%" stays honest about both facts
+    at once: present, but below this display's percent-point resolution."""
+    registry = _registry()
+    legend_by_site = {"mine_a": {1: 0.997, 7: 0.003}}
+    scene_set = build_scenes.build_scene_set(
+        registry, UC1, UC2, UC3, TILES, legend_by_site=legend_by_site)
+    pair = scene_set["scenes"][2]["pairs"][0]
+    by_id = {entry["class_id"]: entry["share_label"] for entry in pair["legend"]}
+    assert by_id == {1: "100%", 7: "<1%"}
+
+
+def test_uc2_classification_tile_carries_the_same_legend_as_its_pair():
+    """The lightbox shows a tile in isolation (app.js openLightbox), so the
+    per-class breakdown the pair panel shows must also travel with the
+    classification tile itself, not just live on the pair wrapper."""
+    payload = _build()
+    pair = payload["scenes"][2]["pairs"][0]
+    assert pair["classification_tile"]["legend"] == pair["legend"]
+    assert "legend" not in pair["satellite_tile"]
 
 
 def test_uc2_legend_note_states_the_land_cover_versus_mining_caveat():
