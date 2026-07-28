@@ -62,6 +62,16 @@
       // bounds must map to y=0 and the southern edge to y=height -- invert
       // the fraction, do not just scale it.
       var y = height - (point.lat - bounds[1]) / (bounds[3] - bounds[1]) * height;
+
+      // The radar ping ring is appended before the solid point so the
+      // point paints on top of it (a legible dot with an expanding ring
+      // behind it, not a ring obscuring the dot). Its animation duration
+      // is severity-driven CSS (--pulse-high/medium/clear), not set here --
+      // see .locator__ping--* in styles.css.
+      svg.appendChild(svgEl('circle', {
+        cx: x.toFixed(2), cy: y.toFixed(2), r: 1.6,
+        class: 'locator__ping locator__ping--' + point.status
+      }));
       svg.appendChild(svgEl('circle', {
         cx: x.toFixed(2), cy: y.toFixed(2), r: point.status === 'clear' ? 1.1 : 1.6,
         class: 'locator__point locator__point--' + point.status
@@ -285,14 +295,26 @@
 
     var main = el('div', 'usecase-main');
 
-    var col = el('div', 'pairs-col');
-    if (scene.legend_note) {
-      col.appendChild(el('p', 'legend-note', scene.legend_note));
+    // scene.pairs is the current schema (pipeline/build_scenes.py's
+    // _uc2_pairs, capped at UC2_PAIR_COUNT). A wall.json built before that
+    // migration -- or any other producer that only ever emits scene.tiles --
+    // has no pairs to show; falling back to the same horizontal tile-wall
+    // useCase() renders elsewhere means this scene still shows every site
+    // it was handed instead of silently rendering an empty column.
+    if (scene.pairs && scene.pairs.length) {
+      var col = el('div', 'pairs-col');
+      if (scene.legend_note) {
+        col.appendChild(el('p', 'legend-note', scene.legend_note));
+      }
+      var grid = el('div', 'pairs-grid');
+      scene.pairs.forEach(function (pair) { grid.appendChild(pairEl(pair)); });
+      col.appendChild(grid);
+      main.appendChild(col);
+    } else {
+      var wall = el('div', 'tile-wall');
+      (scene.tiles || []).forEach(function (tile) { wall.appendChild(tileEl(tile)); });
+      main.appendChild(wall);
     }
-    var grid = el('div', 'pairs-grid');
-    (scene.pairs || []).forEach(function (pair) { grid.appendChild(pairEl(pair)); });
-    col.appendChild(grid);
-    main.appendChild(col);
 
     main.appendChild(railEl(scene, data, 'Sites for review'));
 
@@ -334,7 +356,6 @@
     var main = el('div', 'usecase-main');
 
     var wall = el('div', 'tile-wall');
-    wall.setAttribute('data-count', String((scene.tiles || []).length));
     (scene.tiles || []).forEach(function (tile) { wall.appendChild(tileEl(tile)); });
     main.appendChild(wall);
 

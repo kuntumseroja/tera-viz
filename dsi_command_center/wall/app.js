@@ -16,6 +16,18 @@
   var BURN_IN_MS = 15 * 60 * 1000;
   var BURN_IN_STEPS = [0, 1, 0, -1];
 
+  // Horizontal auto-pan: gentle and continuous on an unattended wall, so a
+  // display nobody touches still reveals every tile/pair without input.
+  // Slow on purpose -- this is ambient motion, not a carousel -- with a
+  // pause at each end long enough to read the tiles sitting at that edge
+  // before reversing.
+  var PAN_PX_PER_SEC = 34;
+  var PAN_END_PAUSE_MS = 3200;
+  var COUNT_UP_MS = 700;
+
+  var REDUCE_MOTION = !!(window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
   var state = {
     data: null,
     sceneIndex: 0,
@@ -24,7 +36,8 @@
     paused: false,
     timer: null,
     cursorTimer: null,
-    burnInIndex: 0
+    burnInIndex: 0,
+    panControllers: []
   };
 
   function $(id) { return document.getElementById(id); }
@@ -65,18 +78,36 @@
     $('disclaimer').textContent = state.data.disclaimer;
   }
 
+  // The marquee loops by translating a track holding TWO back-to-back
+  // copies of the same text exactly -50%: when the first copy has scrolled
+  // fully past, the second (identical) copy is sitting exactly where the
+  // first one started, so the jump from -50% back to 0% is invisible. The
+  // duplicate is aria-hidden so a screen reader announces the alert text
+  // once, not twice.
   function renderTicker() {
     var scene = activeSceneSet()[state.sceneIndex];
     var ticker = $('ticker');
     var alerts = scene.alerts || [];
 
+    ticker.textContent = '';
     if (!alerts.length) {
       ticker.hidden = true;
-      ticker.textContent = '';
       return;
     }
     ticker.hidden = false;
-    ticker.textContent = alerts.join('     |     ');
+
+    var text = alerts.join('     |     ');
+    var track = el('div', 'ticker__track');
+    var seg = el('span', 'ticker__seg', text);
+    var dup = el('span', 'ticker__seg ticker__seg--dup', text);
+    dup.setAttribute('aria-hidden', 'true');
+    track.appendChild(seg);
+    track.appendChild(dup);
+    // Duration scales with the text so a long alert string is not whipped
+    // past faster than it can be read (reduced motion switches the ticker
+    // to a static truncated line via CSS, so this duration is moot then).
+    track.style.animationDuration = Math.max(14, Math.round(text.length / 12)) + 's';
+    ticker.appendChild(track);
   }
 
   function renderFilmstrip() {
@@ -101,6 +132,132 @@
     });
   }
 
+  // ---------- Horizontal auto-pan ----------
+  //
+  // Every .tile-wall / .pairs-grid the current scene just rendered scrolls
+  // itself, slowly and continuously, when nobody is at the wall to do it by
+  // hand -- see the brief: "on a wall nobody touches, horizontal content
+  // that needs scrolling should pan on its own." Direction reverses at each
+  // end with a pause long enough to read what is sitting there. Briefing
+  // mode does not run this loop at all -- a presenter drags or arrows
+  // through it instead (see wireDrag() and the Arrow handling in
+  // onKeyDown()) -- and reduced motion skips it entirely in every mode,
+  // leaving native scroll (wheel/trackpad/drag) as the only way to move it.
+
+  // Each entry in state.panControllers is a zero-arg "stop" closure (not a
+  // raw rAF id) precisely so it can always cancel whichever frame is
+  // CURRENTLY outstanding for its container -- a raw id captured once,
+  // pushed once, would go stale the moment the loop scheduled its next
+  // frame, and re-pushing a fresh id on every single animation frame
+  // (i.e. ~2700 times over a 45s scene at 60fps) would grow this array
+  // without bound for no benefit, since cancelling an id whose frame
+  // already ran is a harmless no-op anyway.
+  function stopHorizontalPans() {
+    state.panControllers.forEach(function (stop) { stop(); });
+    state.panControllers = [];
+  }
+
+  function startHorizontalPan(container) {
+    var maxScroll = container.scrollWidth - container.clientWidth;
+    if (maxScroll <= 1) { return; } // fits already -- nothing to pan
+
+    var direction = 1;
+    var pos = container.scrollLeft;
+    var pausedUntil = 0;
+    var lastTs = null;
+    var rafId = null;
+
+    function frame(ts) {
+      if (state.mode !== 'wall') { return; } // mode changed since this loop started
+      if (lastTs === null) { lastTs = ts; }
+      var dt = ts - lastTs;
+      lastTs = ts;
+
+      if (ts >= pausedUntil) {
+        pos += direction * PAN_PX_PER_SEC * (dt / 1000);
+        if (pos >= maxScroll) {
+          pos = maxScroll; direction = -1; pausedUntil = ts + PAN_END_PAUSE_MS;
+        } else if (pos <= 0) {
+          pos = 0; direction = 1; pausedUntil = ts + PAN_END_PAUSE_MS;
+        }
+        container.scrollLeft = pos;
+      }
+      rafId = window.requestAnimationFrame(frame);
+    }
+    rafId = window.requestAnimationFrame(frame);
+    state.panControllers.push(function () { window.cancelAnimationFrame(rafId); });
+  }
+
+  // Briefing-mode dragging: pointer events work for mouse and touch alike,
+  // and native click still fires normally afterward (this never calls
+  // preventDefault), so a tap that does not drag still opens the lightbox.
+  function wireDrag(container) {
+    var dragging = false;
+    var startX = 0;
+    var startScroll = 0;
+
+    container.addEventListener('pointerdown', function (event) {
+      dragging = true;
+      startX = event.clientX;
+      startScroll = container.scrollLeft;
+      container.classList.add('is-dragging');
+      if (container.setPointerCapture) { container.setPointerCapture(event.pointerId); }
+    });
+    container.addEventListener('pointermove', function (event) {
+      if (!dragging) { return; }
+      container.scrollLeft = startScroll - (event.clientX - startX);
+    });
+    function endDrag() {
+      dragging = false;
+      container.classList.remove('is-dragging');
+    }
+    container.addEventListener('pointerup', endDrag);
+    container.addEventListener('pointercancel', endDrag);
+  }
+
+  function setupHorizontalScrollers(root) {
+    var containers = root.querySelectorAll('.tile-wall, .pairs-grid');
+    Array.prototype.forEach.call(containers, function (container) {
+      wireDrag(container);
+      if (state.mode === 'wall' && !REDUCE_MOTION) { startHorizontalPan(container); }
+    });
+  }
+
+  // ---------- Count-up ----------
+  //
+  // "Counters that count up when a scene enters" -- generic over every
+  // headline-style figure on the wall, ranges included ("USD 74-146M" has
+  // two numbers, "2 / 3" has two, "6.3 d" has one with a decimal): every
+  // digit run in the final string ramps from 0 up to itself independently,
+  // formatted back with the same decimal precision it started with, while
+  // every non-numeric character (units, the "USD" prefix, the "/") stays
+  // put. Short (700ms) and eased out so it settles well before a viewer's
+  // eye lands on it, and well before this scene could auto-advance.
+  function animateCountUp(node, finalText) {
+    if (REDUCE_MOTION || !/\d/.test(finalText)) { node.textContent = finalText; return; }
+    var start = null;
+
+    function frame(ts) {
+      if (start === null) { start = ts; }
+      var t = Math.min((ts - start) / COUNT_UP_MS, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      node.textContent = finalText.replace(/\d+(\.\d+)?/g, function (match) {
+        var target = parseFloat(match);
+        var decimals = (match.split('.')[1] || '').length;
+        return (target * eased).toFixed(decimals);
+      });
+      if (t < 1) { window.requestAnimationFrame(frame); }
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  function applyCountUps(root) {
+    var nodes = root.querySelectorAll('.kpi__value, .total-band__value, .var-footer__value');
+    Array.prototype.forEach.call(nodes, function (node) {
+      animateCountUp(node, node.textContent);
+    });
+  }
+
   function renderScene() {
     var scene = activeSceneSet()[state.sceneIndex];
     var body = $('scene-body');
@@ -111,6 +268,7 @@
 
     body.classList.remove('scene-body--entering');
     body.textContent = '';
+    stopHorizontalPans();
 
     // The scene body renderer is isolated from the rest of the chrome: it is
     // the piece most likely to fail (missing renderer script, a scenario's
@@ -127,6 +285,9 @@
       // Force a reflow so the entry transition replays on every scene change.
       void body.offsetWidth;
       body.classList.add('scene-body--entering');
+
+      applyCountUps(body);
+      setupHorizontalScrollers(body);
     } catch (renderError) {
       window.console.error('wall scene body render failed:', renderError);
     }
@@ -169,6 +330,18 @@
     renderFilmstrip();
     restartTimer();
     resetCursor();
+
+    // A running pan loop notices a switch INTO briefing on its own (its
+    // frame() bails out the moment state.mode !== 'wall'), but the reverse
+    // -- switching INTO wall mode -- has nothing to restart the loop until
+    // the next scene change, since renderScene() is what normally wires
+    // this up. Restart it here too so toggling mode ('m') pans immediately
+    // rather than only after the next scene advance.
+    stopHorizontalPans();
+    if (state.mode === 'wall' && !REDUCE_MOTION) {
+      var containers = $('scene-body').querySelectorAll('.tile-wall, .pairs-grid');
+      Array.prototype.forEach.call(containers, startHorizontalPan);
+    }
   }
 
   function resetCursor() {
@@ -336,7 +509,22 @@
       }
       return;
     }
-    if (key === 's' || key === 'S') { cycleScenario(); }
+    if (key === 's' || key === 'S') { cycleScenario(); return; }
+    if (key === 'ArrowLeft' || key === 'ArrowRight') {
+      // The wall itself already auto-pans (see startHorizontalPan); arrow
+      // keys are the Briefing-mode equivalent of a presenter's drag, so
+      // they only drive the strip in Briefing, and never fight the wall's
+      // own auto-pan loop by also nudging it in wall mode. scrollBy()'s
+      // explicit behavior: 'smooth' is unaffected by the .tile-wall/
+      // .pairs-grid CSS deliberately having no scroll-behavior of its own
+      // (see the comment on those rules in styles.css).
+      if (state.mode !== 'briefing') { return; }
+      var container = $('scene-body').querySelector('.tile-wall, .pairs-grid');
+      if (!container) { return; }
+      event.preventDefault();
+      var delta = container.clientWidth * 0.6 * (key === 'ArrowLeft' ? -1 : 1);
+      container.scrollBy({ left: delta, behavior: 'smooth' });
+    }
   }
 
   function startBurnInShift() {

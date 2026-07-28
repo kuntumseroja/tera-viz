@@ -4,8 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DSI Geospatial Risk Command</title>
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="styles.css">
+  <!-- Cache-busted with a build marker, not a live timestamp: this file has
+       no build step, so the marker is bumped by hand whenever tokens.css,
+       styles.css, renderers.js, or app.js change. A kiosk display that is
+       reloaded (or simply left running across a redeploy) must not keep
+       serving a browser-cached copy of an old stylesheet or script next to
+       a freshly fetched data/wall.json -- that mismatch has bitten this
+       project's front end more than once. -->
+  <link rel="stylesheet" href="tokens.css?v=2026-07-28e">
+  <link rel="stylesheet" href="styles.css?v=2026-07-28e">
 </head>
 <body>
   <div id="setup-error" class="setup-error" hidden>
@@ -60,7 +67,7 @@
     <pre id="assumptions-body"></pre>
   </aside>
 
-  <script src="renderers.js"></script>
-  <script src="app.js"></script>
+  <script src="renderers.js?v=2026-07-28e"></script>
+  <script src="app.js?v=2026-07-28e"></script>
 </body>
 </html>
