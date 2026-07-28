@@ -1,0 +1,17 @@
+# PLN TerraMind Demo - Hugging Face Spaces
+# Note: torch is installed separately in Dockerfile (CPU-only wheel)
+
+terratorch==1.1
+diffusers==0.30.0
+streamlit>=1.32.0
+streamlit-folium>=0.18.0
+folium>=0.15.0
+matplotlib>=3.8.0
+numpy>=1.24.0,<2.0.0
+rasterio>=1.3.0
+rioxarray>=0.15.0
+pyproj>=3.5.0
+pystac-client>=0.7.0
+albumentations>=1.3.0
+Pillow>=10.0.0
+fpdf2>=2.7.0

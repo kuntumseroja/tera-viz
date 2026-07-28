@@ -3,3 +3,25 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .superpowers/
+
+# macOS noise
+.DS_Store
+
+# Client engagement material -- decks, meeting minutes. Not for version control.
+deck/
+Meeting_Minutes_*.docx
+
+# Downloaded satellite rasters. Large, re-fetchable via the build, and the wall's
+# own committed artifact (dsi_command_center/wall/data) does not depend on them.
+demo_data/
+
+# Virtualenv
+venv/
+
+# Generated demo outputs, reproducible from the pipelines
+pln_demo/output/
+pln_demo/demo_output/
+*copy.pdf
+
+# Client solution material for the GridFM/PLN engagement
+gridfm/
