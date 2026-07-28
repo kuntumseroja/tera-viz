@@ -48,7 +48,7 @@ DSI_SITES = {
 }
 
 # Maps each DSI_SITES key to a filesystem/GeoJSON-safe slug. Used consistently
-# by data_loader.py, download_dsi_data.py, sar_ingest.py, and
+# by data_loader.py, download_dsi_data.py, geo_core/sar_ingest.py, and
 # generate_synthetic_dataset.py so file names and GeoJSON "id" properties
 # always agree.
 DSI_SITE_SLUGS = {

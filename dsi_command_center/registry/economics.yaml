@@ -1,0 +1,119 @@
+# Value-at-risk assumptions for the DSI Geospatial Risk Command Center.
+#
+# Every entry is a [low, high] range, so every figure the wall shows is a
+# range. Nothing here is audited. This file is displayed verbatim in the
+# wall's Assumptions panel, so treat the comments as user-facing copy.
+
+# WHAT SCOPE THIS FIGURE COVERS.
+# Every value-at-risk figure on this wall covers only the sites in this
+# registry -- it is not a national portfolio figure. This registry's four
+# coal mines are roughly 19% of Indonesia's national coal output, and its
+# coverage of CPO and ferro alloy production is thinner still. A
+# national-scope estimate would therefore be several times larger than what
+# this wall shows. No scaling factor is applied anywhere in this file or in
+# the model: what the wall reports is exactly what these sites produce, not
+# an extrapolation to the country as a whole.
+
+# Indicative export prices per tonne, USD. Wide ranges deliberately span
+# recent multi-year swings rather than pinning a spot price.
+price_usd_per_tonne:
+  coal: [85, 130]           # thermal coal, indicative FOB Indonesia range
+  cpo: [700, 1100]          # crude palm oil, indicative FOB range
+  ferro_alloy: [1200, 1800] # ferronickel, indicative contained-metal basis
+
+# Days of throughput lost when a corridor is exposed, by hazard and band.
+# Derived from typical disruption durations, not from DSI incident records.
+disruption_days:
+  flood:
+    low: [0.5, 1]
+    medium: [1, 3]
+    high: [3, 7]
+  landslide:
+    low: [0.5, 1]
+    medium: [2, 5]
+    high: [5, 14]
+  wildfire:
+    low: [0.5, 1]
+    medium: [1, 4]
+    high: [4, 10]
+  volcanic:
+    low: [0.5, 2]
+    medium: [2, 6]
+    high: [6, 21]
+  seismic:
+    low: [1, 2]
+    medium: [3, 10]
+    high: [10, 30]
+
+# THE MOST CONTESTABLE NUMBER IN THIS SYSTEM.
+# The share of exposed value that earlier warning actually preserves --
+# through pre-positioning, rerouting, and contingency action. This is an
+# assumption, not a measurement, and the range is wide because of that.
+protection_uplift: [0.15, 0.30]
+
+# THE SECOND MOST CONTESTABLE NUMBER IN THIS SYSTEM.
+# How many times a year an exposed corridor actually experiences a
+# disruption serious enough to count -- this is what turns a single-event
+# cost into the annual exposure figure the wall displays. Indonesia's supply
+# corridors carry three recurring hazard seasons that stack across a year:
+# a wet-season flood window (roughly Nov-Mar), a dry-season peat-fire and
+# haze window (roughly Jun-Oct), and background seismic risk along the
+# Sumatra and Sulawesi fault zones that is not seasonal at all. A corridor
+# sitting at meaningful exposure should reasonably clear one to a few
+# qualifying events across a year, not zero and not a monthly occurrence.
+# This is an assumption, not a measurement. This parameter does not close
+# the gap to the program's planning figures; that gap is one of scope --
+# this registry covers twelve sites, the program portfolio is national. See
+# PROVENANCE.md.
+events_per_year: [1, 4]
+
+# How wide a band to display around the central value-at-risk estimate.
+# Rather than multiplying every factor's own [low, high] range straight
+# through -- which would require price, duration, and uplift to all be
+# simultaneously best-case just to produce a "low" figure -- each corridor's
+# range is now `central * (1 - band)` to `central * (1 + band)` around one
+# midpoint-based estimate. This is a single, stated uncertainty margin
+# instead of a compounded tail dressed up as a low estimate.
+uncertainty_band: 0.33
+
+# A corridor is only as good as its worst link, so peak segment exposure
+# dominates, with mean exposure carrying general degradation.
+corridor_weights:
+  max_segment: 0.7
+  mean_segment: 0.3
+
+# How strongly an observed Earth-observation signal (standing water, fresh
+# disturbance near a segment) escalates that segment's static susceptibility.
+# This is what makes use case 1 satellite-driven rather than a GIS overlay.
+eo_gain: 0.4
+
+# Weights for the use case 2 review-priority composite.
+uc2_weights:
+  growth: 0.4      # new disturbed footprint
+  pressure: 0.2    # spatial concentration of disturbance
+  excursion: 0.3   # change falling outside the licensed AOI
+  stress: 0.1      # vegetation stress and flood scarring
+
+# Weights for the use case 3 bottleneck composite.
+uc3_weights:
+  yard_change: 0.3    # stockpile/yard footprint change, an AREA PROXY
+  coastal_flood: 0.4  # observed water and coastal susceptibility
+  access: 0.3         # exposure of approach corridor segments
+
+# Use case 2: days of operational disruption implied by leaving an
+# environmental or operational change finding unmanaged, by review-priority
+# status. Keyed by status, not hazard band, because the driver is a change
+# finding rather than a hazard.
+change_disruption_days:
+  clear: [0, 0.5]
+  medium: [0.5, 2]
+  high: [2, 6]
+
+# Use case 3: days to clear an export bottleneck, by bottleneck status.
+bottleneck_disruption_days:
+  clear: [0, 1]
+  medium: [1, 4]
+  high: [4, 12]
+
+# The wall shows a DATA STALE chip once the build is older than this.
+stale_after_hours: 36

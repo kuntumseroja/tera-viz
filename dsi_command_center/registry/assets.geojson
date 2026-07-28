@@ -1,0 +1,485 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "kideco_paser",
+    "name": "Kideco - Paser",
+    "commodity": "coal",
+    "asset_type": "mine",
+    "lon": 116.15,
+    "lat": -1.6333,
+    "throughput_tpd": 90000.0,
+    "source": "public reference point, approximate to a few km"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       116.139,
+       -1.6443
+      ],
+      [
+       116.161,
+       -1.6443
+      ],
+      [
+       116.161,
+       -1.6223
+      ],
+      [
+       116.139,
+       -1.6223
+      ],
+      [
+       116.139,
+       -1.6443
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "adaro_tabalong",
+    "name": "Adaro - Tabalong",
+    "commodity": "coal",
+    "asset_type": "mine",
+    "lon": 115.4667,
+    "lat": -2.1833,
+    "throughput_tpd": 160000.0,
+    "source": "public reference point, approximate to a few km"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       115.4557,
+       -2.1943
+      ],
+      [
+       115.4777,
+       -2.1943
+      ],
+      [
+       115.4777,
+       -2.1723
+      ],
+      [
+       115.4557,
+       -2.1723
+      ],
+      [
+       115.4557,
+       -2.1943
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "berau_coal",
+    "name": "Berau Coal - Berau",
+    "commodity": "coal",
+    "asset_type": "mine",
+    "lon": 117.35,
+    "lat": 2.05,
+    "throughput_tpd": 70000.0,
+    "source": "public reference point, approximate to a few km"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       117.339,
+       2.039
+      ],
+      [
+       117.361,
+       2.039
+      ],
+      [
+       117.361,
+       2.061
+      ],
+      [
+       117.339,
+       2.061
+      ],
+      [
+       117.339,
+       2.039
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "bukit_asam",
+    "name": "Bukit Asam - Muara Enim",
+    "commodity": "coal",
+    "asset_type": "mine",
+    "lon": 103.78,
+    "lat": -3.75,
+    "throughput_tpd": 80000.0,
+    "source": "public reference point, approximate to a few km"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.769,
+       -3.761
+      ],
+      [
+       103.791,
+       -3.761
+      ],
+      [
+       103.791,
+       -3.739
+      ],
+      [
+       103.769,
+       -3.739
+      ],
+      [
+       103.769,
+       -3.761
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "rokan_hulu",
+    "name": "Rokan Hulu Estate",
+    "commodity": "cpo",
+    "asset_type": "plantation",
+    "lon": 100.7833,
+    "lat": 0.9833,
+    "throughput_tpd": 2400.0,
+    "source": "public reference point, approximate to a few km"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       100.7723,
+       0.9723
+      ],
+      [
+       100.7943,
+       0.9723
+      ],
+      [
+       100.7943,
+       0.9943
+      ],
+      [
+       100.7723,
+       0.9943
+      ],
+      [
+       100.7723,
+       0.9723
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pelalawan",
+    "name": "Pelalawan Estate and Mill",
+    "commodity": "cpo",
+    "asset_type": "mill",
+    "lon": 102.0,
+    "lat": -0.15,
+    "throughput_tpd": 3100.0,
+    "source": "public reference point, approximate to a few km"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.989,
+       -0.161
+      ],
+      [
+       102.011,
+       -0.161
+      ],
+      [
+       102.011,
+       -0.139
+      ],
+      [
+       101.989,
+       -0.139
+      ],
+      [
+       101.989,
+       -0.161
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "kotawaringin",
+    "name": "Kotawaringin Estate",
+    "commodity": "cpo",
+    "asset_type": "plantation",
+    "lon": 111.6667,
+    "lat": -2.65,
+    "throughput_tpd": 2800.0,
+    "source": "public reference point, approximate to a few km"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       111.6557,
+       -2.661
+      ],
+      [
+       111.6777,
+       -2.661
+      ],
+      [
+       111.6777,
+       -2.639
+      ],
+      [
+       111.6557,
+       -2.639
+      ],
+      [
+       111.6557,
+       -2.661
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "imip_morowali",
+    "name": "IMIP Morowali",
+    "commodity": "ferro_alloy",
+    "asset_type": "smelter",
+    "lon": 121.95,
+    "lat": -2.62,
+    "throughput_tpd": 11000.0,
+    "source": "public reference point, approximate to a few km"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       121.939,
+       -2.631
+      ],
+      [
+       121.961,
+       -2.631
+      ],
+      [
+       121.961,
+       -2.609
+      ],
+      [
+       121.939,
+       -2.609
+      ],
+      [
+       121.939,
+       -2.631
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "konawe_smelter",
+    "name": "Konawe Smelter",
+    "commodity": "ferro_alloy",
+    "asset_type": "smelter",
+    "lon": 122.15,
+    "lat": -3.95,
+    "throughput_tpd": 6000.0,
+    "source": "public reference point, approximate to a few km"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       122.139,
+       -3.961
+      ],
+      [
+       122.161,
+       -3.961
+      ],
+      [
+       122.161,
+       -3.939
+      ],
+      [
+       122.139,
+       -3.939
+      ],
+      [
+       122.139,
+       -3.961
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "tarahan_terminal",
+    "name": "Tarahan Coal Terminal",
+    "commodity": "coal",
+    "asset_type": "port",
+    "lon": 105.3167,
+    "lat": -5.5333,
+    "throughput_tpd": 70000.0,
+    "source": "public reference point, approximate to a few km"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       105.3057,
+       -5.5443
+      ],
+      [
+       105.3277,
+       -5.5443
+      ],
+      [
+       105.3277,
+       -5.5223
+      ],
+      [
+       105.3057,
+       -5.5223
+      ],
+      [
+       105.3057,
+       -5.5443
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "taboneo_anchorage",
+    "name": "Taboneo Anchorage",
+    "commodity": "coal",
+    "asset_type": "port",
+    "lon": 114.45,
+    "lat": -3.7,
+    "throughput_tpd": 150000.0,
+    "source": "public reference point, approximate to a few km"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       114.439,
+       -3.711
+      ],
+      [
+       114.461,
+       -3.711
+      ],
+      [
+       114.461,
+       -3.689
+      ],
+      [
+       114.439,
+       -3.689
+      ],
+      [
+       114.439,
+       -3.711
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "dumai_terminal",
+    "name": "Dumai Terminal",
+    "commodity": "cpo",
+    "asset_type": "port",
+    "lon": 101.45,
+    "lat": 1.68,
+    "throughput_tpd": 5200.0,
+    "source": "public reference point, approximate to a few km"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.439,
+       1.669
+      ],
+      [
+       101.461,
+       1.669
+      ],
+      [
+       101.461,
+       1.691
+      ],
+      [
+       101.439,
+       1.691
+      ],
+      [
+       101.439,
+       1.669
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

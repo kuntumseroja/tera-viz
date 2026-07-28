@@ -1,0 +1,1309 @@
+/* Layout for the DSI wall. Read from 3-8 metres: large type, high contrast,
+   generous spacing, and no element below the 20px floor set in tokens.css.
+
+   Font stacks are local only -- no web font, no CDN, no @font-face. The wall
+   must render identically offline. Same for the liquid-glass background
+   below: pure CSS gradients, no image asset. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* The HTML `hidden` attribute is used throughout (#wall, #setup-error,
+   #lightbox, #assumptions, chips, ticker) to gate visibility. Several of
+   those elements also carry a class that sets an explicit `display` value
+   (flex/grid) for when they ARE shown. Per the CSS cascade, an author rule
+   of equal specificity to the UA stylesheet's `[hidden] { display: none }`
+   wins regardless of source order, so without this override every one of
+   those elements renders visible even while `hidden` is set. This must stay
+   first so nothing later in the file can out-specificity it back open. */
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--ui-background);
+  color: var(--text-02);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: var(--fs-body);
+  overflow: hidden;
+}
+
+body.is-cursor-hidden { cursor: none; }
+
+/* ---------- Aurora field ----------
+   A slow-drifting gradient layer behind the whole wall -- this is the thing
+   the glass panels actually blur. Fixed and behind everything (z-index -1),
+   built from three radial blobs in categorical hues that are deliberately
+   NOT the status palette, so ambient background motion is never mistakable
+   for a status signal. background-color (not a fourth background-image
+   layer) supplies the flat --ui-background base: background-image's value
+   is a list of <image> (gradients, url(), etc.), and a plain colour is not
+   an <image>, so appending one to that comma list is invalid CSS.
+   background-color already paints behind every background-image layer by
+   spec, with no extra syntax needed.
+
+   Two bugs verification caught here, both worth leaving a record of because
+   neither produced a console error -- the layer just silently stopped
+   rendering while every other rule kept working:
+
+   1. Colours are literal rgba(), not rgba(var(--aurora-blue), a). The
+      indirected form (a custom property holding a bare "R, G, B" triplet,
+      substituted into rgba()'s argument list) is legal per CSS Color 4 and
+      works in current Chrome/Firefox/Safari, but was invalid at
+      computed-value time in the engine this wall was actually checked in.
+
+   2. var(--ui-background) is background-COLOR, not a fourth background-image
+      layer -- see above.
+
+   Together these two meant the ENTIRE background-image declaration fell
+   back to "none" -- not just the invalid piece -- deleting the whole aurora
+   layer. tokens.css's --aurora-blue/teal/violet triplets are kept as the
+   documented source values; these two rules are where they actually get
+   spent, now as literal rgba(). */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-color: var(--ui-background);
+  background-image:
+    radial-gradient(60rem 45rem at 18% 22%, rgba(69, 137, 255, 0.32), transparent 60%),
+    radial-gradient(52rem 42rem at 82% 70%, rgba(61, 219, 217, 0.20), transparent 62%),
+    radial-gradient(50rem 50rem at 65% 8%, rgba(138, 63, 252, 0.18), transparent 58%);
+  background-repeat: no-repeat;
+  background-size: 140% 140%, 150% 150%, 130% 130%;
+  animation: aurora-drift 100s ease-in-out infinite alternate;
+  will-change: background-position;
+}
+
+/* A second, slower and dimmer layer moving on its own path for parallax
+   depth -- two flat blobs drifting at different rates read as atmosphere,
+   one alone reads as a single spotlight. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(70rem 40rem at 30% 85%, rgba(138, 63, 252, 0.10), transparent 65%),
+    radial-gradient(46rem 46rem at 90% 15%, rgba(69, 137, 255, 0.12), transparent 60%);
+  background-repeat: no-repeat;
+  background-size: 160% 160%, 150% 150%;
+  animation: aurora-drift-slow 150s ease-in-out infinite alternate;
+  will-change: background-position;
+}
+
+@keyframes aurora-drift {
+  0%   { background-position: 0% 10%, 100% 90%, 40% 0%; }
+  50%  { background-position: 30% 55%, 65% 40%, 15% 65%; }
+  100% { background-position: 90% 30%, 20% 75%, 75% 20%; }
+}
+
+@keyframes aurora-drift-slow {
+  0%   { background-position: 10% 90%, 85% 10%; }
+  100% { background-position: 60% 30%, 25% 70%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
+}
+
+.wall {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto auto;
+  gap: var(--space-2);
+  height: 100vh;
+  padding: var(--space-3) var(--space-4);
+  transition: transform 1s linear;  /* burn-in shift, imperceptible */
+}
+
+/* ---------- Header ---------- */
+
+.wall-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-top);
+  box-shadow: var(--shadow-panel);
+}
+
+.wall-header__title {
+  margin: 0;
+  font-size: var(--fs-panel);
+  font-weight: 600;
+  color: var(--text-01);
+  letter-spacing: 0.01em;
+}
+
+.wall-header__subtitle {
+  margin: 0.2rem 0 0;
+  font-size: var(--fs-body);
+  color: var(--text-helper);
+}
+
+.wall-header__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-body);
+  color: var(--text-helper);
+  white-space: nowrap;
+}
+
+.chip {
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  padding: 0.2rem 0.8rem;
+  font-size: var(--fs-body);
+  letter-spacing: 0.08em;
+  color: var(--text-02);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.chip--stale {
+  border-color: var(--support-warning);
+  color: var(--support-warning);
+  animation: pulse-glow-medium var(--pulse-medium) ease-in-out infinite;
+}
+
+.chip--scenario {
+  border-color: var(--interactive);
+  color: var(--interactive);
+}
+
+/* ---------- Scene transition ----------
+   More character than a fade: the incoming scene drifts in from the right
+   (reinforcing the wall's own left-to-right, horizontal-panning grammar)
+   while a soft focus pull (blur-in) and a one-shot specular sheen sweep
+   across it -- the "active panel" glint the brief asks for, replayed on
+   every scene change rather than a static effect. Both are keyed to
+   --transition-scene, so prefers-reduced-motion (0ms) collapses them to an
+   instant, still swap. */
+
+.scene-body { min-height: 0; position: relative; }
+
+.scene-body--entering .scene {
+  animation: scene-enter var(--transition-scene) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.scene-body--entering .scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(115deg,
+    transparent 40%, rgba(244, 244, 244, 0.10) 48%,
+    rgba(244, 244, 244, 0.16) 50%, rgba(244, 244, 244, 0.10) 52%, transparent 60%);
+  background-size: 300% 300%;
+  background-position: 120% 0%;
+  animation: sheen-sweep calc(var(--transition-scene) * 2.2) ease-out both;
+}
+
+@keyframes scene-enter {
+  from { opacity: 0; transform: translateX(3vw) scale(0.985); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes sheen-sweep {
+  from { background-position: 120% 0%; opacity: 1; }
+  to   { background-position: -20% 0%; opacity: 0; }
+}
+
+.scene { height: 100%; }
+
+/* ---------- Use-case scene: tile wall dominant ---------- */
+
+.scene--usecase {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.kpi-rail {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+}
+
+.kpi {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  border-left: 4px solid var(--interactive);
+  box-shadow: var(--shadow-panel), inset 0 1px 0 var(--glass-border-top);
+  padding: var(--space-2) var(--space-3);
+}
+
+.kpi--high { border-left-color: var(--status-high); }
+.kpi--medium { border-left-color: var(--status-medium); }
+.kpi--clear { border-left-color: var(--status-clear); }
+.kpi--neutral { border-left-color: var(--ui-03); }
+
+/* Headline-figure shimmer: a soft highlight band drifts across the number
+   on a slow, ambient cycle -- "alive" without ever competing with the digits
+   themselves (base colour and shimmer peak are both light-on-dark, so the
+   sweep only ever brightens the figure, never dims it below its resting
+   contrast). Disabled under reduced motion at the end of this file, which
+   pins the gradient to its resting frame instead of animating it. */
+.kpi__value {
+  display: block;
+  font-size: var(--fs-kpi);
+  font-weight: 600;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-01);
+  background-image: linear-gradient(100deg,
+    var(--text-01) 30%, #ffffff 45%, var(--text-01) 60%);
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: value-shimmer 5s ease-in-out infinite;
+}
+
+@keyframes value-shimmer {
+  0%, 15%  { background-position: 130% 0; }
+  55%, 100% { background-position: -30% 0; }
+}
+
+.kpi__label {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: var(--fs-body);
+  color: var(--text-helper);
+  letter-spacing: 0.06em;
+}
+
+/* D+ : imagery takes roughly three quarters of the width. */
+.usecase-main {
+  display: grid;
+  grid-template-columns: 3.2fr 1fr;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+/* ---------- Horizontal tile wall ----------
+   This is a showcase on a command-center wall, not a page: content that
+   does not fit the width flows sideways and scrolls horizontally, it never
+   wraps into more rows to cram itself down to a fixed height. A single
+   flex row replaces the old per-tile-count grid-column/grid-row lookup
+   table (that table existed only to keep a *vertical* grid legible as tile
+   count grew -- a horizontal strip does not have that problem: every tile
+   keeps the same comfortable width and fills the full track height
+   regardless of how many sites are on the wall this build). Width is a
+   clamp so tiles stay a legible size at 1920 width and do not balloon
+   uselessly wide on a 5120 ultrawide; height is 100% of whatever the grid
+   row above it hands the tile wall.
+
+   app.js drives the horizontal position: on the wall it pans on its own,
+   slowly and continuously; in Briefing mode a presenter drags or uses the
+   arrow keys instead (see below, shared with the pairs-grid).
+
+   No CSS scroll-behavior here, deliberately: Chrome applies scroll-behavior
+   to a DIRECT `element.scrollLeft = x` assignment, not just to the
+   scrollTo()/scrollBy() APIs -- and the auto-pan loop in app.js writes
+   scrollLeft every animation frame. Under scroll-behavior: smooth, each of
+   those ~0.5px-per-frame writes would kick off its own smoothed scroll
+   animation that the NEXT frame's write immediately supersedes, so the
+   element chases a constantly-receding target and barely moves at all.
+   Direct assignment stays instant (the default, this rule's absence); the
+   one place that still wants an eased motion -- a Briefing-mode arrow-key
+   page jump -- asks for it explicitly per call via
+   scrollBy({..., behavior: 'smooth'}) in app.js, which is unaffected by
+   this. */
+.tile-wall,
+.pairs-grid {
+  display: flex;
+  gap: var(--space-2);
+  min-height: 0;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tile-wall::-webkit-scrollbar,
+.pairs-grid::-webkit-scrollbar { display: none; height: 0; }
+
+/* Briefing mode is the only mode where a human touches this strip directly
+   (the wall itself auto-pans, see app.js); "grab" signals it is draggable
+   the moment a presenter's cursor crosses it. */
+body.is-wall-mode .tile-wall,
+body.is-wall-mode .pairs-grid { cursor: default; }
+.tile-wall, .pairs-grid { cursor: grab; }
+.tile-wall.is-dragging, .pairs-grid.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.tile {
+  position: relative;
+  margin: 0;
+  flex: 0 0 clamp(13rem, 20vw, 26rem);
+  overflow: hidden;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  border-top-width: 4px;
+  box-shadow: var(--shadow-panel);
+  min-height: 0;
+}
+
+.tile--high { border-top-color: var(--status-high); }
+.tile--medium { border-top-color: var(--status-medium); }
+.tile--clear { border-top-color: var(--status-clear); }
+
+.tile:focus-visible { outline: 3px solid var(--interactive); outline-offset: 2px; }
+
+.tile__img { position: relative; z-index: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* A thin, faint light band drifting down the imagery -- the "live feed"
+   suggestion the brief asks for. mix-blend-mode: overlay means it only ever
+   brightens, and only by a sliver, so it never washes out the image or the
+   caption printed over it (the caption sits at z-index 2, above this). */
+.tile::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 30%;
+  top: -35%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    transparent, rgba(244, 244, 244, 0.14) 50%, transparent);
+  mix-blend-mode: overlay;
+  animation: scanline-sweep 6s linear infinite;
+}
+
+@keyframes scanline-sweep {
+  from { top: -35%; }
+  to   { top: 125%; }
+}
+
+.tile__unavailable {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 100%;
+  padding: var(--space-2);
+  text-align: center;
+  color: var(--text-helper);
+  background: repeating-linear-gradient(
+    45deg, var(--ui-01), var(--ui-01) 10px, var(--ui-02) 10px, var(--ui-02) 20px);
+}
+
+.tile__unavailable-note { font-size: var(--fs-tile); }
+
+/* Fixed single-line height, always: a caption that is allowed to wrap grows
+   taller with tile count (more columns, narrower tiles, longer wraps), and
+   that growth has no natural ceiling -- a long enough label can still need
+   a 3rd line even after the metric is dropped (see the land-use scene's
+   "Pelalawan Estate and Mill - changed areas"). Truncating the label with
+   ellipsis instead means the caption's height never depends on label length
+   or tile width at all. The full label is still on the figure's aria-label
+   for anyone who needs the untruncated text.
+
+   The caption is now two stacked rows -- the original label/status/metric
+   row (.tile__caption-head) plus the analysis line below it
+   (.tile__analysis) -- but each row is independently pinned to a single
+   line for the same reason: two fixed-height lines still have a hard
+   ceiling on the caption band's total height, so it can never grow enough
+   to clip itself against the tile's own overflow:hidden or eat past the
+   tile into the wall's fixed grid track. */
+.tile__caption {
+  position: absolute;
+  z-index: 2;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.5rem 0.8rem;
+  background: rgba(15, 15, 15, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: inset 0 1px 0 rgba(244, 244, 244, 0.08);
+}
+
+.tile__caption-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: var(--fs-tile);
+}
+
+.tile__label {
+  color: var(--text-01);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.tile__metric {
+  margin-left: auto;
+  color: var(--text-02);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex: none;
+}
+
+/* The analysis line is interpretive prose (what the imagery shows and
+   means), not a short identifying label like .tile__label or
+   .tile__metric -- so unlike them it does NOT get the 16px tile-label
+   exception (tokens.css: --fs-tile is documented "tile labels only"). It
+   sits at the 20px body-text floor instead, and is truncated to one line
+   with ellipsis for the same reason the label is: a fixed line height keeps
+   the caption band's total height bounded regardless of tile width or
+   sentence length, so it never clips against the tile's overflow:hidden or
+   grows the caption enough to crowd out the image. */
+.tile__analysis {
+  /* .tile__caption is a column flex container, and a flex item's default
+     min-width is auto (its content size), NOT 0 -- for a white-space:nowrap
+     line that means the browser refuses to shrink it below the sentence's
+     full rendered width no matter what overflow/text-overflow say, so the
+     line pokes out past the tile on both sides instead of eliding. Same fix
+     as .tile__label's min-width: 0 below, just on the other axis. */
+  min-width: 0;
+  margin: 0;
+  color: var(--text-02);
+  font-size: var(--fs-body);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The overview's panels are the narrowest tiles anywhere on the wall (see
+   the .panel__tiles .tile__metric comment above, which drops the metric
+   there for the same reason) and the shortest -- .panel's tile row is a
+   minmax(0, 1fr) track sharing space with the bullets and footer below it,
+   not the tall dedicated tile-wall grid the three use-case scenes give
+   their tiles. The three use-case scenes (uc1/uc2/uc3), where every tile
+   analysis must render, keep the line; the overview infographic drops it
+   here rather than risk it clipping in that tighter track. */
+.panel__tiles .tile__analysis { display: none; }
+
+/* Status is colour PLUS text, always -- and inside the tile caption it must
+   never be the thing that shrinks: flex: none keeps it at its own content
+   width so only the label (which truncates) gives up space. */
+.status { display: inline-flex; align-items: center; gap: 0.4rem; flex: none; }
+
+/* Status dots pulse -- severity drives the rhythm, not just the colour:
+   high risk breathes fast and bright (urgent), clear breathes slow and dim
+   (baseline, still alive). The dot's own box-shadow is the glow that
+   pulses; width/height/background stay fixed so the dot's footprint in the
+   caption layout never shifts. */
+.status__dot {
+  width: 0.7rem; height: 0.7rem;
+  border-radius: 50%;
+  flex: none;
+}
+
+.status__dot--high {
+  background: var(--status-high);
+  --dot-glow: rgba(250, 77, 86, 0.6);
+  animation: pulse-dot var(--pulse-high) ease-in-out infinite;
+}
+
+.status__dot--medium {
+  background: var(--status-medium);
+  --dot-glow: rgba(241, 194, 27, 0.55);
+  animation: pulse-dot var(--pulse-medium) ease-in-out infinite;
+}
+
+.status__dot--clear {
+  background: var(--status-clear);
+  --dot-glow: rgba(66, 190, 101, 0.5);
+  animation: pulse-dot var(--pulse-clear) ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%   { box-shadow: 0 0 0 0 var(--dot-glow); transform: scale(1); }
+  50%  { box-shadow: 0 0 0 0.4rem transparent; transform: scale(1.12); }
+  100% { box-shadow: 0 0 0 0 transparent; transform: scale(1); }
+}
+
+@keyframes pulse-glow-medium {
+  0%, 100% { box-shadow: 0 0 0 rgba(241, 194, 27, 0); }
+  50%      { box-shadow: 0 0 0.6rem rgba(241, 194, 27, 0.45); }
+}
+
+.status__text { color: var(--text-02); white-space: nowrap; }
+
+/* ---------- Right rail: locator demoted, watchlist ---------- */
+
+/* The locator and watchlist rows used to be "auto 1fr auto": the locator's
+   auto track sized itself to the SVG's full natural height (width-driven,
+   via its fixed 100:60 aspect ratio) with no ceiling, so on a rail this
+   narrow the locator alone could claim most of the column, and the 1fr
+   watchlist track -- which cannot shrink its own content, only clip it via
+   overflow: hidden -- was left with whatever pixels happened to remain.
+   Raising the watchlist and disclaimer text to the legibility floor (see
+   .rail-list__row, .var-footer__note below) made every track taller at
+   once, so that remainder could (and did) collapse to a sliver with the
+   watchlist rows clipped clean out of view -- the exact kind of silent
+   information loss this pass exists to close, just relocated to a new
+   element. The locator now has an explicit height cap (see .locator) so its
+   track is bounded instead of content-driven, and the watchlist gets a
+   guaranteed floor via minmax() so it always keeps room for a few rows. */
+.usecase-rail {
+  display: grid;
+  grid-template-rows: auto minmax(11rem, 1fr) auto;
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+.rail-label {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-body);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--text-helper);
+}
+
+.locator-box, .rail-list {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-top);
+  box-shadow: var(--shadow-panel);
+  padding: var(--space-2);
+  min-height: 0;
+}
+
+/* A fixed height (not "auto") caps this track instead of letting the SVG's
+   width-driven 100:60 aspect ratio claim as much of the rail column as its
+   resolved width happens to demand -- see the .usecase-rail comment above.
+   preserveAspectRatio="xMidYMid meet" (set in renderers.js) letterboxes the
+   graticule within this fixed box rather than distorting it. */
+.locator { width: 100%; height: 6rem; display: block; overflow: visible; }
+.locator__grid { stroke: var(--ui-03); stroke-width: 0.15; }
+.locator__point--high { fill: var(--status-high); }
+.locator__point--medium { fill: var(--status-medium); }
+.locator__point--clear { fill: var(--status-clear); }
+
+/* Live radar ping: a second, larger ring per point that expands and fades
+   on loop -- severity sets the tempo the same way it does for the caption
+   status dots (see .status__dot--* / --pulse-* tokens), so a high-exposure
+   site pings visibly faster than a clear one. transform-box/transform-origin
+   let the SVG scale each ring from its own centre rather than the
+   viewBox's (0,0), which is what "transform: scale()" would use by default
+   on an SVG shape. Fill is none -- an expanding ring, not a spreading disc,
+   reads as a radar sweep rather than a growing dot. */
+.locator__ping {
+  fill: none;
+  stroke-width: 0.6;
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.locator__ping--high { stroke: var(--status-high); animation: radar-ping var(--pulse-high) ease-out infinite; }
+.locator__ping--medium { stroke: var(--status-medium); animation: radar-ping var(--pulse-medium) ease-out infinite; }
+.locator__ping--clear { stroke: var(--status-clear); animation: radar-ping var(--pulse-clear) ease-out infinite; }
+
+@keyframes radar-ping {
+  0%   { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+.rail-list { overflow: hidden; }
+
+.rail-list__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem var(--space-2);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--glass-border);
+  font-size: var(--fs-body);
+}
+
+.rail-list__name { color: var(--text-01); }
+.rail-list__value { grid-column: 1 / -1; color: var(--text-helper); font-variant-numeric: tabular-nums; }
+
+.var-footer {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  border-left: 4px solid var(--interactive);
+  box-shadow: var(--shadow-panel);
+  padding: var(--space-2);
+}
+
+.var-footer__value {
+  display: block;
+  font-size: var(--fs-panel);
+  color: var(--text-01);
+  font-variant-numeric: tabular-nums;
+}
+
+.var-footer__scope {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: var(--fs-body);
+  color: var(--text-02);
+}
+
+.var-footer__note {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: var(--fs-body);
+  color: var(--text-helper);
+}
+
+/* ---------- Use case 2: satellite / classification pair panels ----------
+
+   Replaces a 9-site x 4-kind, 36-tile grid (postage stamps at 3-8 metres,
+   no legend, no stated relationship between the satellite photo and the
+   colour-blotched classification tile beside it) with large panels: one
+   site per panel, its current satellite photo beside the model's
+   land-cover classification of that same scene, a legend of only the
+   classes that scene actually contains, and a plain-English caption. Every
+   monitored site gets a panel (pipeline/build_scenes.py's _uc2_pairs is no
+   longer capped) -- a mature, stable mine correctly ranks below an
+   actively-expanding site by review priority, but this is a command-center
+   display of every site, not just the fastest-changing ones. scene.coverage_note
+   states that every site is shown, worst first. */
+
+/* Sits directly on the aurora field, not inside a card -- given a glass
+   backing anyway so the "showing top N of M" cut is never at the mercy of
+   whatever colour is drifting behind it at that moment. */
+.coverage-note {
+  display: inline-block;
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--text-helper);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  padding: 0.3rem var(--space-2);
+}
+
+.pairs-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+.legend-note {
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--text-helper);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  border-left: 4px solid var(--interactive);
+  box-shadow: var(--shadow-panel);
+  padding: var(--space-2);
+}
+
+/* A single row, not a 2x2 split -- splitting the same vertical budget into
+   two rows roughly halves each panel's height and starves its images (the
+   entire point of this redesign) to make room for the header/legend/
+   caption/more-imagery text every panel also carries.
+
+   This row shares the same horizontal-scroll rule as .tile-wall (see
+   "Horizontal tile wall" above): each .pair below gets a generous flexible
+   width with a floor (flex: 1 1 20rem; min-width: 20rem). With few enough
+   panels to fit the viewport they grow to share the available width edge
+   to edge with no scrollbar; every monitored site now gets a panel (see
+   pipeline/build_scenes.py's _uc2_pairs), so on a typical build there are
+   more than fit one screen -- those extra panels flow sideways past their
+   20rem floor rather than shrinking into illegibility, and the row scrolls
+   (auto-panning on an unattended wall, draggable in Briefing mode -- see
+   app.js) to reveal them.
+   .pairs-col is a flex column (legend-note, then this row) -- without an
+   explicit flex-grow the row would size to its own content's min-height
+   instead of filling the leftover column height, and every .pair inside
+   it (whose own rows depend on a definite parent height, see .pair's
+   minmax(0, 1fr) image row) would collapse toward zero. */
+.pairs-grid {
+  flex: 1 1 auto;
+  gap: var(--space-3);
+}
+
+.pair {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  gap: var(--space-1);
+  flex: 1 1 20rem;
+  min-width: 20rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  border-top-width: 4px;
+  box-shadow: var(--shadow-panel);
+  padding: var(--space-2);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pair--high { border-top-color: var(--status-high); }
+.pair--medium { border-top-color: var(--status-medium); }
+.pair--clear { border-top-color: var(--status-clear); }
+
+.pair__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.pair__name {
+  font-size: var(--fs-panel);
+  font-weight: 600;
+  color: var(--text-01);
+}
+
+.pair__images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+.pair-image {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-height: 0;
+}
+
+.pair-image:focus-visible { outline: 3px solid var(--interactive); outline-offset: 2px; }
+
+/* Short identifying label (what this image IS), not the interpretive
+   caption -- so it takes the 16px tile-label exception, same rule
+   .tile__label already uses. */
+.pair-image__kicker {
+  margin: 0;
+  font-size: var(--fs-tile);
+  color: var(--text-helper);
+  letter-spacing: 0.03em;
+}
+
+.pair-image__frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--ui-02);
+  border: 1px solid var(--ui-03);
+}
+
+.pair-image__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.pair-image .tile__unavailable { height: 100%; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem var(--space-2);
+}
+
+.legend__item { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+.legend__swatch {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: none;
+  border-radius: 2px;
+  border: 1px solid rgba(244, 244, 244, 0.25);
+}
+
+/* Class name is a short identifying label (same exception as the tile
+   label and the image kicker above), not interpretive prose. */
+.legend__name { font-size: var(--fs-tile); color: var(--text-02); }
+
+/* The executive-facing sentence: what changed, in plain words, then the
+   number (see build_scenes._tile_analysis). Clamped to two lines so a long
+   site name/sentence combination cannot grow the panel past its fixed grid
+   track -- the same fixed-height reasoning .tile__analysis already uses,
+   just wrapped instead of truncated to one line, since a pair panel has far
+   more room than a dense tile. */
+.pair__caption {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.3;
+  color: var(--text-01);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.pair-more {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* "Also available:" reads as a section label (like .rail-label), which
+   would put it at the 20px body floor rather than the short-identifying-
+   label exception -- but at a ~415px panel width that wraps the row to two
+   lines, taking height directly from the images beside it, the entire
+   point of this redesign. It stays for screen readers (renderers.js's
+   moreTilesEl also sets an aria-label on the wrapper) via the standard
+   visually-hidden pattern, not a visible row. */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pair-more__btn {
+  background: var(--ui-02);
+  border: 1px solid var(--ui-03);
+  color: var(--text-02);
+  font: inherit;
+  font-size: var(--fs-tile);
+  padding: 0.2rem 0.7rem;
+  cursor: pointer;
+}
+
+.pair-more__btn:hover,
+.pair-more__btn:focus-visible {
+  border-color: var(--interactive);
+  color: var(--interactive);
+  outline: none;
+}
+
+/* ---------- Overview scene: the reference triptych ---------- */
+
+.scene--overview {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+/* tiles and bullets both get an explicit fr share of whatever height is left
+   after the head and footer. An "auto" row sized from the tiles' own
+   aspect-ratio content was tried and rejected: the row's auto-track size and
+   the aspect-ratio content's rendered size were computed from two different
+   passes and disagreed, so the tile image overflowed into the bullet list
+   below it. Explicit fr rows on both, with height:100% + object-fit: cover
+   doing the cropping (the same pattern the tile-wall already uses), can
+   never disagree with their own container by construction. */
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1.4fr) auto;
+  gap: var(--space-2);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-top);
+  box-shadow: var(--shadow-panel);
+  padding: var(--space-3);
+  min-height: 0;
+}
+
+.panel__head { display: flex; gap: var(--space-2); align-items: flex-start; }
+
+.panel__number {
+  flex: none;
+  width: 2.2rem; height: 2.2rem;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--interactive);
+  color: var(--ui-background);
+  font-weight: 600;
+  font-size: var(--fs-body);
+}
+
+.panel__title {
+  margin: 0;
+  font-size: var(--fs-panel);
+  font-weight: 600;
+  color: var(--text-01);
+  line-height: 1.15;
+}
+
+.panel__subtitle { margin: 0.2rem 0 0; font-size: var(--fs-body); color: var(--text-helper); }
+
+.panel__tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+/* Each overview panel is only two tiles wide inside a three-panel triptych,
+   which makes these the narrowest tiles anywhere on the wall -- narrower
+   even than the land-use scene's dense grids. The status text alone (e.g.
+   "High exposure") plus the metric already exceeds that width before the
+   label gets a single pixel, which crushes the label to zero width instead
+   of a readable truncation. The per-tile metric duplicates the panel's own
+   var-footer total immediately below it, so drop it here the same way the
+   dense tile-wall grids do, freeing the width for the label and status. */
+.panel__tiles .tile__metric { display: none; }
+
+.panel__bullets { margin: 0; padding-left: 1.2rem; color: var(--text-02); line-height: 1.6; }
+.panel__bullets li { margin-bottom: 0.4rem; }
+
+/* Deliberately solid, not glass: this is the wall's single most important
+   figure, and an opaque high-contrast band beats translucency here. The
+   shimmer below lives on a ::before behind the text (z-index 0, text content
+   promoted to z-index 1) precisely so it can never touch -- and never risk
+   diluting -- the dark-on-blue contrast of the number itself; it only ever
+   glints across the solid backdrop. */
+.total-band {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  background: var(--interactive);
+  color: var(--ui-background);
+  padding: var(--space-2) var(--space-4);
+  box-shadow: var(--shadow-panel), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.total-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(100deg,
+    transparent 35%, rgba(255, 255, 255, 0.4) 48%,
+    rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0.4) 52%, transparent 65%);
+  background-size: 250% 100%;
+  mix-blend-mode: soft-light;
+  animation: value-shimmer 6s ease-in-out infinite;
+}
+
+.total-band__label { position: relative; z-index: 1; font-size: var(--fs-body); letter-spacing: 0.08em; }
+
+.total-band__figure {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.total-band__value { font-size: var(--fs-headline); line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* The scope qualifier sits directly under the figure it qualifies -- e.g.
+   "across 12 monitored sites" under a USD figure that a national-scope deck
+   frames very differently. --fs-body, not --fs-tile: this is exactly the
+   caveat the legibility floor in the design exists to protect, sitting right
+   beside a headline-sized number on a wall read from 3-8 metres. */
+.total-band__scope {
+  font-size: var(--fs-body);
+  color: var(--ui-background);
+  opacity: 0.8;
+}
+
+/* ---------- Ticker, filmstrip, disclaimer ---------- */
+
+/* Alerts are kept legible on a near-opaque red, not a glass one -- these are
+   the most urgent text on the wall, and blur/translucency is the wrong
+   trade here. app.js renders the alert text twice, back to back, into
+   .ticker__seg elements inside .ticker__track; that duplication is what
+   lets the marquee below loop seamlessly (translateX(-50%) always lands
+   exactly on the start of the second, identical copy). The second copy is
+   aria-hidden so screen readers hear the alert once, not twice. */
+.ticker {
+  position: relative;
+  overflow: hidden;
+  background: rgba(45, 7, 9, 0.9);
+  backdrop-filter: blur(calc(var(--glass-blur) / 2));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) / 2));
+  border: 1px solid #5c1f24;
+  border-left: 4px solid var(--support-error);
+  color: #ff8389;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-body);
+  white-space: nowrap;
+}
+
+.ticker__track {
+  display: inline-flex;
+  /* app.js sets animation-duration inline, scaled to the alert text's
+     length (see renderTicker) -- 22s is the fallback if it does not. */
+  animation: ticker-marquee 22s linear infinite;
+  will-change: transform;
+}
+
+.ticker__seg { padding-right: 4rem; }
+
+@keyframes ticker-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker { text-overflow: ellipsis; }
+  .ticker__track { display: block; animation: none; transform: none; overflow: hidden; text-overflow: ellipsis; }
+  .ticker__seg--dup { display: none; }
+}
+
+.filmstrip { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-2); }
+
+.filmstrip__item {
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  color: var(--text-helper);
+  font: inherit;
+  font-size: var(--fs-body);
+  padding: var(--space-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.filmstrip__item--active {
+  border-color: var(--interactive);
+  color: var(--interactive);
+  box-shadow: var(--shadow-panel);
+}
+
+/* Specular sheen on the active panel: a soft diagonal highlight drifts
+   across the currently-selected filmstrip item on a slow loop -- this is
+   the wall's one persistently "active" surface at any given moment, so it
+   is the one that gets a standing glint rather than the one-shot sweep
+   scenes get on entry (see .scene-body--entering .scene::after above). */
+.filmstrip__item--active::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg,
+    transparent 30%, rgba(69, 137, 255, 0.16) 48%,
+    rgba(69, 137, 255, 0.24) 50%, rgba(69, 137, 255, 0.16) 52%, transparent 70%);
+  background-size: 240% 240%;
+  animation: value-shimmer 4s ease-in-out infinite;
+}
+
+.filmstrip__progress {
+  position: absolute;
+  left: 0; bottom: 0; height: 3px;
+  background: var(--interactive);
+  animation: filmstrip-progress linear both;
+}
+
+@keyframes filmstrip-progress { from { width: 0; } to { width: 100%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .filmstrip__progress { animation: none; width: 100%; }
+}
+
+body.is-wall-mode .filmstrip__item { cursor: default; }
+
+/* Every monetary figure on the wall carries this disclaimer -- it sits
+   directly on the aurora field (not inside a scene panel), so it gets its
+   own small glass backing, same reasoning as .coverage-note above: legible
+   regardless of what colour is drifting behind it at that moment. */
+.disclaimer {
+  display: inline-block;
+  justify-self: end;
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--text-helper);
+  text-align: right;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  padding: 0.3rem var(--space-2);
+}
+
+/* ---------- Overlays ---------- */
+
+.lightbox, .assumptions {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(22, 22, 22, 0.96);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.lightbox__close, .assumptions__close {
+  position: absolute;
+  top: var(--space-3); right: var(--space-3);
+  background: var(--ui-01);
+  border: 1px solid var(--ui-03);
+  color: var(--text-01);
+  font: inherit;
+  font-size: var(--fs-body);
+  padding: var(--space-1) var(--space-3);
+  cursor: pointer;
+}
+
+.lightbox__figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); align-items: center; }
+.lightbox__figure img { max-width: 70vw; max-height: 72vh; border: 1px solid var(--ui-03); }
+.lightbox__figure figcaption { font-size: var(--fs-panel); color: var(--text-01); }
+
+/* Same one-sentence analysis the wall tile shows under its imagery
+   (tile.analysis, schema-required), repeated here since the lightbox is
+   this tile's detail view. The lightbox has no tile-wall space constraint,
+   so it is free to wrap across lines rather than truncate. */
+.lightbox__analysis { margin: 0; max-width: 60vw; text-align: center; font-size: var(--fs-body); color: var(--text-02); }
+
+/* tile.metrics is schema-required on every tile -- the full metric set, not
+   just the headline figure, so it must be reachable somewhere. The lightbox
+   is that place: label/value pairs render as a two-column definition list. */
+.lightbox__metrics {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.3rem var(--space-3);
+  margin: 0;
+  max-width: 70vw;
+  font-size: var(--fs-body);
+}
+
+.lightbox__metrics dt { color: var(--text-helper); }
+.lightbox__metrics dd { margin: 0; color: var(--text-02); font-variant-numeric: tabular-nums; }
+
+/* Proxy caveats (UC3's yard_change_note / queue_note) exist specifically so
+   an area proxy is never mistaken for a count -- they get their own
+   full-width paragraphs, not squeezed into the metrics grid as a value. */
+.lightbox__notes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-width: 60vw;
+  text-align: center;
+}
+
+.lightbox__note { margin: 0; font-size: var(--fs-body); color: var(--text-helper); }
+
+/* Every monetary figure on the wall carries the disclaimer. The lightbox is
+   a full-screen overlay that covers the page-level #disclaimer, so it needs
+   its own copy. */
+.lightbox__disclaimer { margin: 0; font-size: var(--fs-body); color: var(--text-helper); }
+
+.assumptions { align-items: stretch; justify-content: flex-start; }
+.assumptions h2 { margin: 0; font-size: var(--fs-panel); color: var(--text-01); }
+.assumptions__lede { margin: 0; color: var(--text-helper); }
+
+.assumptions pre {
+  margin: 0;
+  overflow: auto;
+  background: var(--ui-01);
+  border: 1px solid var(--ui-03);
+  padding: var(--space-3);
+  font-family: 'Courier New', Consolas, monospace;
+  font-size: var(--fs-body);
+  color: var(--text-02);
+  line-height: 1.6;
+}
+
+/* ---------- Setup error ---------- */
+
+.setup-error {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: var(--space-4);
+  text-align: center;
+}
+
+.setup-error h1 { margin: 0; font-size: var(--fs-panel); color: var(--text-01); }
+
+.setup-error pre {
+  background: var(--ui-01);
+  border: 1px solid var(--ui-03);
+  padding: var(--space-3);
+  font-family: 'Courier New', Consolas, monospace;
+  font-size: var(--fs-body);
+  color: var(--text-02);
+  max-width: 90vw;
+  overflow-x: auto;
+}
+
+/* ---------- Reduced motion: the calm variant ----------
+   Every purely-decorative animation in this file collapses here. Nothing
+   in this block removes information -- status dots keep their colour and
+   glow (just static), the shimmer settles on its brightest legible frame,
+   the ticker keeps its text (just no longer marquee-ing, see the ticker's
+   own reduced-motion rule further up which switches it to a truncated
+   static line), radar pings and the imagery scanline disappear outright
+   since they exist purely to read as "alive." The horizontal auto-pan and
+   the scene-enter/count-up animations are driven from app.js, which reads
+   the same prefers-reduced-motion query directly and skips them at the
+   source rather than fighting a CSS animation that JS also touches. The
+   burn-in shift (app.js, #wall inline transform) is intentionally NOT
+   touched by this query -- it is a display-protection measure, not a
+   decorative one, and must keep running even in the calm variant. */
+@media (prefers-reduced-motion: reduce) {
+  .kpi__value,
+  .filmstrip__item--active::before {
+    animation: none;
+    background-position: 0% 0;
+  }
+
+  .total-band::before { animation: none; opacity: 0; }
+
+  .status__dot--high,
+  .status__dot--medium,
+  .status__dot--clear {
+    animation: none;
+  }
+
+  .chip--stale { animation: none; }
+
+  .locator__ping--high,
+  .locator__ping--medium,
+  .locator__ping--clear {
+    animation: none;
+    opacity: 0;
+  }
+
+  .tile::after { animation: none; opacity: 0; }
+
+  .scene-body--entering .scene::after { animation: none; opacity: 0; }
+}

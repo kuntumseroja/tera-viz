@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'dsi_demo/**'
+      - 'geo_core/**'
       - 'demo_data/dsi/**'
       - 'deploy/hf-spaces-dsi/**'
   workflow_dispatch:
@@ -31,6 +32,10 @@ jobs:
           cp -r dsi_demo /tmp/hf-deploy-dsi/
           rm -rf /tmp/hf-deploy-dsi/dsi_demo/__pycache__
           find /tmp/hf-deploy-dsi/dsi_demo -name "__pycache__" -exec rm -rf {} + || true
+
+          cp -r geo_core /tmp/hf-deploy-dsi/
+          rm -rf /tmp/hf-deploy-dsi/geo_core/__pycache__
+          find /tmp/hf-deploy-dsi/geo_core -name "__pycache__" -exec rm -rf {} + || true
 
           mkdir -p /tmp/hf-deploy-dsi/demo_data/dsi
           cp demo_data/dsi/*.tif /tmp/hf-deploy-dsi/demo_data/dsi/ 2>/dev/null || true

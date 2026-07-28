@@ -1,0 +1,104 @@
+/* IBM Carbon Gray-100 dark theme tokens.
+   These are the DARK-theme variants, deliberately different from the
+   light-theme values in dsi_demo/theme.py. A wall that is on all day must
+   not be a white rectangle.
+
+   The type scale is expressed in rem against a root font-size set in vw, so
+   the entire wall scales from 1920x1080 to 3840x2160 without a media query.
+   The floor is 20px at 1920 width -- nothing on the wall goes below it.
+
+   Root font-size is min(vw, vh) rather than pure vw: at 16:9 (1920x1080,
+   3840x2160) the two formulas agree exactly, so nothing here changes. At an
+   ultrawide canvas (e.g. 5120x1440, 32:9) pure vw would blow the header/KPI/
+   ticker/filmstrip/disclaimer rows -- all sized in rem -- up far past what
+   1440px of height can hold, forcing the page to overflow vertically, which
+   this wall must never do. The vh term caps the scale to what the shorter
+   axis can actually afford; the wide axis then spends itself on width (more
+   canvas for the horizontal-scrolling tile walls) instead of on taller
+   chrome. 1.4815vh = 16px / 1080px * 100, the same ratio 0.8333vw resolves
+   to at 1920 width, so the clamp is exact at both reference sizes. */
+:root {
+  --ui-background: #161616;
+  --ui-01: #262626;
+  --ui-02: #1c1c1c;
+  --ui-03: #393939;
+  --text-01: #f4f4f4;
+  --text-02: #c6c6c6;
+  --text-helper: #8d8d8d;
+  --interactive: #4589ff;
+  --support-error: #fa4d56;
+  --support-warning: #f1c21b;
+  --support-success: #42be65;
+
+  --status-high: var(--support-error);
+  --status-medium: var(--support-warning);
+  --status-clear: var(--support-success);
+
+  /* Ambient aurora hues -- deliberately NOT the status colours (error/
+     warning/success), so the drifting background can never be misread as a
+     status signal. Carbon's categorical blue/teal/purple. Kept here as the
+     documented source values; styles.css's aurora rules spend them as
+     literal rgba() (see the comment there for why: a custom property
+     holding a bare "R, G, B" triplet, substituted into rgba()'s argument
+     list, turned out to be invalid at computed-value time in the engine
+     this wall was actually verified in). */
+  --aurora-blue: 69, 137, 255;
+  --aurora-teal: 61, 219, 217;
+  --aurora-violet: 138, 63, 252;
+
+  /* 1rem = 16px at 1920px viewport width, and scales with the display. */
+  font-size: min(0.8333vw, 1.4815vh);
+
+  --fs-headline: 5.5rem;  /* 88px at 1920 */
+  --fs-kpi: 4rem;         /* 64px */
+  --fs-panel: 1.75rem;    /* 28px */
+  --fs-body: 1.25rem;     /* 20px -- the floor */
+  --fs-tile: 1rem;        /* 16px, tile labels only */
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+
+  --transition-scene: 400ms;
+
+  /* ---------- Liquid glass ---------- */
+  /* Alpha is deliberately high (not a sheer, barely-there glass): this wall
+     is read from 3-8 metres, and contrast has to survive over an animated,
+     colour-drifting background. rgba(26,26,26,0.90) was chosen empirically,
+     not eyeballed: with the aurora's single brightest blob (the blue one,
+     peak alpha 0.32) sitting directly behind a panel -- the realistic worst
+     case, since the three blobs drift independently and rarely stack their
+     peaks exactly -- --text-helper (the dimmest text colour on the wall,
+     used for the disclaimer, KPI labels, and rail labels) still measures
+     5.07:1 against this background, and even the pathological case of all
+     three blobs' peaks coinciding only pulls that down to 4.90:1, both
+     clearing WCAG AA's 4.5:1 for normal text. The lighter rgba(38,38,38,0.74)
+     tried first measured 3.8-4.3:1 in the same tests and was rejected for
+     exactly that reason -- see the verification notes for the full
+     before/after numbers. */
+  --glass-bg: rgba(26, 26, 26, 0.90);
+  --glass-bg-strong: rgba(18, 18, 18, 0.95);
+  --glass-border: rgba(244, 244, 244, 0.12);
+  --glass-border-top: rgba(244, 244, 244, 0.22);
+  --glass-blur: 20px;
+  --glass-saturate: 160%;
+  --shadow-panel: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.45),
+                  0 0 0 1px rgba(0, 0, 0, 0.2);
+
+  /* Status-driven pulse rhythm: high risk reads as urgent, clear reads as a
+     calm, slow breathing glow. */
+  --pulse-high: 900ms;
+  --pulse-medium: 1900ms;
+  --pulse-clear: 3600ms;
+}
+
+/* Below 1200px the vw-based root would drop the body text under its floor.
+   Pin it so a laptop preview stays legible while authoring. */
+@media (max-width: 1200px) {
+  :root { font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --transition-scene: 0ms; }
+}

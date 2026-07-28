@@ -1,0 +1,430 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "barito_barge",
+    "name": "Barito Barge Corridor",
+    "commodity": "coal",
+    "asset_ids": [
+     "adaro_tabalong",
+     "taboneo_anchorage"
+    ],
+    "segments": [
+     {
+      "mode": "road",
+      "throughput_tpd": 160000.0,
+      "coordinates": [
+       [
+        115.4667,
+        -2.1833
+       ],
+       [
+        115.38,
+        -2.35
+       ]
+      ]
+     },
+     {
+      "mode": "barge",
+      "throughput_tpd": 150000.0,
+      "coordinates": [
+       [
+        115.38,
+        -2.35
+       ],
+       [
+        114.75,
+        -3.2
+       ],
+       [
+        114.45,
+        -3.7
+       ]
+      ]
+     }
+    ]
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       115.4667,
+       -2.1833
+      ],
+      [
+       115.38,
+       -2.35
+      ]
+     ],
+     [
+      [
+       115.38,
+       -2.35
+      ],
+      [
+       114.75,
+       -3.2
+      ],
+      [
+       114.45,
+       -3.7
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "paser_haul_road",
+    "name": "Paser Haul Road Corridor",
+    "commodity": "coal",
+    "asset_ids": [
+     "kideco_paser"
+    ],
+    "segments": [
+     {
+      "mode": "road",
+      "throughput_tpd": 90000.0,
+      "coordinates": [
+       [
+        116.15,
+        -1.6333
+       ],
+       [
+        116.35,
+        -1.75
+       ]
+      ]
+     },
+     {
+      "mode": "sea",
+      "throughput_tpd": 90000.0,
+      "coordinates": [
+       [
+        116.35,
+        -1.75
+       ],
+       [
+        116.6,
+        -1.85
+       ]
+      ]
+     }
+    ]
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       116.15,
+       -1.6333
+      ],
+      [
+       116.35,
+       -1.75
+      ]
+     ],
+     [
+      [
+       116.35,
+       -1.75
+      ],
+      [
+       116.6,
+       -1.85
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "berau_river",
+    "name": "Berau River Corridor",
+    "commodity": "coal",
+    "asset_ids": [
+     "berau_coal"
+    ],
+    "segments": [
+     {
+      "mode": "road",
+      "throughput_tpd": 70000.0,
+      "coordinates": [
+       [
+        117.35,
+        2.05
+       ],
+       [
+        117.5,
+        2.1
+       ]
+      ]
+     },
+     {
+      "mode": "barge",
+      "throughput_tpd": 70000.0,
+      "coordinates": [
+       [
+        117.5,
+        2.1
+       ],
+       [
+        117.85,
+        2.25
+       ]
+      ]
+     }
+    ]
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       117.35,
+       2.05
+      ],
+      [
+       117.5,
+       2.1
+      ]
+     ],
+     [
+      [
+       117.5,
+       2.1
+      ],
+      [
+       117.85,
+       2.25
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "tanjung_enim_rail",
+    "name": "Tanjung Enim Rail Corridor",
+    "commodity": "coal",
+    "asset_ids": [
+     "bukit_asam",
+     "tarahan_terminal"
+    ],
+    "segments": [
+     {
+      "mode": "rail",
+      "throughput_tpd": 80000.0,
+      "coordinates": [
+       [
+        103.78,
+        -3.75
+       ],
+       [
+        104.5,
+        -4.5
+       ],
+       [
+        105.3167,
+        -5.5333
+       ]
+      ]
+     }
+    ]
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       103.78,
+       -3.75
+      ],
+      [
+       104.5,
+       -4.5
+      ],
+      [
+       105.3167,
+       -5.5333
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "riau_cpo",
+    "name": "Riau CPO Corridor",
+    "commodity": "cpo",
+    "asset_ids": [
+     "rokan_hulu",
+     "pelalawan",
+     "dumai_terminal"
+    ],
+    "segments": [
+     {
+      "mode": "road",
+      "throughput_tpd": 2400.0,
+      "coordinates": [
+       [
+        100.7833,
+        0.9833
+       ],
+       [
+        101.1,
+        1.2
+       ]
+      ]
+     },
+     {
+      "mode": "road",
+      "throughput_tpd": 3100.0,
+      "coordinates": [
+       [
+        102.0,
+        -0.15
+       ],
+       [
+        101.6,
+        0.7
+       ],
+       [
+        101.1,
+        1.2
+       ]
+      ]
+     },
+     {
+      "mode": "road",
+      "throughput_tpd": 5200.0,
+      "coordinates": [
+       [
+        101.1,
+        1.2
+       ],
+       [
+        101.45,
+        1.68
+       ]
+      ]
+     }
+    ]
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       100.7833,
+       0.9833
+      ],
+      [
+       101.1,
+       1.2
+      ]
+     ],
+     [
+      [
+       102.0,
+       -0.15
+      ],
+      [
+       101.6,
+       0.7
+      ],
+      [
+       101.1,
+       1.2
+      ]
+     ],
+     [
+      [
+       101.1,
+       1.2
+      ],
+      [
+       101.45,
+       1.68
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sulawesi_ferro",
+    "name": "Sulawesi Ferro Alloy Corridor",
+    "commodity": "ferro_alloy",
+    "asset_ids": [
+     "imip_morowali",
+     "konawe_smelter"
+    ],
+    "segments": [
+     {
+      "mode": "road",
+      "throughput_tpd": 6000.0,
+      "coordinates": [
+       [
+        122.15,
+        -3.95
+       ],
+       [
+        121.95,
+        -2.62
+       ]
+      ]
+     },
+     {
+      "mode": "sea",
+      "throughput_tpd": 11000.0,
+      "coordinates": [
+       [
+        121.95,
+        -2.62
+       ],
+       [
+        122.4,
+        -2.2
+       ]
+      ]
+     }
+    ]
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       122.15,
+       -3.95
+      ],
+      [
+       121.95,
+       -2.62
+      ]
+     ],
+     [
+      [
+       121.95,
+       -2.62
+      ],
+      [
+       122.4,
+       -2.2
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

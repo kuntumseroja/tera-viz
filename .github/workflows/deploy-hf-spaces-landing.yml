@@ -1,0 +1,62 @@
+name: Deploy Demos Landing Page to Hugging Face Spaces
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      # This page only reads its own folder -- it does not embed data from
+      # the three demos it links to, so it does not need to redeploy when
+      # pln_demo/, dsi_demo/, or dsi_command_center/ change. The workflow
+      # file itself is included so a change to these triggers is exercised
+      # immediately rather than on the next unrelated push.
+      - 'deploy/hf-spaces-landing/**'
+      - '.github/workflows/deploy-hf-spaces-landing.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GitHub repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Setup deployment files
+        run: |
+          mkdir -p /tmp/hf-deploy-landing
+          cp -r deploy/hf-spaces-landing/. /tmp/hf-deploy-landing/
+
+          if [ ! -f /tmp/hf-deploy-landing/index.html ]; then
+            echo "ERROR: deploy/hf-spaces-landing/index.html is missing. This is the app_file the Space serves."
+            exit 1
+          fi
+          if [ ! -f /tmp/hf-deploy-landing/README.md ]; then
+            echo "ERROR: deploy/hf-spaces-landing/README.md is missing. Hugging Face Spaces needs its front matter to configure the Space."
+            exit 1
+          fi
+
+          echo "=== Deployment staging ready ==="
+          find /tmp/hf-deploy-landing -type f | wc -l | xargs echo "Total files:"
+
+      - name: Push to Hugging Face Spaces
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install huggingface_hub
+          python - <<'PYEOF'
+          import os
+          from huggingface_hub import HfApi
+
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          api.upload_folder(
+              folder_path="/tmp/hf-deploy-landing",
+              repo_id="kuntumseroja/terramind-demos",
+              repo_type="space",
+              commit_message=f"Auto-deploy from GitHub (commit: {os.environ.get('GITHUB_SHA', 'unknown')[:8]})",
+              delete_patterns=["*"],
+          )
+          print("Deployed to https://huggingface.co/spaces/kuntumseroja/terramind-demos")
+          PYEOF

@@ -26,7 +26,9 @@
 - **Pure scorers do no I/O.** Modules under `dsi_command_center/core/` and `dsi_command_center/usecases/` must not read files, call the network, or import `torch`/`terratorch`.
 - **Never import `dsi_demo` from `dsi_command_center`,** and never the reverse. Shared code lives in `geo_core/`.
 - `wall/data/` **is committed to git.** It is the demo artifact.
-- Run tests with `python -m pytest` from the repo root so the repo root is on `sys.path`.
+- **Use the repo's virtualenv interpreter: `venv/bin/python`.** The bare `python` on this machine is Homebrew 3.14 and has none of the geospatial dependencies. Every command in this plan written as `python ...` means `venv/bin/python ...`, and every `pip install` means `venv/bin/pip install`.
+- Run tests from the repo root so the repo root is on `sys.path`: `venv/bin/python -m pytest <paths> -q`.
+- **Baseline before any work: `venv/bin/python -m pytest dsi_demo/tests -q` reports 28 passed.** That count must never drop.
 
 ---
 
@@ -80,8 +82,8 @@
 
 - [ ] **Step 1: Record the current test baseline**
 
-Run: `python -m pytest dsi_demo/tests -q`
-Expected: all tests pass. Note the count — it must not drop.
+Run: `venv/bin/python -m pytest dsi_demo/tests -q`
+Expected: `28 passed`. That count must not drop.
 
 - [ ] **Step 2: Create the package directories**
 
@@ -104,7 +106,7 @@ git mv dsi_demo/tests/test_boundary_utils.py geo_core/tests/test_boundary_utils.
 
 - [ ] **Step 4: Run the tests to verify they now fail**
 
-Run: `python -m pytest geo_core/tests dsi_demo/tests -q`
+Run: `venv/bin/python -m pytest geo_core/tests dsi_demo/tests -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_demo.change_detection'` (and similar for the others) — the imports still point at the old locations.
 
 - [ ] **Step 5: Rewrite every import of the moved modules**
@@ -141,12 +143,12 @@ Domain-free: callers supply the component maps and their weights.
 
 - [ ] **Step 7: Run the full test suite to verify it passes**
 
-Run: `python -m pytest geo_core/tests dsi_demo/tests -q`
+Run: `venv/bin/python -m pytest geo_core/tests dsi_demo/tests -q`
 Expected: PASS, with the same test count as Step 1.
 
 - [ ] **Step 8: Verify the Streamlit app still imports**
 
-Run: `python -c "import dsi_demo.dsi_analysis, dsi_demo.data_loader, dsi_demo.download_dsi_data; print('ok')"`
+Run: `venv/bin/python -c "import dsi_demo.dsi_analysis, dsi_demo.data_loader, dsi_demo.download_dsi_data; print('ok')"`
 Expected: `ok`
 
 - [ ] **Step 9: Add `geo_core/` to the existing DSI Docker build**
@@ -317,7 +319,7 @@ def test_rejects_missing_price_for_present_commodity(tmp_path):
 
 - [ ] **Step 2: Run the test to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_registry.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_registry.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center'`
 
 - [ ] **Step 3: Add the two new dependencies**
@@ -329,7 +331,7 @@ PyYAML>=6.0
 jsonschema>=4.20.0
 ```
 
-Then install them: `pip install "PyYAML>=6.0" "jsonschema>=4.20.0"`
+Then install them: `venv/bin/pip install "PyYAML>=6.0" "jsonschema>=4.20.0"`
 
 - [ ] **Step 4: Create the package files**
 
@@ -694,7 +696,7 @@ def load_registry(registry_dir):
 
 - [ ] **Step 7: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_registry.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_registry.py -q`
 Expected: PASS, 5 tests.
 
 - [ ] **Step 8: Commit**
@@ -798,7 +800,7 @@ def test_hazard_layer_covers_all_five_types():
 
 - [ ] **Step 2: Run the test to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_registry_data.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_registry_data.py -q`
 Expected: FAIL with `RegistryError: registry file not found: .../registry/assets.geojson`
 
 - [ ] **Step 3: Write the authoring script**
@@ -808,7 +810,7 @@ Expected: FAIL with `RegistryError: registry file not found: .../registry/assets
 """Generate the demo registry GeoJSON from compact tables.
 
 Run with:
-    python -m dsi_command_center.registry.build_registry
+    venv/bin/python -m dsi_command_center.registry.build_registry
 
 Coordinates are public, approximate reference points for well-known
 Indonesian coal, palm-oil, and nickel/ferro-alloy operations and their export
@@ -976,14 +978,14 @@ if __name__ == "__main__":
 
 ```bash
 touch dsi_command_center/registry/__init__.py
-python -m dsi_command_center.registry.build_registry
+venv/bin/python -m dsi_command_center.registry.build_registry
 ```
 
 Expected: three `wrote .../registry/*.geojson` lines.
 
 - [ ] **Step 5: Run the tests — they will still fail on the missing economics and scenarios**
 
-Run: `python -m pytest dsi_command_center/tests/test_registry_data.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_registry_data.py -q`
 Expected: FAIL with `RegistryError: registry file not found: .../registry/economics.yaml`. That is the correct failure; Task 4 supplies it.
 
 - [ ] **Step 6: Commit**
@@ -1067,7 +1069,7 @@ def test_weight_sets_sum_to_one():
 
 - [ ] **Step 2: Run the test to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_registry_data.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_registry_data.py -q`
 Expected: FAIL with `RegistryError: registry file not found: .../registry/economics.yaml`
 
 - [ ] **Step 3: Write `dsi_command_center/registry/economics.yaml`**
@@ -1274,7 +1276,7 @@ verbatim in the wall's Assumptions panel.
 
 - [ ] **Step 6: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests -q`
 Expected: PASS, 18 tests (5 from Task 2, 7 from Task 3, 6 added here).
 
 - [ ] **Step 7: Commit**
@@ -1298,7 +1300,7 @@ git commit -m "feat(dsi-cc): economics assumptions, scenario events, and provena
 **Interfaces:**
 - Consumes: `core.models.Asset`, `Corridor`, `Segment`, `HazardBand`, `Scenario`; `shapely.geometry.shape`, `LineString`.
 - Produces:
-  - `core.status.status_for(score: float) -> str` returning `"high" | "medium" | "clear"`; `core.status.status_text(status: str) -> str` returning `"High exposure" | "Elevated" | "Clear"`; constants `HIGH_THRESHOLD = 65.0`, `MEDIUM_THRESHOLD = 40.0`.
+  - `core.status.status_for(score: float) -> str` returning `"high" | "medium" | "clear"`; `core.status.status_text(status: str) -> str` returning `"High exposure" | "Elevated" | "Baseline"`; constants `HIGH_THRESHOLD = 65.0`, `MEDIUM_THRESHOLD = 40.0`.
   - `core.corridor_graph.BAND_SCORE` dict mapping `low/medium/high` to `25.0/55.0/85.0`.
   - `core.corridor_graph.active_hazards(hazards, scenarios, active_scenario_ids) -> list[HazardBand]`
   - `core.corridor_graph.asset_exposure(asset, hazards) -> dict` with keys `score`, `hazard_types`, `band`
@@ -1334,7 +1336,7 @@ def test_thresholds_are_exposed_for_reuse():
 def test_status_text_never_returns_a_bare_colour_word():
     assert status_text("high") == "High exposure"
     assert status_text("medium") == "Elevated"
-    assert status_text("clear") == "Clear"
+    assert status_text("clear") == "Baseline"
 
 
 def test_status_text_rejects_unknown_status():
@@ -1344,7 +1346,7 @@ def test_status_text_rejects_unknown_status():
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_status.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_status.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.core.status'`
 
 - [ ] **Step 3: Write `dsi_command_center/core/status.py`**
@@ -1363,7 +1365,7 @@ MEDIUM_THRESHOLD = 40.0
 STATUS_TEXT = {
     "high": "High exposure",
     "medium": "Elevated",
-    "clear": "Clear",
+    "clear": "Baseline",
 }
 
 
@@ -1383,7 +1385,7 @@ def status_text(status):
 
 - [ ] **Step 4: Run it to verify it passes**
 
-Run: `python -m pytest dsi_command_center/tests/test_status.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_status.py -q`
 Expected: PASS, 9 tests.
 
 - [ ] **Step 5: Write the failing corridor-graph test**
@@ -1533,7 +1535,7 @@ def test_unknown_scenario_id_is_ignored_rather_than_crashing_the_wall():
 
 - [ ] **Step 6: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_corridor_graph.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_corridor_graph.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.core.corridor_graph'`
 
 - [ ] **Step 7: Write `dsi_command_center/core/corridor_graph.py`**
@@ -1660,7 +1662,7 @@ def corridor_exposure(corridor, hazards, eo_signals, weights, eo_gain):
 
 - [ ] **Step 8: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_corridor_graph.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_corridor_graph.py -q`
 Expected: PASS, 13 tests.
 
 - [ ] **Step 9: Commit**
@@ -1798,7 +1800,7 @@ def test_disclaimer_is_the_exact_required_string():
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_value_at_risk.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_value_at_risk.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.core.value_at_risk'`
 
 - [ ] **Step 3: Write `dsi_command_center/core/value_at_risk.py`**
@@ -1917,12 +1919,12 @@ def format_range(range_tuple):
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_value_at_risk.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_value_at_risk.py -q`
 Expected: PASS, 18 tests.
 
 - [ ] **Step 5: Run the whole suite so far**
 
-Run: `python -m pytest geo_core dsi_command_center -q`
+Run: `venv/bin/python -m pytest geo_core dsi_command_center -q`
 Expected: PASS, no failures.
 
 - [ ] **Step 6: Commit**
@@ -2141,7 +2143,7 @@ def test_empty_eo_signals_and_no_hazards_is_a_fully_clear_board():
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_uc1.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_uc1.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.usecases'`
 
 - [ ] **Step 3: Create the package and write the scorer**
@@ -2248,7 +2250,7 @@ def score(registry, eo_signals, active_scenario_ids=()):
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_uc1.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_uc1.py -q`
 Expected: PASS, 11 tests.
 
 - [ ] **Step 5: Commit**
@@ -2355,6 +2357,7 @@ def test_score_site_carries_a_text_status_and_the_raw_hectares():
 def test_a_quiet_site_produces_no_value_at_risk():
     entry = uc2.score_site(_asset(), _metrics(), ECONOMICS)
     assert entry["status"] == "clear"
+    assert entry["status_text"] == "Baseline"
     assert entry["var_usd"] == [0.0, 0.0]
 
 
@@ -2381,7 +2384,7 @@ def test_score_of_no_sites_is_an_empty_but_valid_payload():
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_uc2.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_uc2.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.usecases.uc2_landuse_change'`
 
 - [ ] **Step 3: Write `dsi_command_center/usecases/uc2_landuse_change.py`**
@@ -2466,7 +2469,7 @@ def score(site_entries):
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_uc2.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_uc2.py -q`
 Expected: PASS, 9 tests.
 
 - [ ] **Step 5: Commit**
@@ -2596,7 +2599,7 @@ def test_score_of_no_ports_is_an_empty_but_valid_payload():
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_uc3.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_uc3.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.usecases.uc3_port_bottleneck'`
 
 - [ ] **Step 3: Write `dsi_command_center/usecases/uc3_port_bottleneck.py`**
@@ -2689,12 +2692,12 @@ def score(port_entries):
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_uc3.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_uc3.py -q`
 Expected: PASS, 9 tests.
 
 - [ ] **Step 5: Run the full suite**
 
-Run: `python -m pytest geo_core dsi_command_center -q`
+Run: `venv/bin/python -m pytest geo_core dsi_command_center -q`
 Expected: PASS, no failures.
 
 - [ ] **Step 6: Commit**
@@ -2713,16 +2716,14 @@ git commit -m "feat(dsi-cc): use case 3 port and export bottleneck scorer"
 `dsi_demo/download_dsi_data.py` already contains a working, domain-free Sentinel-2 tile downloader wrapped in DSI-specific looping. Extracting the downloader into `geo_core` avoids duplicating roughly a hundred lines of STAC and reprojection logic into the new pipeline.
 
 **Files:**
-- Move: `dsi_demo/geo_utils.py` → `geo_core/geo_utils.py`
 - Create: `geo_core/s2_ingest.py`
 - Modify: `dsi_demo/download_dsi_data.py` (delete the extracted functions, import them instead)
 - Create: `dsi_command_center/pipeline/__init__.py`, `dsi_command_center/pipeline/fetch_imagery.py`
 - Test: `dsi_command_center/tests/test_fetch_imagery.py`
 
 **Interfaces:**
-- Consumes: `core.registry.load_registry`, `core.models.Asset`.
+- Consumes: `core.registry.load_registry`, `core.models.Asset`, `geo_core.geo_utils.latlon_to_utm` (moved in Task 1).
 - Produces:
-  - `geo_core.geo_utils.latlon_to_utm(lat, lon) -> (epsg, utm_x, utm_y)`
   - `geo_core.s2_ingest.search_sentinel2(client, lat, lon, date_range, max_cloud) -> pystac.Item | None`
   - `geo_core.s2_ingest.download_tile(item, lat, lon, output_path, tile_size=224, pixel_res=10) -> str | None`
   - `geo_core.s2_ingest.fetch_s2_tile(lat, lon, date_range, output_path, max_cloud=15) -> str | None`
@@ -2820,27 +2821,10 @@ def test_default_date_ranges_are_bitemporal_and_ordered():
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_fetch_imagery.py -q`
+Run: `venv/bin/venv/bin/python -m pytest dsi_command_center/tests/test_fetch_imagery.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.pipeline'`
 
-- [ ] **Step 3: Move `geo_utils.py` into `geo_core`**
-
-```bash
-git mv dsi_demo/geo_utils.py geo_core/geo_utils.py
-grep -rl "dsi_demo\.geo_utils" --include="*.py" . \
-  | xargs sed -i '' -e 's/from dsi_demo\.geo_utils/from geo_core.geo_utils/'
-grep -rn "dsi_demo\.geo_utils" --include="*.py" .
-```
-
-Expected: the final grep prints nothing.
-
-Update the docstring's first line in `geo_core/geo_utils.py` to drop the DSI reference:
-
-```python
-"""Shared lon/lat <-> local UTM projection helper for satellite tiles."""
-```
-
-- [ ] **Step 4: Create `geo_core/s2_ingest.py` by moving the generic functions out of `dsi_demo/download_dsi_data.py`**
+- [ ] **Step 3: Create `geo_core/s2_ingest.py` by moving the generic functions out of `dsi_demo/download_dsi_data.py`**
 
 Open `dsi_demo/download_dsi_data.py` and move `search_sentinel2` and `download_tile` verbatim into a new `geo_core/s2_ingest.py`, together with the constants they use (`BAND_KEYS`, `BAND_NAMES`, `TILE_SIZE`, `PIXEL_RES`, `TILE_EXTENT`, `MAX_CLOUD_COVER`) and their imports. Then add the wrapper below and this module docstring:
 
@@ -2887,15 +2871,15 @@ from geo_core.s2_ingest import (
 
 Remove any now-unused imports from `dsi_demo/download_dsi_data.py` (`numpy`, `rasterio`, `pyproj`, `pystac_client`, and the `rasterio.*` helpers are likely to become unused — check each before deleting).
 
-- [ ] **Step 5: Verify both modules still import cleanly**
+- [ ] **Step 4: Verify both modules still import cleanly**
 
-Run: `python -c "import geo_core.s2_ingest, geo_core.geo_utils, dsi_demo.download_dsi_data; print('ok')"`
+Run: `venv/bin/python -c "import geo_core.s2_ingest, geo_core.geo_utils, dsi_demo.download_dsi_data; print('ok')"`
 Expected: `ok`
 
-Run: `python -m pytest geo_core dsi_demo -q`
+Run: `venv/bin/python -m pytest geo_core dsi_demo -q`
 Expected: PASS, same count as before.
 
-- [ ] **Step 6: Write `dsi_command_center/pipeline/fetch_imagery.py`**
+- [ ] **Step 5: Write `dsi_command_center/pipeline/fetch_imagery.py`**
 
 ```python
 """Fetch bitemporal Sentinel-2 and current-date Sentinel-1 tiles for every
@@ -2961,17 +2945,17 @@ def fetch_all(registry, data_dir, date_range_t0=DATE_RANGE_T0,
     return fetched
 ```
 
-- [ ] **Step 7: Create the package init and run the tests**
+- [ ] **Step 6: Create the package init and run the tests**
 
 ```bash
 mkdir -p dsi_command_center/pipeline
 touch dsi_command_center/pipeline/__init__.py
-python -m pytest dsi_command_center/tests/test_fetch_imagery.py -q
+venv/bin/python -m pytest dsi_command_center/tests/test_fetch_imagery.py -q
 ```
 
 Expected: PASS, 5 tests.
 
-- [ ] **Step 8: Commit**
+- [ ] **Step 7: Commit**
 
 ```bash
 git add geo_core dsi_demo dsi_command_center/pipeline dsi_command_center/tests/test_fetch_imagery.py
@@ -3124,7 +3108,7 @@ def test_disturbance_classes_match_the_documented_proxy_set():
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_analyze_metrics.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_analyze_metrics.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.core.lulc'`
 
 - [ ] **Step 3: Write `dsi_command_center/core/lulc.py`**
@@ -3321,12 +3305,12 @@ def port_metrics(lulc_t0, lulc_t1, coastal_susceptibility, access_exposure):
 
 - [ ] **Step 5: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_analyze_metrics.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_analyze_metrics.py -q`
 Expected: PASS, 14 tests.
 
 - [ ] **Step 6: Smoke-check the analyzer imports without loading a model**
 
-Run: `python -c "from dsi_command_center.pipeline.analyze import CommandCenterAnalyzer; print('ok')"`
+Run: `venv/bin/python -c "from dsi_command_center.pipeline.analyze import CommandCenterAnalyzer; print('ok')"`
 Expected: `ok` — `terratorch` is imported lazily inside `_get_model`, so this must not download anything.
 
 - [ ] **Step 7: Commit**
@@ -3469,7 +3453,7 @@ def test_render_site_tiles_omits_kinds_whose_source_is_missing(tmp_path):
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_render_tiles.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_render_tiles.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.pipeline.render_tiles'`
 
 - [ ] **Step 3: Write `dsi_command_center/pipeline/render_tiles.py`**
@@ -3591,7 +3575,7 @@ def render_site_tiles(asset_id, arrays, tiles_dir):
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_render_tiles.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_render_tiles.py -q`
 Expected: PASS, 11 tests.
 
 - [ ] **Step 5: Commit**
@@ -3614,7 +3598,8 @@ git commit -m "feat(dsi-cc): imagery tile rendering"
 - Consumes: all three use-case payloads, `core.value_at_risk.{aggregate, format_range, DISCLAIMER}`, `jsonschema`.
 - Produces:
   - `pipeline.build_scenes.SCENE_IDS = ["overview", "uc1_disaster_corridor", "uc2_landuse_change", "uc3_port_bottleneck"]`
-  - `pipeline.build_scenes.build(registry, uc1_result, uc2_result, uc3_result, tiles_by_site, built_at, active_scenario_ids=()) -> dict`
+  - `pipeline.build_scenes.build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site) -> dict` with keys `headline`, `scenes`
+  - `pipeline.build_scenes.build(registry, baseline, tiles_by_site, built_at, variants=()) -> dict`, where `variants` is a sequence of `(Scenario, scene_set)` pairs
   - `pipeline.build_scenes.validate(payload) -> None`, raising `jsonschema.ValidationError`
   - `pipeline.build_scenes.SCHEMA_PATH`
 
@@ -3628,7 +3613,7 @@ This is the contract. Writing it first means the assembler is built against a fi
   "title": "DSI Command Center wall payload",
   "type": "object",
   "required": ["built_at", "registry_hash", "headline", "assumptions",
-               "stale_after_hours", "disclaimer", "scenes"],
+               "stale_after_hours", "disclaimer", "scenes", "variants"],
   "additionalProperties": false,
   "properties": {
     "built_at": {"type": "string"},
@@ -3641,6 +3626,19 @@ This is the contract. Writing it first means the assembler is built against a fi
         "required": ["id", "name"],
         "properties": {"id": {"type": "string"}, "name": {"type": "string"},
                        "window": {"type": "string"}}
+      }
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scenario_id", "name", "headline", "scenes"],
+        "properties": {
+          "scenario_id": {"type": "string"},
+          "name": {"type": "string"},
+          "headline": {"type": "object"},
+          "scenes": {"type": "array", "minItems": 4}
+        }
       }
     },
     "stale_after_hours": {"type": "number", "exclusiveMinimum": 0},
@@ -3779,7 +3777,7 @@ UC2 = {
 }
 UC3 = {
     "ports": [{"site_id": "port_a", "name": "Port A", "commodity": "coal",
-               "bottleneck_score": 30.0, "status": "clear", "status_text": "Clear",
+               "bottleneck_score": 30.0, "status": "clear", "status_text": "Baseline",
                "yard_change_pct": 5.0, "yard_change_note": "Area proxy.",
                "coastal_flood_pct": 10.0, "access_exposure": 0.0,
                "queue_note": "Area proxy.", "days_to_clear": 0.5,
@@ -3796,11 +3794,15 @@ TILES = {
 }
 
 
-def _build(**overrides):
-    kwargs = dict(registry=_registry(), uc1_result=UC1, uc2_result=UC2,
-                  uc3_result=UC3, tiles_by_site=TILES, built_at=BUILT_AT)
-    kwargs.update(overrides)
-    return build_scenes.build(**kwargs)
+def _scene_set(registry, tiles_by_site=TILES, uc1_result=UC1):
+    return build_scenes.build_scene_set(registry, uc1_result, UC2, UC3, tiles_by_site)
+
+
+def _build(tiles_by_site=TILES, variants=()):
+    registry = _registry()
+    return build_scenes.build(
+        registry, _scene_set(registry, tiles_by_site), tiles_by_site,
+        BUILT_AT, variants=variants)
 
 
 def test_payload_validates_against_the_schema():
@@ -3862,9 +3864,36 @@ def test_available_scenarios_are_listed_for_the_briefing_toggle():
     assert payload["active_scenario"] is None
 
 
-def test_active_scenario_is_recorded_when_one_is_applied():
-    payload = _build(active_scenario_ids=["barito_flood"])
-    assert payload["active_scenario"] == "barito_flood"
+def test_baseline_ships_with_no_scenario_active_and_no_variants_by_default():
+    payload = _build()
+    assert payload["active_scenario"] is None
+    assert payload["variants"] == []
+
+
+def test_a_variant_carries_its_own_scenes_and_headline():
+    """The wall does no computing, so anything S can show must ship in the file."""
+    registry = _registry()
+    escalated = dict(UC1, var_usd=[2e9, 4e9], var_label="USD 2.0-4.0B")
+    variant_set = build_scenes.build_scene_set(registry, escalated, UC2, UC3, TILES)
+
+    payload = _build(variants=[(registry.scenarios["barito_flood"], variant_set)])
+
+    assert len(payload["variants"]) == 1
+    variant = payload["variants"][0]
+    assert variant["scenario_id"] == "barito_flood"
+    assert variant["name"] == "Barito Basin Flood"
+    assert len(variant["scenes"]) == len(build_scenes.SCENE_IDS)
+    assert variant["headline"]["total_var_usd"][1] > \
+        payload["headline"]["total_var_usd"][1]
+
+
+def test_variant_scenes_validate_against_the_same_schema_as_the_baseline():
+    registry = _registry()
+    variant_set = _scene_set(registry)
+    payload = _build(variants=[(registry.scenarios["barito_flood"], variant_set)])
+
+    build_scenes.validate(payload)
+    assert [s["id"] for s in payload["variants"][0]["scenes"]] == build_scenes.SCENE_IDS
 
 
 def test_validate_rejects_a_payload_missing_a_required_field():
@@ -3883,7 +3912,7 @@ def test_validate_rejects_an_unknown_status_value():
 
 - [ ] **Step 3: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_build_scenes.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_build_scenes.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.pipeline.build_scenes'`
 
 - [ ] **Step 4: Write `dsi_command_center/pipeline/build_scenes.py`**
@@ -3899,6 +3928,7 @@ import os
 
 import jsonschema
 
+from dsi_command_center.core.status import status_text
 from dsi_command_center.core.value_at_risk import DISCLAIMER, aggregate, format_range
 
 SCHEMA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wall_schema.json")
@@ -3966,10 +3996,10 @@ def _uc1_tiles(uc1_result, registry, tiles_by_site):
     for asset in registry.assets.values():
         entry = corridor_status.get(asset.id)
         status = entry["status"] if entry else "clear"
-        status_text = entry["status_text"] if entry else "Clear"
+        label = entry["status_text"] if entry else status_text("clear")
         headline = entry["var_label"] if entry else "No corridor exposure"
         tiles.append(_tile(
-            asset.id, asset.name, status, status_text, tiles_by_site,
+            asset.id, asset.name, status, label, tiles_by_site,
             "optical_after", headline,
             {"commodity": asset.commodity, "asset_type": asset.asset_type},
         ))
@@ -4045,9 +4075,13 @@ def _overview_scene(uc1_result, uc2_result, uc3_result, uc1_tiles, uc2_tiles, uc
     }
 
 
-def build(registry, uc1_result, uc2_result, uc3_result, tiles_by_site,
-          built_at, active_scenario_ids=()):
-    """Assemble the complete wall payload. Does not write it -- see build.py."""
+def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site):
+    """The four scenes and their combined headline for one scenario state.
+
+    Called once for the baseline and once per scenario variant. Only use case 1
+    differs between them -- hazards drive corridor exposure, and nothing else
+    reads the hazard layer -- so callers reuse the same uc2/uc3 results.
+    """
     uc1_tiles = _uc1_tiles(uc1_result, registry, tiles_by_site)
     uc2_tiles = _uc2_tiles(uc2_result, tiles_by_site)
     uc3_tiles = _uc3_tiles(uc3_result, tiles_by_site)
@@ -4124,21 +4158,39 @@ def build(registry, uc1_result, uc2_result, uc3_result, tiles_by_site,
         },
     ]
 
-    active = list(active_scenario_ids)
+    return {
+        "headline": {"total_var_usd": [total[0], total[1]],
+                     "total_var_label": format_range(total)},
+        "scenes": scenes,
+    }
+
+
+def build(registry, baseline, tiles_by_site, built_at, variants=()):
+    """Assemble the complete wall payload from a baseline scene set and variants.
+
+    `baseline` and each entry's scene set come from `build_scene_set`. Shipping
+    every scenario in one payload is what lets the wall switch between them
+    instantly -- it does no computing, so anything it can show must already be
+    in the file.
+    """
     return {
         "built_at": built_at,
         "registry_hash": registry.hash,
-        "active_scenario": active[0] if active else None,
+        "active_scenario": None,
         "available_scenarios": [
             {"id": s.id, "name": s.name, "window": s.window}
             for s in registry.scenarios.values()
         ],
+        "variants": [
+            {"scenario_id": scenario.id, "name": scenario.name,
+             "headline": scene_set["headline"], "scenes": scene_set["scenes"]}
+            for scenario, scene_set in variants
+        ],
         "stale_after_hours": registry.economics.get("stale_after_hours", 36),
         "disclaimer": DISCLAIMER,
         "assumptions": registry.economics,
-        "headline": {"total_var_usd": [total[0], total[1]],
-                     "total_var_label": format_range(total)},
-        "scenes": scenes,
+        "headline": baseline["headline"],
+        "scenes": baseline["scenes"],
     }
 ```
 
@@ -4148,8 +4200,8 @@ def build(registry, uc1_result, uc2_result, uc3_result, tiles_by_site,
 
 - [ ] **Step 6: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_build_scenes.py -q`
-Expected: PASS, 12 tests.
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_build_scenes.py -q`
+Expected: PASS, 14 tests.
 
 - [ ] **Step 7: Commit**
 
@@ -4173,7 +4225,7 @@ The build has two modes. `--synthetic` generates deterministic rasters with no n
 - Consumes: everything above.
 - Produces:
   - `pipeline.synthetic.synthetic_site_arrays(asset_id) -> dict` with keys `s2_t0`, `s2_t1`, `lulc_t0`, `lulc_t1`, `sar`, deterministic for a given `asset_id`
-  - `pipeline.build.run(registry_dir, data_dir, out_dir, built_at, synthetic=False, model_size="base", timesteps=6, active_scenario_ids=()) -> dict` (the validated payload it wrote)
+  - `pipeline.build.run(registry_dir, data_dir, out_dir, built_at, synthetic=False, model_size="base", timesteps=6) -> dict` (the validated payload it wrote)
   - `pipeline.build.main(argv=None) -> int` — CLI entrypoint
 
 - [ ] **Step 1: Write the failing test**
@@ -4257,13 +4309,31 @@ def test_all_twelve_sites_reach_the_payload(tmp_path):
     assert set(load_registry(REGISTRY_DIR).assets) == site_ids
 
 
-def test_activating_a_scenario_changes_the_headline(tmp_path):
-    baseline = _run(tmp_path / "base")
-    escalated = _run(tmp_path / "flood", active_scenario_ids=["barito_flood"])
+def test_every_registry_scenario_ships_as_a_variant(tmp_path):
+    payload = _run(tmp_path)
+    registry = load_registry(REGISTRY_DIR)
 
-    assert escalated["active_scenario"] == "barito_flood"
-    assert escalated["headline"]["total_var_usd"][1] >= \
-        baseline["headline"]["total_var_usd"][1]
+    assert {v["scenario_id"] for v in payload["variants"]} == set(registry.scenarios)
+    assert payload["active_scenario"] is None
+
+
+def test_a_scenario_variant_raises_the_headline_above_baseline(tmp_path):
+    """If activating a flood does not move the number, the wall shows nothing."""
+    payload = _run(tmp_path)
+    baseline_high = payload["headline"]["total_var_usd"][1]
+
+    assert any(v["headline"]["total_var_usd"][1] > baseline_high
+               for v in payload["variants"]), \
+        "no scenario escalated the headline above baseline"
+
+
+def test_variant_scenes_reference_the_same_tiles_as_the_baseline(tmp_path):
+    """Variants re-score; they must not re-render or drop imagery."""
+    payload = _run(tmp_path)
+    baseline_imgs = {t["img"] for s in payload["scenes"] for t in s["tiles"]}
+    for variant in payload["variants"]:
+        variant_imgs = {t["img"] for s in variant["scenes"] for t in s["tiles"]}
+        assert variant_imgs == baseline_imgs
 
 
 def test_cli_runs_end_to_end_in_synthetic_mode(tmp_path):
@@ -4280,7 +4350,7 @@ def test_cli_runs_end_to_end_in_synthetic_mode(tmp_path):
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_build_golden.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_build_golden.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'dsi_command_center.pipeline.synthetic'`
 
 - [ ] **Step 3: Write `dsi_command_center/pipeline/synthetic.py`**
@@ -4345,8 +4415,8 @@ def synthetic_site_arrays(asset_id):
 #!/usr/bin/env python3
 """Build the wall artifact.
 
-    python -m dsi_command_center.pipeline.build --synthetic
-    python -m dsi_command_center.pipeline.build --model-size base --timesteps 6
+    venv/bin/python -m dsi_command_center.pipeline.build --synthetic
+    venv/bin/python -m dsi_command_center.pipeline.build --model-size base --timesteps 6
 
 Synthetic mode needs no network, no GPU, and no model download. Default mode
 fetches Sentinel-2 and Sentinel-1 imagery and runs TerraMind, which takes
@@ -4399,20 +4469,15 @@ def _load_real_arrays(asset, paths, analyzer):
             "lulc_t0": lulc_t0, "lulc_t1": lulc_t1}
 
 
-def _boundary_mask(shape):
-    """The AOI covers the whole tile, so the mask is the whole tile.
-
-    Registry AOIs are 2.4 km squares matched to the tile footprint, so no
-    change can fall outside one. Excursion is therefore always zero in the
-    demo registry -- a real concession boundary would make it meaningful.
-    Returning None rather than an all-True mask keeps that honest: the scorer
-    reports no excursion claim rather than a computed zero.
-    """
-    return None
+# Registry AOIs are 2.4 km squares matched to the tile footprint, so no change
+# can fall outside one. Passing None rather than an all-True mask keeps that
+# honest: the scorer reports no excursion claim rather than a computed zero.
+# Supply real concession polygons here to make the metric meaningful.
+BOUNDARY_MASK = None
 
 
 def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
-        model_size="base", timesteps=6, active_scenario_ids=()):
+        model_size="base", timesteps=6):
     """Run the whole pipeline and write wall.json plus tiles into `out_dir`."""
     registry = load_registry(registry_dir)
     print(f"[build] registry {registry.hash} - {len(registry.assets)} assets, "
@@ -4442,8 +4507,7 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
         change_mask = None
 
         if lulc_t0 is not None and lulc_t1 is not None:
-            metrics = site_change_metrics(lulc_t0, lulc_t1,
-                                          _boundary_mask(lulc_t1.shape))
+            metrics = site_change_metrics(lulc_t0, lulc_t1, BOUNDARY_MASK)
             change_mask = metrics["new_disturbance_mask"]
             eo_signals_by_asset[asset.id] = eo_signal_for_site(lulc_t1)
 
@@ -4468,13 +4532,24 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
         signals = [eo_signals_by_asset.get(a, 0.0) for a in corridor.asset_ids]
         eo_signals[corridor.id] = max(signals) if signals else 0.0
 
-    uc1_result = uc1.score(registry, eo_signals, active_scenario_ids)
     uc2_result = uc2.score(uc2_entries)
     uc3_result = uc3.score(uc3_entries)
 
-    payload = build_scenes.build(
-        registry, uc1_result, uc2_result, uc3_result, tiles_by_site,
-        built_at, active_scenario_ids)
+    def scene_set_for(scenario_ids):
+        return build_scenes.build_scene_set(
+            registry, uc1.score(registry, eo_signals, scenario_ids),
+            uc2_result, uc3_result, tiles_by_site)
+
+    # Every scenario ships in the payload so the wall can switch between them
+    # instantly. Only use case 1 reads the hazard layer, so a variant costs one
+    # cheap re-score -- the expensive TerraMind pass above is shared by all.
+    baseline = scene_set_for(())
+    variants = [(scenario, scene_set_for([scenario.id]))
+                for scenario in registry.scenarios.values()]
+    print(f"[build] {len(variants)} scenario variant(s) included")
+
+    payload = build_scenes.build(registry, baseline, tiles_by_site,
+                                 built_at, variants=variants)
     build_scenes.validate(payload)
 
     os.makedirs(out_dir, exist_ok=True)
@@ -4500,13 +4575,10 @@ def main(argv=None):
     parser.add_argument("--model-size", default="base",
                         choices=["tiny", "small", "base", "large"])
     parser.add_argument("--timesteps", type=int, default=6)
-    parser.add_argument("--scenario", action="append", default=[],
-                        help="Scenario id to activate; repeatable")
-
     args = parser.parse_args(argv)
     run(args.registry_dir, args.data_dir, args.out_dir, args.built_at,
         synthetic=args.synthetic, model_size=args.model_size,
-        timesteps=args.timesteps, active_scenario_ids=args.scenario)
+        timesteps=args.timesteps)
     return 0
 
 
@@ -4516,20 +4588,20 @@ if __name__ == "__main__":
 
 - [ ] **Step 5: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_build_golden.py -q`
-Expected: PASS, 10 tests.
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_build_golden.py -q`
+Expected: PASS, 12 tests.
 
 - [ ] **Step 6: Generate the committed demo artifact**
 
 ```bash
-python -m dsi_command_center.pipeline.build --synthetic --built-at "2026-07-27T06:00:00+07:00"
+venv/bin/python -m dsi_command_center.pipeline.build --synthetic --built-at "2026-07-27T06:00:00+07:00"
 ```
 
 Expected: `[build] wrote .../dsi_command_center/wall/data/wall.json` and a headline line reading `USD` followed by a range.
 
 - [ ] **Step 7: Run the whole suite**
 
-Run: `python -m pytest geo_core dsi_command_center -q`
+Run: `venv/bin/python -m pytest geo_core dsi_command_center -q`
 Expected: PASS, no failures.
 
 - [ ] **Step 8: Commit**
@@ -4590,7 +4662,7 @@ def test_locator_point_status_matches_the_tile_status_for_that_site():
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `python -m pytest dsi_command_center/tests/test_build_scenes.py -q`
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_build_scenes.py -q`
 Expected: FAIL with `KeyError: 'locator'`
 
 - [ ] **Step 3: Add the locator builder to `dsi_command_center/pipeline/build_scenes.py`**
@@ -4651,8 +4723,8 @@ Add `"locator"` to the scene's `required` array.
 
 - [ ] **Step 5: Run the tests to verify they pass**
 
-Run: `python -m pytest dsi_command_center/tests/test_build_scenes.py -q`
-Expected: PASS, 15 tests.
+Run: `venv/bin/python -m pytest dsi_command_center/tests/test_build_scenes.py -q`
+Expected: PASS, 17 tests.
 
 - [ ] **Step 6: Write `dsi_command_center/wall/tokens.css`**
 
@@ -4794,7 +4866,7 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
 
 **Interfaces:**
 - Consumes: `data/wall.json`, the DOM ids from Task 15.
-- Produces: `window.wallApp` exposing `{ state, goTo(index), next(), setMode(mode), toggleAssumptions(), openLightbox(tile), closeOverlays() }` for verification from the browser console. Renderers are supplied by Task 17 via `window.wallRenderers = { overview, useCase }`.
+- Produces: `window.wallApp` exposing `{ state, goTo(index), next(), setMode(mode), toggleAssumptions(), openLightbox(tile), closeOverlays(), togglePaused(), cycleScenario() }` for verification from the browser console. `state.variantIndex` is 0 for baseline and 1..n for `data.variants[i-1]`. Renderers are supplied by Task 17 via `window.wallRenderers = { overview, useCase }`.
 
 - [ ] **Step 1: Write `dsi_command_center/wall/app.js`**
 
@@ -4820,7 +4892,9 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
   var state = {
     data: null,
     sceneIndex: 0,
+    variantIndex: 0,
     mode: 'wall',
+    paused: false,
     timer: null,
     cursorTimer: null,
     burnInIndex: 0
@@ -4846,7 +4920,7 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
   }
 
   function renderHeader() {
-    var scene = state.data.scenes[state.sceneIndex];
+    var scene = activeSceneSet()[state.sceneIndex];
     $('scene-title').textContent = scene.title;
     $('scene-subtitle').textContent = scene.subtitle;
     $('built-at').textContent = 'Built ' + formatBuiltAt(state.data.built_at) +
@@ -4856,22 +4930,16 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
     $('stale-chip').hidden = !stale;
 
     var scenarioChip = $('scenario-chip');
-    if (state.data.active_scenario) {
-      var match = (state.data.available_scenarios || []).filter(function (s) {
-        return s.id === state.data.active_scenario;
-      })[0];
-      scenarioChip.textContent = 'SCENARIO: ' + (match ? match.name : state.data.active_scenario);
-      scenarioChip.hidden = false;
-    } else {
-      scenarioChip.hidden = true;
-    }
+    var scenarioName = activeScenarioName();
+    scenarioChip.textContent = scenarioName ? 'SCENARIO: ' + scenarioName : '';
+    scenarioChip.hidden = !scenarioName;
 
     $('mode-chip').textContent = state.mode === 'wall' ? 'OPS WALL' : 'BRIEFING';
     $('disclaimer').textContent = state.data.disclaimer;
   }
 
   function renderTicker() {
-    var scene = state.data.scenes[state.sceneIndex];
+    var scene = activeSceneSet()[state.sceneIndex];
     var ticker = $('ticker');
     var alerts = scene.alerts || [];
 
@@ -4888,7 +4956,7 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
     var strip = $('filmstrip');
     strip.textContent = '';
 
-    state.data.scenes.forEach(function (scene, index) {
+    activeSceneSet().forEach(function (scene, index) {
       var button = document.createElement('button');
       button.className = 'filmstrip__item' +
         (index === state.sceneIndex ? ' filmstrip__item--active' : '');
@@ -4896,7 +4964,7 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
       button.textContent = scene.title;
       button.addEventListener('click', function () { goTo(index); });
 
-      if (index === state.sceneIndex && state.mode === 'wall') {
+      if (index === state.sceneIndex && state.mode === 'wall' && !state.paused) {
         var progress = document.createElement('span');
         progress.className = 'filmstrip__progress';
         progress.style.animationDuration = ADVANCE_MS + 'ms';
@@ -4907,16 +4975,19 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
   }
 
   function renderScene() {
-    var scene = state.data.scenes[state.sceneIndex];
+    var scene = activeSceneSet()[state.sceneIndex];
     var body = $('scene-body');
     var renderers = window.wallRenderers || {};
+    // Renderers read data.headline for the overview total band, which differs
+    // per scenario, so hand them the active variant's headline.
+    var data = Object.assign({}, state.data, { headline: activeHeadline() });
 
     body.classList.remove('scene-body--entering');
     body.textContent = '';
 
     var rendered = scene.id === 'overview'
-      ? renderers.overview(scene, state.data)
-      : renderers.useCase(scene, state.data);
+      ? renderers.overview(scene, data)
+      : renderers.useCase(scene, data);
     body.appendChild(rendered);
 
     // Force a reflow so the entry transition replays on every scene change.
@@ -4929,7 +5000,7 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
   }
 
   function goTo(index) {
-    var count = state.data.scenes.length;
+    var count = activeSceneSet().length;
     state.sceneIndex = ((index % count) + count) % count;
     renderScene();
     restartTimer();
@@ -4939,9 +5010,15 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
 
   function restartTimer() {
     if (state.timer) { window.clearTimeout(state.timer); state.timer = null; }
-    if (state.mode === 'wall') {
+    if (state.mode === 'wall' && !state.paused) {
       state.timer = window.setTimeout(next, ADVANCE_MS);
     }
+  }
+
+  function togglePaused() {
+    state.paused = !state.paused;
+    restartTimer();
+    renderFilmstrip();
   }
 
   function setMode(mode) {
@@ -4987,14 +5064,33 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
     }
   }
 
+  /* Every scenario ships precomputed in wall.json, so switching is a swap of
+     which scene set is live -- no recompute, no fetch, no delay. Index 0 is
+     the baseline; 1..n are the variants in registry order. */
+  function scenarioStates() {
+    return [null].concat(state.data.variants || []);
+  }
+
+  function activeSceneSet() {
+    var variant = scenarioStates()[state.variantIndex];
+    return variant ? variant.scenes : state.data.scenes;
+  }
+
+  function activeHeadline() {
+    var variant = scenarioStates()[state.variantIndex];
+    return variant ? variant.headline : state.data.headline;
+  }
+
+  function activeScenarioName() {
+    var variant = scenarioStates()[state.variantIndex];
+    return variant ? variant.name : null;
+  }
+
   function cycleScenario() {
-    // Scenario switching needs a rebuilt payload, so the wall reports what is
-    // available rather than pretending it can recompute.
-    var available = state.data.available_scenarios || [];
-    if (!available.length) { return; }
-    window.console.info(
-      'Scenario switching is a build-time input. Rebuild with: ' +
-      available.map(function (s) { return '--scenario ' + s.id; }).join(' '));
+    var count = scenarioStates().length;
+    if (count < 2) { return; }
+    state.variantIndex = (state.variantIndex + 1) % count;
+    renderScene();
   }
 
   function onKeyDown(event) {
@@ -5003,8 +5099,10 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
     if (key === '0') { goTo(0); return; }
     if (key === '1' || key === '2' || key === '3') { goTo(parseInt(key, 10)); return; }
     if (key === ' ') {
+      // Pause/resume without changing mode: a presenter who hits Space in
+      // briefing mode wants the timer held, not the wall handed back to itself.
       event.preventDefault();
-      setMode(state.mode === 'wall' ? 'briefing' : 'wall');
+      togglePaused();
       return;
     }
     if (key === 'm' || key === 'M') {
@@ -5054,7 +5152,8 @@ git commit -m "feat(dsi-cc): locator data, Carbon dark tokens, and wall shell"
   window.wallApp = {
     state: state, goTo: goTo, next: next, setMode: setMode,
     toggleAssumptions: toggleAssumptions, openLightbox: openLightbox,
-    closeOverlays: closeOverlays
+    closeOverlays: closeOverlays, togglePaused: togglePaused,
+    cycleScenario: cycleScenario
   };
 
   window.addEventListener('DOMContentLoaded', function () {
@@ -5922,14 +6021,43 @@ Run via `javascript_tool`:
   press('m'); result.mode = window.wallApp.state.mode;
   press('a'); result.assumptionsOpen = !document.getElementById('assumptions').hidden;
   press('Escape'); result.assumptionsClosed = document.getElementById('assumptions').hidden;
+  press(' '); result.paused = window.wallApp.state.paused;
+  press(' ');
   press('m');
   return result;
 }())
 ```
 
-Expected: `{afterTwo: 2, afterZero: 0, mode: "briefing", assumptionsOpen: true, assumptionsClosed: true}`
+Expected: `{afterTwo: 2, afterZero: 0, mode: "briefing", assumptionsOpen: true, assumptionsClosed: true, paused: true}`
 
-- [ ] **Step 9: Verify the degraded states**
+- [ ] **Step 9: Verify scenario cycling swaps the numbers without a refetch**
+
+Run via `javascript_tool`:
+
+```javascript
+(function () {
+  function press(key) {
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true }));
+  }
+  var seen = [];
+  var total = (window.wallApp.state.data.variants || []).length + 1;
+  for (var i = 0; i < total; i++) {
+    seen.push({
+      index: window.wallApp.state.variantIndex,
+      chip: document.getElementById('scenario-chip').hidden
+        ? null : document.getElementById('scenario-chip').textContent,
+      headline: document.querySelector('.total-band__value')
+        ? document.querySelector('.total-band__value').textContent : null
+    });
+    press('s');
+  }
+  return { states: seen, wrappedBackToBaseline: window.wallApp.state.variantIndex === 0 };
+}())
+```
+
+Expected: `states` has one entry per scenario plus the baseline; the first has `index: 0` and `chip: null`; every later entry has a `chip` naming its scenario; at least one `headline` differs from the baseline's; and `wrappedBackToBaseline` is `true`.
+
+- [ ] **Step 10: Verify the degraded states**
 
 Temporarily rename the data file, reload, and confirm the setup message appears rather than a blank screen:
 
@@ -5948,7 +6076,7 @@ mv dsi_command_center/wall/data/wall.json.bak dsi_command_center/wall/data/wall.
 
 Reload and confirm the wall returns.
 
-- [ ] **Step 10: Verify both target resolutions**
+- [ ] **Step 11: Verify both target resolutions**
 
 Call `resize_window` with `{"width": 1920, "height": 1080}`, then `computer` with `{"action": "screenshot"}`.
 Then `resize_window` with `{"width": 3840, "height": 2160}` and screenshot again.
@@ -5962,11 +6090,11 @@ Expected in both: no horizontal scrollbar, no clipped panel, no overlapping text
 
 Expected: `scrollW <= clientW`.
 
-- [ ] **Step 11: Share the screenshots with the user**
+- [ ] **Step 12: Share the screenshots with the user**
 
 Send the 1920x1080 screenshot of the overview scene and of one use-case scene.
 
-- [ ] **Step 12: Commit**
+- [ ] **Step 13: Commit**
 
 ```bash
 git add dsi_command_center/wall/styles.css
@@ -6152,7 +6280,7 @@ Then open http://localhost:8777 and press `F`.
 Synthetic mode — deterministic, no network, no model, takes seconds:
 
 ```bash
-python -m dsi_command_center.pipeline.build --synthetic \
+venv/bin/python -m dsi_command_center.pipeline.build --synthetic \
   --built-at "$(date -Iseconds)"
 ```
 
@@ -6160,23 +6288,21 @@ Real mode — downloads Sentinel-2 and Sentinel-1 imagery and runs TerraMind.
 Minutes on a GPU, hours on CPU:
 
 ```bash
-python -m dsi_command_center.pipeline.build --built-at "$(date -Iseconds)"
+venv/bin/python -m dsi_command_center.pipeline.build --built-at "$(date -Iseconds)"
 ```
 
-Activate a scenario event to show the wall reacting:
-
-```bash
-python -m dsi_command_center.pipeline.build --synthetic \
-  --built-at "$(date -Iseconds)" --scenario barito_flood
-```
+Every scenario event in the registry is built into the payload automatically,
+so the wall can switch between them live. Press `S` during a briefing.
 
 ## Driving it in a meeting
 
 | Key | Action |
 |---|---|
 | `F` | Fullscreen |
-| `M` or `Space` | Switch between Ops Wall and Briefing |
+| `M` | Switch between Ops Wall and Briefing |
+| `Space` | Pause or resume the auto-advance |
 | `0` `1` `2` `3` | Jump to a scene |
+| `S` | Cycle scenario: baseline, then each event in the registry |
 | `A` | Show the assumptions behind every figure |
 | Click a tile | Enlarge it with that site's full metrics |
 | `Esc` | Close any overlay |
@@ -6228,7 +6354,7 @@ Expected: an empty list — the staged copy must work with no repo around it.
 
 - [ ] **Step 7: Run the full test suite one final time**
 
-Run: `python -m pytest geo_core dsi_demo dsi_command_center -q`
+Run: `venv/bin/python -m pytest geo_core dsi_demo dsi_command_center -q`
 Expected: PASS, no failures. This includes the untouched `dsi_demo` suite, which is the guard on the `geo_core` refactor.
 
 - [ ] **Step 8: Commit**
