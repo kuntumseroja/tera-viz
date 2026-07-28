@@ -1,3 +1,4 @@
+import os
 from datetime import datetime, timezone
 from types import SimpleNamespace
 
@@ -91,6 +92,121 @@ def test_search_picks_the_least_cloudy_item_among_whichever_attempt_succeeded():
     client = _FakeClient([[_item("cloudy", 40), _item("clear", 12)]])
     best = search_sentinel2(client, 0.0, 100.0, "2023-06-01/2023-12-31", 50)
     assert best.id == "clear"
+
+
+def test_fetch_s2_tile_accepts_the_least_cloudy_candidate_when_it_covers_the_aoi(
+        tmp_path, monkeypatch):
+    """The common case: the first (least-cloudy) candidate already has full
+    coverage, so no retry download is needed."""
+    client = _FakeClient([[_item("only", 5)]])
+
+    import sys
+    import types
+    fake_module = types.ModuleType("pystac_client")
+    fake_module.Client = SimpleNamespace(open=lambda url: client)
+    monkeypatch.setitem(sys.modules, "pystac_client", fake_module)
+
+    calls = []
+
+    def fake_download_tile(item, lat, lon, output_path):
+        calls.append(item.id)
+        open(output_path, "wb").close()
+        return output_path
+
+    monkeypatch.setattr(s2_ingest, "download_tile", fake_download_tile)
+    monkeypatch.setattr(s2_ingest, "_observed_coverage", lambda path: 0.99)
+
+    out = str(tmp_path / "out.tif")
+    result = s2_ingest.fetch_s2_tile(0.0, 100.0, "2023-06-01/2023-12-31", out)
+
+    assert result == out
+    assert os.path.exists(out)
+    assert calls == ["only"]
+
+
+def test_fetch_s2_tile_skips_a_low_coverage_candidate_for_a_next_one(tmp_path, monkeypatch):
+    """The Taboneo Anchorage case: the least-cloudy candidate exists but its
+    granule cuts through the AOI, so the next candidate (fully covering) must
+    be the one actually written to output_path."""
+    client = _FakeClient([[_item("edge_miss", 5), _item("full_cover", 9)]])
+
+    import sys
+    import types
+    fake_module = types.ModuleType("pystac_client")
+    fake_module.Client = SimpleNamespace(open=lambda url: client)
+    monkeypatch.setitem(sys.modules, "pystac_client", fake_module)
+
+    calls = []
+    coverage_by_item = {"edge_miss": 0.54, "full_cover": 1.0}
+
+    def fake_download_tile(item, lat, lon, output_path):
+        calls.append(item.id)
+        with open(output_path, "wb") as f:
+            f.write(item.id.encode())
+        return output_path
+
+    def fake_coverage(path):
+        with open(path, "rb") as f:
+            item_id = f.read().decode()
+        return coverage_by_item[item_id]
+
+    monkeypatch.setattr(s2_ingest, "download_tile", fake_download_tile)
+    monkeypatch.setattr(s2_ingest, "_observed_coverage", fake_coverage)
+
+    out = str(tmp_path / "out.tif")
+    result = s2_ingest.fetch_s2_tile(0.0, 100.0, "2023-06-01/2023-12-31", out)
+
+    assert result == out
+    assert calls == ["edge_miss", "full_cover"]
+    with open(out, "rb") as f:
+        assert f.read().decode() == "full_cover"
+    # No leftover candidate files.
+    assert set(os.listdir(tmp_path)) == {"out.tif"}
+
+
+def test_fetch_s2_tile_falls_back_to_the_best_coverage_seen_after_max_candidates(
+        tmp_path, monkeypatch):
+    """Every candidate tried misses MIN_OBSERVED_COVERAGE -- the build must
+    still get the best one seen (not None, not the worst), so downstream
+    nodata-exclusion has as much real data as possible to work with."""
+    items = [_item(f"cand{i}", i) for i in range(s2_ingest.MAX_CANDIDATES_TRIED + 2)]
+    client = _FakeClient([items])
+
+    import sys
+    import types
+    fake_module = types.ModuleType("pystac_client")
+    fake_module.Client = SimpleNamespace(open=lambda url: client)
+    monkeypatch.setitem(sys.modules, "pystac_client", fake_module)
+
+    calls = []
+    # Coverage rises with each candidate tried, but never clears the bar.
+    coverage_by_item = {f"cand{i}": 0.5 + i * 0.01
+                        for i in range(len(items))}
+
+    def fake_download_tile(item, lat, lon, output_path):
+        calls.append(item.id)
+        with open(output_path, "wb") as f:
+            f.write(item.id.encode())
+        return output_path
+
+    def fake_coverage(path):
+        with open(path, "rb") as f:
+            item_id = f.read().decode()
+        return coverage_by_item[item_id]
+
+    monkeypatch.setattr(s2_ingest, "download_tile", fake_download_tile)
+    monkeypatch.setattr(s2_ingest, "_observed_coverage", fake_coverage)
+
+    out = str(tmp_path / "out.tif")
+    result = s2_ingest.fetch_s2_tile(0.0, 100.0, "2023-06-01/2023-12-31", out)
+
+    assert result == out
+    # Only the first MAX_CANDIDATES_TRIED are attempted, never all of them.
+    assert len(calls) == s2_ingest.MAX_CANDIDATES_TRIED
+    # The best (last, highest-coverage) of those tried is what gets kept.
+    with open(out, "rb") as f:
+        assert f.read().decode() == f"cand{s2_ingest.MAX_CANDIDATES_TRIED - 1}"
+    assert set(os.listdir(tmp_path)) == {"out.tif"}
 
 
 def _fake_band_source():

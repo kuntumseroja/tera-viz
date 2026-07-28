@@ -27,6 +27,29 @@ PIXEL_RES = 10
 TILE_EXTENT = TILE_SIZE * PIXEL_RES
 MAX_CLOUD_COVER = 15
 
+# A scene is only accepted if at least this fraction of the downloaded AOI
+# window is real reflectance, not fill/nodata. Cloud cover alone cannot catch
+# this: a granule whose edge cuts through the AOI (the point sits near an MGRS
+# tile boundary) can report 0% cloud and still leave half the window filled
+# with the `boundless=True, fill_value=0` sentinel `download_tile` writes for
+# any pixel outside the source raster's own extent. Chosen from this
+# pipeline's own two populations rather than picked arbitrarily: every scene
+# fetched so far that genuinely covers its AOI reads back at 99.4-100%
+# observed (a sliver of resampling/edge noise, never more than ~0.6%), while
+# a granule that misses the AOI at a tile boundary (Taboneo Anchorage, which
+# sits right at the seam of four Sentinel-2 MGRS tiles) reads back at 54-69%
+# observed (its t0/t1 measured 69.2%/54.0%). 90% sits with comfortable margin
+# above the noise ceiling and well below the miss floor, so it cannot mistake
+# ordinary resampling noise for a granule miss, nor accept a granule that
+# substantially misses the AOI.
+MIN_OBSERVED_COVERAGE = 0.90
+
+# After the least-cloudy candidate, try up to this many next-best-by-cloud
+# scenes before giving up and accepting whichever had the best coverage among
+# those actually tried. Bounds the retry cost (a full 12-band download per
+# candidate) for a site whose AOI persistently straddles a granule edge.
+MAX_CANDIDATES_TRIED = 6
+
 
 def _widen_to_full_year(date_range):
     """Return the calendar year(s) spanning `date_range`, or None if that is
@@ -46,8 +69,10 @@ def _widen_to_full_year(date_range):
     return None if widened == date_range else widened
 
 
-def search_sentinel2(client, lat, lon, date_range, max_cloud):
-    """Search for least-cloudy Sentinel-2 L2A scene covering a point.
+def _search_candidates(client, lat, lon, date_range, max_cloud):
+    """Same search-and-fallback ladder `search_sentinel2` uses, but returns
+    every item found (from whichever attempt succeeded), sorted least-cloudy
+    first, instead of only the single best one.
 
     Falls back twice when the planned window comes up empty: first on cloud
     cover (30%, same as always), then -- only if that also finds nothing --
@@ -77,8 +102,22 @@ def search_sentinel2(client, lat, lon, date_range, max_cloud):
             items = _search(widened, 30)
     if not items:
         print("  ERROR: No scenes found at all.")
+        return []
+    return sorted(items, key=lambda x: x.properties.get("eo:cloud_cover", 100))
+
+
+def search_sentinel2(client, lat, lon, date_range, max_cloud):
+    """Search for the least-cloudy Sentinel-2 L2A scene covering a point.
+
+    See `_search_candidates` for the fallback ladder this runs. Returns only
+    the single best-by-cloud item; `fetch_s2_tile` uses `_search_candidates`
+    directly instead so it can try the next-best candidate when the
+    least-cloudy scene exists but does not actually cover the AOI window.
+    """
+    candidates = _search_candidates(client, lat, lon, date_range, max_cloud)
+    if not candidates:
         return None
-    best = min(items, key=lambda x: x.properties.get("eo:cloud_cover", 100))
+    best = candidates[0]
     print(f"  Best scene: {best.id} | Cloud: {best.properties.get('eo:cloud_cover', '?')}% | Date: {best.datetime}")
     return best
 
@@ -153,17 +192,77 @@ def download_tile(item, lat, lon, output_path):
 STAC_URL = "https://earth-search.aws.element84.com/v1"
 
 
+def _observed_coverage(path):
+    """Fraction of `path`'s pixels that carry real reflectance, not fill.
+
+    A pixel with DN 0 across every band is not a plausible real Sentinel-2
+    L2A observation (see analyze.py's s2l2a_offset docstring: valid
+    reflectance is `(DN - 1000) / 10000`, so DN 0 means -0.1 reflectance,
+    physically impossible) -- it is either `download_tile`'s
+    `boundless=True, fill_value=0` sentinel for a window that reaches past
+    the source raster's own extent, or genuine nodata within the source
+    scene itself. Either way, "not observed" is the correct reading.
+    """
+    with rasterio.open(path) as src:
+        data = src.read()
+    observed = ~np.all(data == 0, axis=0)
+    return float(observed.mean())
+
+
 def fetch_s2_tile(lat, lon, date_range, output_path, max_cloud=MAX_CLOUD_COVER):
     """Search, download, and write one 12-band Sentinel-2 tile.
 
+    Tries candidate scenes least-cloudy first (see `_search_candidates`),
+    accepting the first whose downloaded AOI window meets
+    `MIN_OBSERVED_COVERAGE`. A scene can pass every cloud-cover check and
+    still fail this: a granule whose edge cuts through the AOI has no cloud
+    in the frame at all, it simply does not extend over part of the
+    requested window (see MIN_OBSERVED_COVERAGE's docstring -- this is
+    exactly the Taboneo Anchorage case). Stops after `MAX_CANDIDATES_TRIED`
+    scenes and falls back to whichever had the best observed coverage among
+    those tried, so one persistently edge-cut site cannot make a build hang
+    retrying forever; the caller is still told (via the low coverage) that
+    the accepted scene is only partially usable.
+
     Returns the output path, or None when no usable scene exists for the
-    point and date range. Returning None rather than raising lets a batch
-    run lose one site without losing the rest.
+    point and date range at all. Returning None rather than raising lets a
+    batch run lose one site without losing the rest.
     """
     from pystac_client import Client
 
     client = Client.open(STAC_URL)
-    item = search_sentinel2(client, lat, lon, date_range, max_cloud)
-    if item is None:
+    candidates = _search_candidates(client, lat, lon, date_range, max_cloud)
+    if not candidates:
         return None
-    return download_tile(item, lat, lon, output_path)
+
+    best = None  # (coverage, candidate_path)
+    for i, item in enumerate(candidates[:MAX_CANDIDATES_TRIED]):
+        candidate_path = f"{output_path}.candidate{i}"
+        written = download_tile(item, lat, lon, candidate_path)
+        if written is None:
+            continue
+        coverage = _observed_coverage(written)
+        print(f"  Candidate {item.id} | Cloud: {item.properties.get('eo:cloud_cover', '?')}% "
+              f"| Observed coverage: {coverage * 100:.1f}%")
+        if best is None or coverage > best[0]:
+            if best is not None:
+                os.remove(best[1])
+            best = (coverage, written)
+        else:
+            os.remove(written)
+        if coverage >= MIN_OBSERVED_COVERAGE:
+            break
+
+    if best is None:
+        return None
+
+    coverage, winning_path = best
+    if coverage < MIN_OBSERVED_COVERAGE:
+        print(f"  WARNING: best available scene for this AOI is only "
+              f"{coverage * 100:.1f}% observed (target {MIN_OBSERVED_COVERAGE * 100:.0f}%) "
+              f"after trying {min(len(candidates), MAX_CANDIDATES_TRIED)} candidate(s) -- "
+              "part of this scene's granule does not cover the AOI. The build excludes "
+              "nodata pixels from every derived metric and flags this site's imagery as "
+              "partially unobserved.")
+    os.replace(winning_path, output_path)
+    return output_path

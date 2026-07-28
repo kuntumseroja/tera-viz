@@ -345,6 +345,10 @@
   }
 
   function landUseChange(scene, data) {
+    // Generic beyond its uc2-derived name: any scene that ships a `pairs`
+    // array (currently uc2's land-use sites and uc3's ports, both via
+    // build_scenes.py's shared _pairs_for) renders through here, one
+    // satellite/classification panel per entry.
     var root = el('div', 'scene scene--usecase scene--landuse');
 
     var kpis = el('div', 'kpi-rail');
@@ -379,7 +383,12 @@
       main.appendChild(wall);
     }
 
-    main.appendChild(railEl(scene, data, 'Sites for review'));
+    // Same list-label rule useCase() uses below: a corridor scene gets a
+    // watchlist, a port scene gets terminal status, anything else (uc2's
+    // sites) gets "Sites for review".
+    var listLabel = scene.corridors ? 'Corridor watchlist'
+      : scene.ports ? 'Terminal status' : 'Sites for review';
+    main.appendChild(railEl(scene, data, listLabel));
 
     root.appendChild(main);
     return root;

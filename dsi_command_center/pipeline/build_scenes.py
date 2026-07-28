@@ -57,6 +57,45 @@ def validate(payload):
     jsonschema.validate(instance=payload, schema=_load_schema())
 
 
+# Below this observed-coverage percentage, a tile's analysis line gets a
+# caveat appended (see `_coverage_caveat`) instead of staying silent about a
+# granule that substantially misses its AOI -- see
+# geo_core.s2_ingest.MIN_OBSERVED_COVERAGE for the identical 90% threshold
+# and the two-population reasoning behind it (every genuinely-covered scene
+# fetched so far reads back at 99.4-100% observed; a granule that misses the
+# AOI at a tile boundary reads back at 54-69%). Declared again here, in
+# percentage form, rather than imported: this module works in the
+# `metrics["observed_coverage_pct"]` percentage the wall displays, not the
+# 0-1 fraction geo_core's fetch-time check works in, and the two modules
+# must not depend on each other (dsi_command_center depends on geo_core, not
+# the reverse).
+MIN_OBSERVED_COVERAGE_PCT = 90.0
+
+
+def _coverage_caveat(metrics):
+    """A short, honest caveat for a tile whose scene is substantially
+    unobserved, or `None` when the tile has no coverage figure at all
+    (synthetic imagery, or a build that predates this field) or its coverage
+    clears `MIN_OBSERVED_COVERAGE_PCT`.
+
+    This is the "tell the viewer" half of the nodata fix (see
+    pipeline.build's `observed_mask_from_stacks`/`mask_unobserved_classes`
+    for the "exclude it from every figure" half): a tile that is
+    substantially unobserved must say so on the wall, not present black (or
+    whatever the model guessed for fill input) as though it were ground
+    truth.
+    """
+    pct = metrics.get("observed_coverage_pct")
+    if pct is None or pct >= MIN_OBSERVED_COVERAGE_PCT:
+        return None
+    # Kept as short as it can be while still saying the two things that
+    # matter -- the actual coverage figure and that the rest is excluded --
+    # because this is appended after the tile's own core sentence inside the
+    # same fixed-line-clamp caption budget (see _tile_analysis): it needs to
+    # survive alongside that sentence, not just on its own.
+    return f"Only {pct}% observed; the rest is excluded from every figure here."
+
+
 def _tile_analysis(kind, metrics):
     """The one sentence under a tile saying what the imagery shows and means.
 
@@ -81,7 +120,23 @@ def _tile_analysis(kind, metrics):
     - Where `metrics` doesn't carry the number a kind would ideally cite
       (e.g. no dominant-land-cover breakdown exists for `optical_before`),
       this says less rather than inventing one.
+    - A tile whose scene is substantially unobserved (see
+      `_coverage_caveat`) gets that caveat appended after everything else --
+      the core sentence and its number come first, so truncation (the fixed
+      caption budget every tile and pair panel renders into) drops the
+      least-essential clause first, never the figure itself.
     """
+    caveat = _coverage_caveat(metrics)
+    base = _tile_analysis_base(kind, metrics, compact=bool(caveat))
+    return f"{base} {caveat}" if caveat else base
+
+
+def _tile_analysis_base(kind, metrics, compact=False):
+    """`compact`, when true, drops a clause that only restates something
+    already said elsewhere (see the `yard_change_pct` branch below) to make
+    room for the coverage caveat `_tile_analysis` is about to append -- the
+    two together must still fit the same fixed caption budget the base
+    sentence alone already nearly fills."""
     if kind == "optical_before":
         return ("The earlier satellite photo of this site -- the starting "
                  "point this site's other figures are compared against.")
@@ -124,9 +179,21 @@ def _tile_analysis(kind, metrics):
 
         yard_change_pct = metrics.get("yard_change_pct")
         if yard_change_pct is not None:
-            return (f"The port's yard footprint changed by {yard_change_pct}% "
-                     f"compared with the earlier image. This is an area "
-                     f"measurement, not a count of vessels or trucks.")
+            # Same "vs." shortening as the growth_pct branch above, and for
+            # the same reason: the longer "changed by X% compared with the
+            # earlier image. This is an area measurement, not a count of
+            # vessels or trucks." was long enough to truncate the percentage
+            # itself off the wall inside the pair panel's 3-line caption
+            # clamp (see the command-center wall bug report). The fuller
+            # area-proxy disclaimer (usecases.uc3_port_bottleneck's
+            # YARD_CHANGE_NOTE) still reaches the wall -- as the uc3 pairs
+            # scene's legend_note (see _uc3_pairs), shown once rather than
+            # repeated, and truncatable, in every tile's own caption.
+            if compact:
+                return f"Port yard footprint changed {yard_change_pct}% vs. the earlier image."
+            return (f"Port yard footprint changed {yard_change_pct}% vs. "
+                    f"the earlier image -- an area measurement, not a "
+                    f"vessel or truck count.")
 
         commodity = metrics.get("commodity")
         if commodity:
@@ -156,7 +223,7 @@ def _date_for_kind(kind, dates):
 
 
 def _tile(site_id, label, status, status_label, tiles_by_site, kind,
-          headline_metric, metrics, date=None):
+          headline_metric, metrics, date=None, coverage_pct=None):
     """One imagery tile. A missing image is null, never a missing key.
 
     `date` is the underlying scene's real acquisition date (an ISO
@@ -165,7 +232,21 @@ def _tile(site_id, label, status, status_label, tiles_by_site, kind,
     before geo_core started tagging scenes with their capture date. Null here
     means "unknown", the same honest absence `img` already uses for missing
     imagery -- never a guessed or fabricated date.
+
+    `coverage_pct` is this site's observed-coverage percentage (see
+    pipeline.build's `observed_mask_from_stacks`) -- how much of its t0/t1
+    scenes are real imagery, not nodata/fill. Folded into a *copy* of
+    `metrics` (never mutating the caller's dict, which is often the same
+    object shared across every kind of one site) as
+    `observed_coverage_pct`, the schema-free key `_tile_analysis` reads to
+    decide whether this tile needs a coverage caveat. `None` when no
+    coverage figure exists for this site (synthetic imagery, or a caller
+    that predates this field) -- `metrics` is passed through unchanged in
+    that case.
     """
+    if coverage_pct is not None:
+        metrics = dict(metrics)
+        metrics["observed_coverage_pct"] = coverage_pct
     return {
         "site_id": site_id,
         "label": label,
@@ -228,7 +309,8 @@ def _site_locator_points(entries, registry):
     ]
 
 
-def _uc1_all_tiles(uc1_result, registry, tiles_by_site, dates_by_site=None):
+def _uc1_all_tiles(uc1_result, registry, tiles_by_site, dates_by_site=None,
+                    coverage_by_site=None):
     """Every monitored asset, worst corridor exposure first, uncapped.
 
     Corridors carry the score; assets inherit it. A corridor entry whose id
@@ -249,6 +331,7 @@ def _uc1_all_tiles(uc1_result, registry, tiles_by_site, dates_by_site=None):
                 corridor_status[asset_id] = entry
 
     dates_by_site = dates_by_site or {}
+    coverage_by_site = coverage_by_site or {}
     tiles = []
     for asset in registry.assets.values():
         entry = corridor_status.get(asset.id)
@@ -260,6 +343,7 @@ def _uc1_all_tiles(uc1_result, registry, tiles_by_site, dates_by_site=None):
             "optical_after", headline,
             {"commodity": asset.commodity, "asset_type": asset.asset_type},
             date=_date_for_kind("optical_after", dates_by_site.get(asset.id)),
+            coverage_pct=coverage_by_site.get(asset.id),
         ))
 
     order = {"high": 0, "medium": 1, "clear": 2}
@@ -311,6 +395,13 @@ def _uc2_coverage_note(total):
     return f"Showing all {total} monitored sites, worst first by review priority."
 
 
+def _uc3_coverage_note(total):
+    """Same purpose as `_uc2_coverage_note`, for the port pairs row (see
+    `_uc3_pairs`) -- every monitored terminal reaches the wall, worst first
+    by bottleneck score rather than uc2's review priority."""
+    return f"Showing all {total} monitored terminals, worst first by bottleneck score."
+
+
 def _share_label(share):
     """Format one class's scene share for a wall read at 3-8 metres.
 
@@ -350,10 +441,11 @@ def _legend_entries(shares):
     ]
 
 
-def _uc2_tiles(uc2_result, tiles_by_site, dates_by_site=None):
+def _uc2_tiles(uc2_result, tiles_by_site, dates_by_site=None, coverage_by_site=None):
     """Five kinds per site -- optical after, its classification, optical
     before, SAR, and the change overlay (see UC2_KIND_LABELS)."""
     dates_by_site = dates_by_site or {}
+    coverage_by_site = coverage_by_site or {}
     tiles = []
     for site in uc2_result["sites"]:
         metrics = _uc2_site_metrics(site)
@@ -364,47 +456,51 @@ def _uc2_tiles(uc2_result, tiles_by_site, dates_by_site=None):
                 site["status"], site["status_text"], tiles_by_site, kind,
                 f"{site['changed_ha']} ha changed", metrics,
                 date=_date_for_kind(kind, site_dates),
+                coverage_pct=coverage_by_site.get(site["site_id"]),
             ))
     return tiles
 
 
-def _uc2_pairs(uc2_result, tiles_by_site, legend_by_site, dates_by_site=None):
-    """Every uc2 site, worst-first, as a satellite/classification pair panel.
+def _pairs_for(entries, tiles_by_site, legend_by_site, dates_by_site,
+               coverage_by_site, metrics_fn, headline_fn):
+    """Every entry (a uc2 site or a uc3 port), worst-first, as a
+    satellite/classification pair panel. Shared by `_uc2_pairs` and
+    `_uc3_pairs` -- the two use cases differ only in what a "site" is
+    (`metrics_fn` extracts the per-kind metrics dict, `headline_fn` the
+    headline_metric string) and never in layout, so this is the one place
+    the pair-panel shape itself is defined.
 
-    This -- not the full `_uc2_tiles` list -- is what the uc2 scene puts on
-    the wall: one panel per site, satellite photo beside the model's
-    land-cover classification of that same scene, sized to stay legible at
-    3-8 metres instead of the 36-tile grid this redesign replaces.
-    Before/SAR/change stay reachable per site via `more_tiles`, which omits
-    any kind this site has no image for rather than offering a dead thumbnail.
+    One panel per entry: satellite photo beside the model's land-cover
+    classification of that same scene, sized to stay legible at 3-8 metres
+    instead of a postage-stamp tile grid. Before/SAR/change stay reachable
+    per entry via `more_tiles`, which omits any kind this entry has no image
+    for rather than offering a dead thumbnail.
 
-    Every site gets a panel -- there used to be a screen-space cap here
-    (UC2_PAIR_COUNT, since removed) that showed only the top-3 highest
-    review-priority sites. That hid the two mature mines (Adaro, Bukit
-    Asam) every single build, since a large, stable footprint correctly
-    ranks below an actively-expanding one (Pelalawan, IMIP Morowali) in
-    review priority -- and this is a command-center display meant to show
-    every monitored site, not just the ones currently changing fastest.
-    `uc2_result["sites"]` already arrives worst-first (see
-    uc2_landuse_change.score), so no re-sorting happens here; the panels
-    simply flow into a single horizontal row (wall/styles.css's
-    `.pairs-grid`) that scrolls and auto-pans instead of hard-capping at a
-    count that fits one screen without scrolling -- the same
-    horizontal-overflow pattern use case 1's tile wall already relies on
-    (see app.js's startHorizontalPan, shared across both).
+    Every entry gets a panel, uncapped -- `entries` is expected to already
+    arrive worst-first (uc2_landuse_change.score / uc3_port_bottleneck.score
+    both rank worst-first before this ever runs), so no re-sorting happens
+    here; the panels simply flow into a single horizontal row
+    (wall/styles.css's `.pairs-grid`) that scrolls and auto-pans instead of
+    hard-capping at a count that fits one screen without scrolling -- the
+    same horizontal-overflow pattern use case 1's tile wall already relies
+    on (see app.js's startHorizontalPan, shared across both).
     """
     dates_by_site = dates_by_site or {}
+    coverage_by_site = coverage_by_site or {}
     pairs = []
-    for site in uc2_result["sites"]:
-        site_id = site["site_id"]
-        metrics = _uc2_site_metrics(site)
+    for entry in entries:
+        site_id = entry["site_id"]
+        metrics = metrics_fn(entry)
+        headline = headline_fn(entry)
         site_dates = dates_by_site.get(site_id)
+        site_coverage = coverage_by_site.get(site_id)
 
         def make(kind, label_suffix):
-            return _tile(site_id, f"{site['name']} - {label_suffix}",
-                         site["status"], site["status_text"], tiles_by_site,
-                         kind, f"{site['changed_ha']} ha changed", metrics,
-                         date=_date_for_kind(kind, site_dates))
+            return _tile(site_id, f"{entry['name']} - {label_suffix}",
+                         entry["status"], entry["status_text"], tiles_by_site,
+                         kind, headline, metrics,
+                         date=_date_for_kind(kind, site_dates),
+                         coverage_pct=site_coverage)
 
         satellite_tile = make("optical_after", "optical after")
         classification_tile = make("classification", "land-cover classification")
@@ -426,13 +522,13 @@ def _uc2_pairs(uc2_result, tiles_by_site, legend_by_site, dates_by_site=None):
 
         pairs.append({
             "site_id": site_id,
-            "name": site["name"],
-            "status": site["status"],
-            "status_text": site["status_text"],
+            "name": entry["name"],
+            "status": entry["status"],
+            "status_text": entry["status_text"],
             "caption": satellite_tile["analysis"],
             "satellite_tile": satellite_tile,
             "classification_tile": classification_tile,
-            # The baseline and current dates for this site, surfaced on the
+            # The baseline and current dates for this entry, surfaced on the
             # pair panel itself (not just behind a lightbox click) since the
             # whole point of this panel is a before/after comparison -- a
             # viewer must be able to tell how far apart "before" and "after"
@@ -446,21 +542,57 @@ def _uc2_pairs(uc2_result, tiles_by_site, legend_by_site, dates_by_site=None):
     return pairs
 
 
-def _uc3_tiles(uc3_result, tiles_by_site, dates_by_site=None):
+def _uc2_pairs(uc2_result, tiles_by_site, legend_by_site, dates_by_site=None,
+               coverage_by_site=None):
+    """Every uc2 site, worst-first by review priority, as a pair panel (see
+    `_pairs_for`).
+
+    There used to be a screen-space cap here (UC2_PAIR_COUNT, since removed)
+    that showed only the top-3 highest review-priority sites. That hid the
+    two mature mines (Adaro, Bukit Asam) every single build, since a large,
+    stable footprint correctly ranks below an actively-expanding one
+    (Pelalawan, IMIP Morowali) in review priority -- and this is a
+    command-center display meant to show every monitored site, not just the
+    ones currently changing fastest.
+    """
+    return _pairs_for(
+        uc2_result["sites"], tiles_by_site, legend_by_site, dates_by_site,
+        coverage_by_site, _uc2_site_metrics,
+        lambda site: f"{site['changed_ha']} ha changed")
+
+
+def _uc3_site_metrics(port):
+    return {"bottleneck_score": port["bottleneck_score"],
+            "yard_change_pct": port["yard_change_pct"],
+            "yard_change_note": port["yard_change_note"],
+            "coastal_flood_pct": port["coastal_flood_pct"],
+            "access_exposure": port["access_exposure"],
+            "queue_note": port["queue_note"]}
+
+
+def _uc3_tiles(uc3_result, tiles_by_site, dates_by_site=None, coverage_by_site=None):
     dates_by_site = dates_by_site or {}
+    coverage_by_site = coverage_by_site or {}
     return [
         _tile(port["site_id"], port["name"], port["status"], port["status_text"],
               tiles_by_site, "optical_after",
-              f"{port['days_to_clear']} d to clear",
-              {"bottleneck_score": port["bottleneck_score"],
-               "yard_change_pct": port["yard_change_pct"],
-               "yard_change_note": port["yard_change_note"],
-               "coastal_flood_pct": port["coastal_flood_pct"],
-               "access_exposure": port["access_exposure"],
-               "queue_note": port["queue_note"]},
-              date=_date_for_kind("optical_after", dates_by_site.get(port["site_id"])))
+              f"{port['days_to_clear']} d to clear", _uc3_site_metrics(port),
+              date=_date_for_kind("optical_after", dates_by_site.get(port["site_id"])),
+              coverage_pct=coverage_by_site.get(port["site_id"]))
         for port in uc3_result["ports"]
     ]
+
+
+def _uc3_pairs(uc3_result, tiles_by_site, legend_by_site, dates_by_site=None,
+               coverage_by_site=None):
+    """Every port, worst-first by bottleneck score, as a pair panel (see
+    `_pairs_for`) -- the same satellite/classification treatment the
+    land-use scene gives its sites, so a viewer can see what the model made
+    of a terminal, not just the optical photo."""
+    return _pairs_for(
+        uc3_result["ports"], tiles_by_site, legend_by_site, dates_by_site,
+        coverage_by_site, _uc3_site_metrics,
+        lambda port: f"{port['days_to_clear']} d to clear")
 
 
 def _overview_scene(uc1_result, uc2_result, uc3_result, uc1_tiles, uc2_tiles,
@@ -496,7 +628,7 @@ def _overview_scene(uc1_result, uc2_result, uc3_result, uc1_tiles, uc2_tiles,
 
 
 def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site,
-                     legend_by_site=None, dates_by_site=None):
+                     legend_by_site=None, dates_by_site=None, coverage_by_site=None):
     """The four scenes and their combined headline for one scenario state.
 
     Called once for the baseline and once per scenario variant. Use cases 1
@@ -525,14 +657,26 @@ def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site,
     the same reason: synthetic builds and existing tests have no real capture
     dates to report, and every tile's `date` field already tolerates that
     (see `_tile`), rendering as "unknown" rather than requiring one.
+
+    `coverage_by_site` maps a site id to its observed-coverage percentage
+    (see pipeline.build's `observed_mask_from_stacks`) -- optional and
+    defaulted to `{}` for the same reason as `dates_by_site`: synthetic
+    builds have no nodata to report (every synthetic pixel is real, if
+    invented, data), and every tile already tolerates a missing figure (see
+    `_tile`'s `coverage_pct`), simply carrying no coverage caveat.
     """
     legend_by_site = legend_by_site or {}
     dates_by_site = dates_by_site or {}
-    uc1_all_tiles = _uc1_all_tiles(uc1_result, registry, tiles_by_site, dates_by_site)
+    coverage_by_site = coverage_by_site or {}
+    uc1_all_tiles = _uc1_all_tiles(uc1_result, registry, tiles_by_site,
+                                    dates_by_site, coverage_by_site)
     uc1_tiles = uc1_all_tiles[:8]
-    uc2_tiles = _uc2_tiles(uc2_result, tiles_by_site, dates_by_site)
-    uc2_pairs = _uc2_pairs(uc2_result, tiles_by_site, legend_by_site, dates_by_site)
-    uc3_tiles = _uc3_tiles(uc3_result, tiles_by_site, dates_by_site)
+    uc2_tiles = _uc2_tiles(uc2_result, tiles_by_site, dates_by_site, coverage_by_site)
+    uc2_pairs = _uc2_pairs(uc2_result, tiles_by_site, legend_by_site,
+                           dates_by_site, coverage_by_site)
+    uc3_tiles = _uc3_tiles(uc3_result, tiles_by_site, dates_by_site, coverage_by_site)
+    uc3_pairs = _uc3_pairs(uc3_result, tiles_by_site, legend_by_site,
+                           dates_by_site, coverage_by_site)
 
     uc1_locator = _locator(_asset_locator_points(uc1_all_tiles, registry))
     uc2_locator = _locator(_site_locator_points(uc2_result["sites"], registry))
@@ -615,6 +759,9 @@ def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site,
             "var_usd": uc3_result["var_usd"],
             "var_label": uc3_result["var_label"],
             "locator": uc3_locator,
+            "pairs": uc3_pairs,
+            "coverage_note": _uc3_coverage_note(len(uc3_result["ports"])),
+            "legend_note": LEGEND_PROXY_NOTE,
         },
     ]
 

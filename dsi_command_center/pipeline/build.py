@@ -22,7 +22,8 @@ from dsi_command_center.core.corridor_graph import (
 from dsi_command_center.core.registry import load_registry
 from dsi_command_center.pipeline import build_scenes, fetch_imagery, render_tiles
 from dsi_command_center.pipeline.analyze import (
-    eo_signal_for_site, port_metrics, site_change_metrics,
+    eo_signal_for_site, mask_unobserved_classes, observed_mask_from_stacks,
+    port_metrics, site_change_metrics,
 )
 from dsi_command_center.pipeline.synthetic import synthetic_site_arrays
 from dsi_command_center.usecases import uc1_disaster_corridor as uc1
@@ -133,6 +134,13 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
     # stays empty in synthetic mode -- there is no real capture date for a
     # deterministic synthetic raster to report.
     dates_by_site = {}
+    # Each asset's observed-coverage percentage: how much of its t0/t1 scenes
+    # are real imagery rather than nodata/fill (see
+    # analyze.observed_mask_from_stacks). A granule that misses part of an
+    # AOI -- Taboneo Anchorage's tile was 46% nodata -- must never have that
+    # unobserved region scored as if it were ground truth; this is what lets
+    # the wall say so instead of silently presenting the gap as data.
+    coverage_by_site = {}
 
     for asset in registry.assets.values():
         if synthetic:
@@ -142,26 +150,49 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
             dates_by_site[asset.id] = _acquisition_dates(fetched[asset.id])
 
         lulc_t0, lulc_t1 = arrays.get("lulc_t0"), arrays.get("lulc_t1")
+        s2_t0, s2_t1 = arrays.get("s2_t0"), arrays.get("s2_t1")
         change_mask = None
+        observed = None
 
         if lulc_t0 is not None and lulc_t1 is not None:
-            metrics = site_change_metrics(lulc_t0, lulc_t1, BOUNDARY_MASK)
+            # A pixel only counts toward any figure below if it is genuinely
+            # imaged at BOTH dates -- a change computed from one real date
+            # and one fill-value date is not a measurement of anything (see
+            # analyze.mask_unobserved_classes). Forcing the unobserved region
+            # to class 0 ("No Data") here, once, is what keeps every
+            # downstream consumer -- growth/pressure (via DISTURBANCE_CLASSES
+            # already excluding class 0), the legend (via
+            # core.lulc.class_shares already excluding class 0), and the
+            # rendered classification tile -- honest without each of them
+            # having to know about nodata individually.
+            observed = observed_mask_from_stacks(s2_t0, s2_t1)
+            coverage_by_site[asset.id] = round(float(observed.mean()) * 100, 1)
+            lulc_t0 = mask_unobserved_classes(lulc_t0, observed)
+            lulc_t1 = mask_unobserved_classes(lulc_t1, observed)
+
+            metrics = site_change_metrics(
+                lulc_t0, lulc_t1, BOUNDARY_MASK, observed_mask=observed)
             change_mask = metrics["new_disturbance_mask"]
-            eo_signals_by_asset[asset.id] = eo_signal_for_site(lulc_t1)
+            eo_signals_by_asset[asset.id] = eo_signal_for_site(lulc_t1, observed_mask=observed)
             legend_by_site[asset.id] = lulc.class_shares(lulc_t1)
 
             if asset.asset_type == "port":
                 # Deferred to uc3_result_for below: coastal_susceptibility
                 # depends on which scenario (if any) is active, so a port
                 # can't be scored until we know that.
-                port_lulc_by_asset[asset.id] = (lulc_t0, lulc_t1)
+                port_lulc_by_asset[asset.id] = (lulc_t0, lulc_t1, observed)
             else:
                 uc2_entries.append(uc2.score_site(asset, metrics, registry.economics))
 
         tiles_by_site[asset.id] = render_tiles.render_site_tiles(
             asset.id,
-            {"s2_t0": arrays.get("s2_t0"), "s2_t1": arrays.get("s2_t1"),
+            {"s2_t0": s2_t0, "s2_t1": s2_t1,
              "sar": arrays.get("sar"), "change_mask": change_mask,
+             # The masked lulc_t1 (unobserved pixels forced to class 0), so
+             # the rendered classification tile itself shows "No Data"
+             # (render_tiles.LULC_PALETTE's near-black) over a granule miss
+             # instead of whatever class the model happened to guess for
+             # fill input.
              "lulc": lulc_t1},
             tiles_dir)
 
@@ -181,13 +212,14 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
         every variant."""
         hazards = active_hazards(registry.hazards, registry.scenarios, scenario_ids)
         entries = []
-        for asset_id, (lulc_t0, lulc_t1) in port_lulc_by_asset.items():
+        for asset_id, (lulc_t0, lulc_t1, observed) in port_lulc_by_asset.items():
             asset = registry.assets[asset_id]
             susceptibility = coastal_susceptibility_score(asset, hazards)
             metrics = port_metrics(
                 lulc_t0, lulc_t1,
                 coastal_susceptibility=susceptibility,
                 access_exposure=ACCESS_EXPOSURE,
+                observed_mask=observed,
             )
             entries.append(uc3.score_port(asset, metrics, registry.economics))
         return uc3.score(entries)
@@ -196,7 +228,8 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
         return build_scenes.build_scene_set(
             registry, uc1.score(registry, eo_signals, scenario_ids),
             uc2_result, uc3_result_for(scenario_ids), tiles_by_site,
-            legend_by_site=legend_by_site, dates_by_site=dates_by_site)
+            legend_by_site=legend_by_site, dates_by_site=dates_by_site,
+            coverage_by_site=coverage_by_site)
 
     # Every scenario ships in the payload so the wall can switch between them
     # instantly. Use cases 1 and 3 both read the hazard layer and are rescored

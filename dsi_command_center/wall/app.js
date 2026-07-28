@@ -311,8 +311,15 @@
     // throw here should cost the scene body, not the header, ticker, and
     // filmstrip that a presenter or wall viewer relies on to stay oriented.
     try {
+      // uc2 (land-use) and uc3 (port) scenes both ship every site/port as a
+      // satellite/classification pair panel (see build_scenes.py's
+      // _uc2_pairs/_uc3_pairs) -- landUseChange renders whichever scene hands
+      // it a non-empty `pairs` array, generic beyond its uc2-derived name
+      // (see its own docstring). uc1 (corridor) has no per-asset
+      // classification pairing, so it stays on the plain tile wall.
       var rendered = scene.id === 'overview' ? renderers.overview(scene, data)
-        : scene.id === 'uc2_landuse_change' ? renderers.landUseChange(scene, data)
+        : (scene.id === 'uc2_landuse_change' || scene.id === 'uc3_port_bottleneck')
+          ? renderers.landUseChange(scene, data)
         : renderers.useCase(scene, data);
       body.appendChild(rendered);
 
@@ -405,7 +412,8 @@
     bottleneck_score: 'Bottleneck score',
     yard_change_pct: 'Yard change (%)',
     coastal_flood_pct: 'Coastal flood (%)',
-    access_exposure: 'Access exposure'
+    access_exposure: 'Access exposure',
+    observed_coverage_pct: 'Observed coverage (%)'
   };
 
   function metricLabel(key) { return METRIC_LABELS[key] || key; }
