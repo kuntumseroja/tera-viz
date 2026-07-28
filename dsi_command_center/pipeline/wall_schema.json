@@ -2,9 +2,9 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "DSI Command Center wall payload",
   "type": "object",
-  "required": ["built_at", "registry_hash", "active_scenario", "available_scenarios",
-               "headline", "assumptions", "assumptions_text", "stale_after_hours",
-               "disclaimer", "scenes", "variants"],
+  "required": ["built_at", "registry_hash", "imagery_source", "active_scenario",
+               "available_scenarios", "headline", "assumptions", "assumptions_text",
+               "stale_after_hours", "disclaimer", "scenes", "variants"],
   "additionalProperties": false,
   "definitions": {
     "usd_range": {
@@ -184,6 +184,7 @@
   "properties": {
     "built_at": {"type": "string", "minLength": 1},
     "registry_hash": {"type": "string", "minLength": 1},
+    "imagery_source": {"enum": ["real", "synthetic"]},
     "active_scenario": {"type": ["string", "null"]},
     "available_scenarios": {
       "type": "array",

@@ -59,12 +59,17 @@
     return parsed.toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
   }
 
+  function imagerySourceLabel(source) {
+    return source === 'real' ? 'real imagery' : 'synthetic imagery';
+  }
+
   function renderHeader() {
     var scene = activeSceneSet()[state.sceneIndex];
     $('scene-title').textContent = scene.title;
     $('scene-subtitle').textContent = scene.subtitle;
     $('built-at').textContent = 'Built ' + formatBuiltAt(state.data.built_at) +
-      ' - registry ' + state.data.registry_hash;
+      ' - registry ' + state.data.registry_hash +
+      ' - ' + imagerySourceLabel(state.data.imagery_source);
 
     var stale = hoursSince(state.data.built_at) > state.data.stale_after_hours;
     $('stale-chip').hidden = !stale;

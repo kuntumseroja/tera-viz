@@ -9,6 +9,8 @@ from dsi_command_center.pipeline import build, build_scenes, synthetic
 PACKAGE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY_DIR = os.path.join(PACKAGE_ROOT, "registry")
 COMMITTED_WALL_JSON = os.path.join(PACKAGE_ROOT, "wall", "data", "wall.json")
+SYNTHETIC_GOLDEN_JSON = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "fixtures", "synthetic_wall.json")
 BUILT_AT = "2026-07-27T06:00:00+07:00"
 
 
@@ -120,25 +122,76 @@ def test_variant_scenes_reference_the_same_tiles_as_the_baseline(tmp_path):
         assert variant_imgs == baseline_imgs
 
 
-def test_rebuild_matches_the_committed_wall_json(tmp_path):
+def test_rebuild_matches_the_committed_synthetic_golden(tmp_path):
     """test_the_build_is_reproducible only proves two fresh builds agree with
-    each other -- it never checks either one against wall/data/wall.json, the
-    file the deployed wall actually serves. Change a weight, a component, or
-    the synthetic seed and that test stays green while the shipped artifact
-    silently stops matching the code that produced it. This test closes that
-    gap by rebuilding with the committed build's own --built-at and diffing
-    the result against the committed file."""
+    each other -- it never checks either one against a golden file the
+    committed code is supposed to still produce. Change a weight, a
+    component, or the synthetic seed and that test stays green while the
+    golden artifact silently stops matching the code that produced it. This
+    test closes that gap by rebuilding in synthetic mode with the golden's own
+    --built-at and diffing the result against tests/fixtures/synthetic_wall.json.
+
+    This is deliberately compared against a synthetic fixture, not the shipped
+    wall/data/wall.json: that artifact is now built from real Sentinel-2
+    imagery (see pipeline/build.py's --no-fetch mode), and a synthetic rebuild
+    can never equal a real-imagery build. See
+    test_shipped_wall_json_exists_and_validates and its neighbours below for
+    the invariants that still hold against the shipped artifact."""
     rebuilt = _run(tmp_path)
+    with open(SYNTHETIC_GOLDEN_JSON) as fh:
+        golden = json.load(fh)
+
+    assert rebuilt == golden, (
+        "the rebuilt synthetic payload no longer matches the committed "
+        f"{SYNTHETIC_GOLDEN_JSON}. If this change to the scorer, registry, "
+        "or synthetic data is intentional, regenerate and commit the fixture:\n"
+        "  venv/bin/python -c \"import json; from dsi_command_center.pipeline "
+        "import build; payload = build.run(registry_dir='dsi_command_center/"
+        "registry', data_dir='/tmp/dsi-golden-data', out_dir='/tmp/dsi-golden-"
+        f"out', built_at='{BUILT_AT}', synthetic=True); json.dump(payload, "
+        "open('dsi_command_center/tests/fixtures/synthetic_wall.json', 'w'), "
+        "indent=1, sort_keys=True)\""
+    )
+
+
+def test_shipped_wall_json_exists_and_validates():
+    """The shipped artifact is what actually deploys -- it must exist and
+    satisfy the schema regardless of whether it was built from real or
+    synthetic imagery."""
+    assert os.path.exists(COMMITTED_WALL_JSON)
+    with open(COMMITTED_WALL_JSON) as fh:
+        committed = json.load(fh)
+    build_scenes.validate(committed)
+
+
+def test_shipped_wall_json_imagery_source_is_real():
+    """The wall is a client-facing showcase built from real Sentinel-2
+    imagery; the shipped artifact must say so, and must in general only ever
+    claim one of the two permitted provenance values."""
+    with open(COMMITTED_WALL_JSON) as fh:
+        committed = json.load(fh)
+    assert committed["imagery_source"] in ("real", "synthetic")
+    assert committed["imagery_source"] == "real"
+
+
+def test_shipped_wall_json_tile_paths_resolve_to_real_files():
+    """Every img path the shipped payload references must resolve to a file
+    that actually exists next to wall.json, or the wall renders a broken
+    image in front of a client."""
+    wall_data_dir = os.path.dirname(COMMITTED_WALL_JSON)
     with open(COMMITTED_WALL_JSON) as fh:
         committed = json.load(fh)
 
-    assert rebuilt == committed, (
-        "the rebuilt payload no longer matches the committed "
-        f"{COMMITTED_WALL_JSON}. If this change to the scorer, registry, or "
-        "synthetic data is intentional, regenerate and commit the artifact:\n"
-        "  venv/bin/python -m dsi_command_center.pipeline.build --synthetic "
-        f'--built-at "{BUILT_AT}"'
-    )
+    def check_scenes(scenes):
+        for scene in scenes:
+            for tile in scene["tiles"]:
+                if tile["img"] is not None:
+                    assert os.path.exists(os.path.join(wall_data_dir, tile["img"])), \
+                        tile["img"]
+
+    check_scenes(committed["scenes"])
+    for variant in committed["variants"]:
+        check_scenes(variant["scenes"])
 
 
 def test_cli_runs_end_to_end_in_synthetic_mode(tmp_path):

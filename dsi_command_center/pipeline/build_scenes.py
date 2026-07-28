@@ -533,17 +533,27 @@ def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site,
     }
 
 
-def build(registry, baseline, built_at, variants=()):
+def build(registry, baseline, built_at, variants=(), imagery_source="synthetic"):
     """Assemble the complete wall payload from a baseline scene set and variants.
 
     `baseline` and each entry's scene set come from `build_scene_set`. Shipping
     every scenario in one payload is what lets the wall switch between them
     instantly -- it does no computing, so anything it can show must already be
     in the file.
+
+    `imagery_source` records how the tiles in this payload were produced --
+    "real" for fetched Sentinel imagery classified by TerraMind, "synthetic"
+    for the deterministic rasters in pipeline.synthetic -- so a viewer (and a
+    test) can tell which one they are looking at without guessing from the
+    build command that made it.
     """
+    if imagery_source not in ("real", "synthetic"):
+        raise ValueError(
+            f"imagery_source must be 'real' or 'synthetic', got {imagery_source!r}")
     return {
         "built_at": built_at,
         "registry_hash": registry.hash,
+        "imagery_source": imagery_source,
         "active_scenario": None,
         "available_scenarios": [
             {"id": s.id, "name": s.name, "window": s.window}
