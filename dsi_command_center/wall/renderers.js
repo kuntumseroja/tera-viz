@@ -100,11 +100,25 @@
     }
 
     var caption = el('figcaption', 'tile__caption');
-    caption.appendChild(el('span', 'tile__label', tile.label));
-    caption.appendChild(statusDot(tile.status, tile.status_text));
+
+    var captionHead = el('div', 'tile__caption-head');
+    captionHead.appendChild(el('span', 'tile__label', tile.label));
+    captionHead.appendChild(statusDot(tile.status, tile.status_text));
     if (tile.headline_metric) {
-      caption.appendChild(el('span', 'tile__metric', tile.headline_metric));
+      captionHead.appendChild(el('span', 'tile__metric', tile.headline_metric));
     }
+    caption.appendChild(captionHead);
+
+    // The analysis line is schema-required (pipeline/wall_schema.json), so
+    // every tile carries one -- what TerraMind's classification actually
+    // shows and means, composed once in build_scenes._tile_analysis. It is
+    // interpretive prose, not a short identifying label like tile__label, so
+    // it renders at the body-text floor rather than the 16px tile-label size
+    // (see .tile__analysis in styles.css).
+    if (tile.analysis) {
+      caption.appendChild(el('p', 'tile__analysis', tile.analysis));
+    }
+
     figure.appendChild(caption);
 
     function open() { window.wallApp.openLightbox(tile); }

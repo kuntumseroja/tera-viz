@@ -55,6 +55,67 @@ def validate(payload):
     jsonschema.validate(instance=payload, schema=_load_schema())
 
 
+def _tile_analysis(kind, metrics):
+    """The one sentence under a tile saying what the imagery shows and means.
+
+    Composed purely from `kind` and the real `metrics` already on the tile --
+    never canned filler, never a number that isn't in `metrics`. This is the
+    single place the wording lives, so the four `kind` meanings and the
+    project's honesty rules only have to be gotten right once:
+
+    - TerraMind's land-cover scheme has no mining/smelter/stockpile class
+      (see core.lulc): bare ground, built area, and scrub are a
+      disturbed-footprint PROXY, so this never says "detected a mine",
+      only "disturbed ground".
+    - Port yard-change and access figures are AREA proxies, not vessel or
+      truck counts -- kept consistent with `YARD_CHANGE_NOTE` /
+      `QUEUE_NOTE` in usecases/uc3_port_bottleneck.py.
+    - A figure already shown in `headline_metric` (e.g. changed_ha) is never
+      repeated here; this adds interpretation, not repetition.
+    - Where `metrics` doesn't carry the number a kind would ideally cite
+      (e.g. no dominant-land-cover breakdown exists for `optical_before`),
+      this says less rather than inventing one.
+    """
+    if kind == "optical_before":
+        return ("Baseline Sentinel-2 acquisition, the pre-change reference "
+                 "this site's growth and disturbance figures are measured against.")
+
+    if kind == "sar":
+        return ("Sentinel-1 radar backscatter, not a photograph -- it sees "
+                 "through cloud cover that blocks the optical tiles.")
+
+    if kind == "change":
+        growth_pct = metrics.get("growth_pct")
+        if growth_pct is not None:
+            return (f"Highlighted pixels are disturbed ground (bare, built, "
+                     f"or scrub) reclassified since baseline, {growth_pct}% "
+                     f"of the site's footprint -- not a mine or stockpile detection.")
+        return ("Highlighted pixels are disturbed ground reclassified since "
+                 "baseline -- not a mine or stockpile detection.")
+
+    if kind == "optical_after":
+        growth_pct = metrics.get("growth_pct")
+        if growth_pct is not None:
+            if growth_pct > 0:
+                return (f"Current acquisition shows {growth_pct}% "
+                         f"disturbed-footprint growth versus baseline.")
+            return "Current acquisition shows no measurable disturbed-footprint growth versus baseline."
+
+        yard_change_pct = metrics.get("yard_change_pct")
+        if yard_change_pct is not None:
+            return (f"Current acquisition shows a {yard_change_pct}% "
+                     f"yard-footprint area change versus baseline, an area "
+                     f"proxy rather than a vessel or truck count.")
+
+        commodity = metrics.get("commodity")
+        if commodity:
+            return f"Current Sentinel-2 acquisition monitored for {commodity} corridor exposure at this asset."
+
+        return "Current Sentinel-2 acquisition for this site."
+
+    return "Imagery for this tile."
+
+
 def _tile(site_id, label, status, status_label, tiles_by_site, kind,
           headline_metric, metrics):
     """One imagery tile. A missing image is null, never a missing key."""
@@ -67,6 +128,7 @@ def _tile(site_id, label, status, status_label, tiles_by_site, kind,
         "img": tiles_by_site.get(site_id, {}).get(kind),
         "headline_metric": headline_metric,
         "metrics": metrics,
+        "analysis": _tile_analysis(kind, metrics),
     }
 
 

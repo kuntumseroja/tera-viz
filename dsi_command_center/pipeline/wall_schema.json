@@ -36,7 +36,7 @@
     "tile": {
       "type": "object",
       "required": ["site_id", "label", "status", "status_text", "img", "kind",
-                   "headline_metric", "metrics"],
+                   "headline_metric", "metrics", "analysis"],
       "additionalProperties": false,
       "properties": {
         "site_id": {"type": "string", "minLength": 1},
@@ -46,7 +46,8 @@
         "img": {"type": ["string", "null"]},
         "kind": {"type": "string", "minLength": 1},
         "headline_metric": {"type": "string"},
-        "metrics": {"type": "object"}
+        "metrics": {"type": "object"},
+        "analysis": {"type": "string", "minLength": 1}
       }
     },
     "watchlist_row": {

@@ -318,3 +318,68 @@ def test_overview_and_variant_scenes_all_carry_their_own_locator():
         assert "locator" in scene
     for scene in payload["variants"][0]["scenes"]:
         assert "locator" in scene
+
+
+def test_every_tile_carries_a_non_empty_analysis():
+    """The wall does no computing, so the analysis line -- like every other
+    string on a tile -- must already be baked into the payload."""
+    for scene in _build()["scenes"]:
+        for tile in scene["tiles"]:
+            assert isinstance(tile["analysis"], str)
+            assert tile["analysis"].strip()
+
+
+def test_uc2_analysis_differs_across_the_four_kinds_for_the_same_site():
+    """One site's four tiles (before/after/SAR/change) show different
+    imagery for different reasons, so their captions must not be identical."""
+    uc2_scene = _build()["scenes"][2]
+    by_kind = {t["kind"]: t["analysis"] for t in uc2_scene["tiles"]
+               if t["site_id"] == "mine_a"}
+    assert set(by_kind) == {"optical_before", "optical_after", "sar", "change"}
+    assert len(set(by_kind.values())) == 4
+
+
+def test_analysis_never_claims_a_mine_or_stockpile_was_detected():
+    """core.lulc: TerraMind's scheme has no mining/smelter/stockpile class --
+    bare ground/built area/scrub are a disturbed-footprint proxy, so no
+    caption may claim the model detected a mine, smelter, or stockpile."""
+    for scene in _build()["scenes"]:
+        for tile in scene["tiles"]:
+            lowered = tile["analysis"].lower()
+            assert "detected a mine" not in lowered
+            assert "detected a smelter" not in lowered
+            assert "detected a stockpile" not in lowered
+
+
+def test_uc3_optical_after_analysis_stays_consistent_with_the_yard_change_note():
+    """yard_change_pct is an area proxy, not a vessel or truck count
+    (usecases/uc3_port_bottleneck.py's YARD_CHANGE_NOTE) -- the caption must
+    say so rather than implying a count."""
+    uc3_scene = _build()["scenes"][3]
+    tile = next(t for t in uc3_scene["tiles"] if t["site_id"] == "port_a")
+    assert "5.0%" in tile["analysis"]
+    assert "vessel" in tile["analysis"] or "truck" in tile["analysis"]
+
+
+def test_uc1_optical_after_analysis_uses_the_asset_commodity_not_a_fabricated_growth_figure():
+    """Use case 1's asset tiles carry no growth_pct/yard_change_pct metric --
+    only commodity/asset_type -- so the caption must draw on those instead
+    of inventing a change figure that was never measured for this asset."""
+    uc1_scene = _build()["scenes"][1]
+    tile = next(t for t in uc1_scene["tiles"] if t["site_id"] == "mine_a")
+    assert "coal" in tile["analysis"]
+    assert "%" not in tile["analysis"]
+
+
+def test_validate_rejects_a_tile_missing_analysis():
+    payload = _build()
+    del payload["scenes"][1]["tiles"][0]["analysis"]
+    with pytest.raises(jsonschema.ValidationError):
+        build_scenes.validate(payload)
+
+
+def test_validate_rejects_a_tile_with_an_empty_analysis_string():
+    payload = _build()
+    payload["scenes"][1]["tiles"][0]["analysis"] = ""
+    with pytest.raises(jsonschema.ValidationError):
+        build_scenes.validate(payload)

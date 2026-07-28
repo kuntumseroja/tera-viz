@@ -241,6 +241,10 @@
     $('lightbox-img').alt = tile.label;
     $('lightbox-caption').textContent =
       tile.label + ' - ' + tile.status_text + ' - ' + (tile.headline_metric || '');
+    // tile.analysis is schema-required (pipeline/wall_schema.json) -- the
+    // same one-sentence interpretation the wall tile shows beneath its
+    // imagery, repeated here since the lightbox is the detail view.
+    $('lightbox-analysis').textContent = tile.analysis || '';
     renderLightboxMetrics(tile);
     // The lightbox is a full-screen overlay that covers the page-level
     // #disclaimer -- every monetary figure on the wall carries the

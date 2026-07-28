@@ -283,15 +283,30 @@ body.is-cursor-hidden { cursor: none; }
    "Pelalawan Estate and Mill - changed areas"). Truncating the label with
    ellipsis instead means the caption's height never depends on label length
    or tile width at all. The full label is still on the figure's aria-label
-   for anyone who needs the untruncated text. */
+   for anyone who needs the untruncated text.
+
+   The caption is now two stacked rows -- the original label/status/metric
+   row (.tile__caption-head) plus the analysis line below it
+   (.tile__analysis) -- but each row is independently pinned to a single
+   line for the same reason: two fixed-height lines still have a hard
+   ceiling on the caption band's total height, so it can never grow enough
+   to clip itself against the tile's own overflow:hidden or eat past the
+   tile into the wall's fixed grid track. */
 .tile__caption {
   position: absolute;
   left: 0; right: 0; bottom: 0;
   display: flex;
-  align-items: center;
-  gap: var(--space-2);
+  flex-direction: column;
+  gap: 0.2rem;
   padding: 0.5rem 0.8rem;
   background: rgba(22, 22, 22, 0.88);
+}
+
+.tile__caption-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
   font-size: var(--fs-tile);
 }
 
@@ -312,6 +327,42 @@ body.is-cursor-hidden { cursor: none; }
   white-space: nowrap;
   flex: none;
 }
+
+/* The analysis line is interpretive prose (what the imagery shows and
+   means), not a short identifying label like .tile__label or
+   .tile__metric -- so unlike them it does NOT get the 16px tile-label
+   exception (tokens.css: --fs-tile is documented "tile labels only"). It
+   sits at the 20px body-text floor instead, and is truncated to one line
+   with ellipsis for the same reason the label is: a fixed line height keeps
+   the caption band's total height bounded regardless of tile width or
+   sentence length, so it never clips against the tile's overflow:hidden or
+   grows the caption enough to crowd out the image. */
+.tile__analysis {
+  /* .tile__caption is a column flex container, and a flex item's default
+     min-width is auto (its content size), NOT 0 -- for a white-space:nowrap
+     line that means the browser refuses to shrink it below the sentence's
+     full rendered width no matter what overflow/text-overflow say, so the
+     line pokes out past the tile on both sides instead of eliding. Same fix
+     as .tile__label's min-width: 0 below, just on the other axis. */
+  min-width: 0;
+  margin: 0;
+  color: var(--text-02);
+  font-size: var(--fs-body);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The overview's panels are the narrowest tiles anywhere on the wall (see
+   the .panel__tiles .tile__metric comment above, which drops the metric
+   there for the same reason) and the shortest -- .panel's tile row is a
+   minmax(0, 1fr) track sharing space with the bullets and footer below it,
+   not the tall dedicated tile-wall grid the three use-case scenes give
+   their tiles. The three use-case scenes (uc1/uc2/uc3), where every tile
+   analysis must render, keep the line; the overview infographic drops it
+   here rather than risk it clipping in that tighter track. */
+.panel__tiles .tile__analysis { display: none; }
 
 /* Status is colour PLUS text, always -- and inside the tile caption it must
    never be the thing that shrinks: flex: none keeps it at its own content
@@ -607,6 +658,12 @@ body.is-wall-mode .filmstrip__item { cursor: default; }
 .lightbox__figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); align-items: center; }
 .lightbox__figure img { max-width: 70vw; max-height: 72vh; border: 1px solid var(--ui-03); }
 .lightbox__figure figcaption { font-size: var(--fs-panel); color: var(--text-01); }
+
+/* Same one-sentence analysis the wall tile shows under its imagery
+   (tile.analysis, schema-required), repeated here since the lightbox is
+   this tile's detail view. The lightbox has no tile-wall space constraint,
+   so it is free to wrap across lines rather than truncate. */
+.lightbox__analysis { margin: 0; max-width: 60vw; text-align: center; font-size: var(--fs-body); color: var(--text-02); }
 
 /* tile.metrics is schema-required on every tile -- the full metric set, not
    just the headline figure, so it must be reachable somewhere. The lightbox
