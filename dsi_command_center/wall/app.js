@@ -465,6 +465,10 @@
     $('lightbox-img').alt = tile.label;
     $('lightbox-caption').textContent =
       tile.label + ' - ' + tile.status_text + ' - ' + (tile.headline_metric || '');
+    // tile.date is schema-required (pipeline/wall_schema.json) -- the
+    // acquisition date of the specific scene this tile shows (null renders
+    // as "Date unknown" rather than a guess; see renderers.js's formatDate).
+    $('lightbox-date').textContent = 'Captured ' + window.wallRenderers.formatDate(tile.date);
     // tile.analysis is schema-required (pipeline/wall_schema.json) -- the
     // same one-sentence interpretation the wall tile shows beneath its
     // imagery, repeated here since the lightbox is the detail view.

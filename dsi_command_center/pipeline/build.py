@@ -59,6 +59,33 @@ def _load_real_arrays(asset, paths, analyzer):
             "lulc_t0": lulc_t0, "lulc_t1": lulc_t1}
 
 
+def _read_acquisition_date(path):
+    """The real capture date geo_core's downloaders write into a tile's own
+    GeoTIFF tags (see s2_ingest.download_tile / sar_ingest.download_s1_tile),
+    read back at build time.
+
+    Returns None -- not a guess, not a fabricated date -- when the file is
+    missing, or when it has no such tag at all: every tile fetched before
+    this tag existed (this wall shipped 32 of them under the earlier
+    pipeline) falls into the latter case. The wall shows that honestly as
+    "date unknown" rather than silently leaving the date off or inventing
+    one; re-downloading those 32 tiles just to backfill a tag is not worth
+    the hours it would cost.
+    """
+    if path is None or not os.path.exists(path):
+        return None
+    import rasterio
+
+    with rasterio.open(path) as src:
+        return src.tags().get("acquisition_date")
+
+
+def _acquisition_dates(paths):
+    """One asset's t0/t1/sar acquisition dates, keyed the same way `paths`
+    (fetch_imagery.tile_paths) already is."""
+    return {key: _read_acquisition_date(path) for key, path in paths.items()}
+
+
 # Registry AOIs are 2.4 km squares matched to the tile footprint, so no change
 # can fall outside one. Passing None rather than an all-True mask keeps that
 # honest: site_change_metrics reports excursion_pct as None (absent), and
@@ -102,12 +129,17 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
     # classes a scene actually contains, each with how much of the scene it
     # covers (dsi_command_center/core/lulc.class_shares).
     legend_by_site = {}
+    # Each asset's t0/t1/sar acquisition dates (see _acquisition_dates),
+    # stays empty in synthetic mode -- there is no real capture date for a
+    # deterministic synthetic raster to report.
+    dates_by_site = {}
 
     for asset in registry.assets.values():
         if synthetic:
             arrays = synthetic_site_arrays(asset.id)
         else:
             arrays = _load_real_arrays(asset, fetched[asset.id], analyzer)
+            dates_by_site[asset.id] = _acquisition_dates(fetched[asset.id])
 
         lulc_t0, lulc_t1 = arrays.get("lulc_t0"), arrays.get("lulc_t1")
         change_mask = None
@@ -164,7 +196,7 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
         return build_scenes.build_scene_set(
             registry, uc1.score(registry, eo_signals, scenario_ids),
             uc2_result, uc3_result_for(scenario_ids), tiles_by_site,
-            legend_by_site=legend_by_site)
+            legend_by_site=legend_by_site, dates_by_site=dates_by_site)
 
     # Every scenario ships in the payload so the wall can switch between them
     # instantly. Use cases 1 and 3 both read the hazard layer and are rescored

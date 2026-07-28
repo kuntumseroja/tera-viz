@@ -137,9 +137,35 @@ def _tile_analysis(kind, metrics):
     return "Imagery for this tile."
 
 
+def _date_for_kind(kind, dates):
+    """Which of a site's t0/t1/sar acquisition dates (see
+    pipeline.build._acquisition_dates) belongs to a given tile `kind`.
+
+    "classification" and "change" both depict the current (t1) scene --
+    classification colours lulc_t1, and change is the t1 image with a mask
+    overlaid on top of it -- so both take the t1 date, same as optical_after.
+    """
+    dates = dates or {}
+    if kind == "optical_before":
+        return dates.get("t0")
+    if kind == "sar":
+        return dates.get("sar")
+    if kind in ("optical_after", "classification", "change"):
+        return dates.get("t1")
+    return None
+
+
 def _tile(site_id, label, status, status_label, tiles_by_site, kind,
-          headline_metric, metrics):
-    """One imagery tile. A missing image is null, never a missing key."""
+          headline_metric, metrics, date=None):
+    """One imagery tile. A missing image is null, never a missing key.
+
+    `date` is the underlying scene's real acquisition date (an ISO
+    "YYYY-MM-DD" string), or null when it is genuinely unknown -- either no
+    real imagery backs this tile (synthetic mode) or the tile was fetched
+    before geo_core started tagging scenes with their capture date. Null here
+    means "unknown", the same honest absence `img` already uses for missing
+    imagery -- never a guessed or fabricated date.
+    """
     return {
         "site_id": site_id,
         "label": label,
@@ -150,6 +176,7 @@ def _tile(site_id, label, status, status_label, tiles_by_site, kind,
         "headline_metric": headline_metric,
         "metrics": metrics,
         "analysis": _tile_analysis(kind, metrics),
+        "date": date,
     }
 
 
@@ -201,7 +228,7 @@ def _site_locator_points(entries, registry):
     ]
 
 
-def _uc1_all_tiles(uc1_result, registry, tiles_by_site):
+def _uc1_all_tiles(uc1_result, registry, tiles_by_site, dates_by_site=None):
     """Every monitored asset, worst corridor exposure first, uncapped.
 
     Corridors carry the score; assets inherit it. A corridor entry whose id
@@ -221,6 +248,7 @@ def _uc1_all_tiles(uc1_result, registry, tiles_by_site):
             if existing is None or entry["score"] > existing["score"]:
                 corridor_status[asset_id] = entry
 
+    dates_by_site = dates_by_site or {}
     tiles = []
     for asset in registry.assets.values():
         entry = corridor_status.get(asset.id)
@@ -231,6 +259,7 @@ def _uc1_all_tiles(uc1_result, registry, tiles_by_site):
             asset.id, asset.name, status, label, tiles_by_site,
             "optical_after", headline,
             {"commodity": asset.commodity, "asset_type": asset.asset_type},
+            date=_date_for_kind("optical_after", dates_by_site.get(asset.id)),
         ))
 
     order = {"high": 0, "medium": 1, "clear": 2}
@@ -321,22 +350,25 @@ def _legend_entries(shares):
     ]
 
 
-def _uc2_tiles(uc2_result, tiles_by_site):
+def _uc2_tiles(uc2_result, tiles_by_site, dates_by_site=None):
     """Five kinds per site -- optical after, its classification, optical
     before, SAR, and the change overlay (see UC2_KIND_LABELS)."""
+    dates_by_site = dates_by_site or {}
     tiles = []
     for site in uc2_result["sites"]:
         metrics = _uc2_site_metrics(site)
+        site_dates = dates_by_site.get(site["site_id"])
         for kind, label_suffix in UC2_KIND_LABELS:
             tiles.append(_tile(
                 site["site_id"], f"{site['name']} - {label_suffix}",
                 site["status"], site["status_text"], tiles_by_site, kind,
                 f"{site['changed_ha']} ha changed", metrics,
+                date=_date_for_kind(kind, site_dates),
             ))
     return tiles
 
 
-def _uc2_pairs(uc2_result, tiles_by_site, legend_by_site):
+def _uc2_pairs(uc2_result, tiles_by_site, legend_by_site, dates_by_site=None):
     """Every uc2 site, worst-first, as a satellite/classification pair panel.
 
     This -- not the full `_uc2_tiles` list -- is what the uc2 scene puts on
@@ -361,15 +393,18 @@ def _uc2_pairs(uc2_result, tiles_by_site, legend_by_site):
     horizontal-overflow pattern use case 1's tile wall already relies on
     (see app.js's startHorizontalPan, shared across both).
     """
+    dates_by_site = dates_by_site or {}
     pairs = []
     for site in uc2_result["sites"]:
         site_id = site["site_id"]
         metrics = _uc2_site_metrics(site)
+        site_dates = dates_by_site.get(site_id)
 
         def make(kind, label_suffix):
             return _tile(site_id, f"{site['name']} - {label_suffix}",
                          site["status"], site["status_text"], tiles_by_site,
-                         kind, f"{site['changed_ha']} ha changed", metrics)
+                         kind, f"{site['changed_ha']} ha changed", metrics,
+                         date=_date_for_kind(kind, site_dates))
 
         satellite_tile = make("optical_after", "optical after")
         classification_tile = make("classification", "land-cover classification")
@@ -397,13 +432,22 @@ def _uc2_pairs(uc2_result, tiles_by_site, legend_by_site):
             "caption": satellite_tile["analysis"],
             "satellite_tile": satellite_tile,
             "classification_tile": classification_tile,
+            # The baseline and current dates for this site, surfaced on the
+            # pair panel itself (not just behind a lightbox click) since the
+            # whole point of this panel is a before/after comparison -- a
+            # viewer must be able to tell how far apart "before" and "after"
+            # actually are. Null (never a guess) when genuinely unknown; see
+            # _tile's docstring for why that can happen.
+            "t0_date": _date_for_kind("optical_before", site_dates),
+            "t1_date": _date_for_kind("optical_after", site_dates),
             "legend": legend_entries,
             "more_tiles": more_tiles,
         })
     return pairs
 
 
-def _uc3_tiles(uc3_result, tiles_by_site):
+def _uc3_tiles(uc3_result, tiles_by_site, dates_by_site=None):
+    dates_by_site = dates_by_site or {}
     return [
         _tile(port["site_id"], port["name"], port["status"], port["status_text"],
               tiles_by_site, "optical_after",
@@ -413,7 +457,8 @@ def _uc3_tiles(uc3_result, tiles_by_site):
                "yard_change_note": port["yard_change_note"],
                "coastal_flood_pct": port["coastal_flood_pct"],
                "access_exposure": port["access_exposure"],
-               "queue_note": port["queue_note"]})
+               "queue_note": port["queue_note"]},
+              date=_date_for_kind("optical_after", dates_by_site.get(port["site_id"])))
         for port in uc3_result["ports"]
     ]
 
@@ -451,7 +496,7 @@ def _overview_scene(uc1_result, uc2_result, uc3_result, uc1_tiles, uc2_tiles,
 
 
 def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site,
-                     legend_by_site=None):
+                     legend_by_site=None, dates_by_site=None):
     """The four scenes and their combined headline for one scenario state.
 
     Called once for the baseline and once per scenario variant. Use cases 1
@@ -474,13 +519,20 @@ def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site,
     defaulted to `{}` so callers that never populate a uc2 pair's legend
     (e.g. existing tests) do not have to thread a new required argument
     through every call site.
+
+    `dates_by_site` maps a site id to its t0/t1/sar acquisition dates (see
+    pipeline.build._acquisition_dates) -- optional and defaulted to `{}` for
+    the same reason: synthetic builds and existing tests have no real capture
+    dates to report, and every tile's `date` field already tolerates that
+    (see `_tile`), rendering as "unknown" rather than requiring one.
     """
     legend_by_site = legend_by_site or {}
-    uc1_all_tiles = _uc1_all_tiles(uc1_result, registry, tiles_by_site)
+    dates_by_site = dates_by_site or {}
+    uc1_all_tiles = _uc1_all_tiles(uc1_result, registry, tiles_by_site, dates_by_site)
     uc1_tiles = uc1_all_tiles[:8]
-    uc2_tiles = _uc2_tiles(uc2_result, tiles_by_site)
-    uc2_pairs = _uc2_pairs(uc2_result, tiles_by_site, legend_by_site)
-    uc3_tiles = _uc3_tiles(uc3_result, tiles_by_site)
+    uc2_tiles = _uc2_tiles(uc2_result, tiles_by_site, dates_by_site)
+    uc2_pairs = _uc2_pairs(uc2_result, tiles_by_site, legend_by_site, dates_by_site)
+    uc3_tiles = _uc3_tiles(uc3_result, tiles_by_site, dates_by_site)
 
     uc1_locator = _locator(_asset_locator_points(uc1_all_tiles, registry))
     uc2_locator = _locator(_site_locator_points(uc2_result["sites"], registry))

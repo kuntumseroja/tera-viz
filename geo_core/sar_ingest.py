@@ -40,6 +40,13 @@ def search_sentinel1(client, lat, lon, date_range):
     return best
 
 
+def _acquisition_date(item):
+    """The scene's real capture date, as a short ISO date string ("2023-08-15"),
+    or None when the STAC item carries no datetime at all."""
+    dt = getattr(item, "datetime", None)
+    return dt.date().isoformat() if dt is not None else None
+
+
 def download_s1_tile(item, lat, lon, output_path):
     """
     Download a 224x224 2-band (VV/VH) GeoTIFF centered on (lat, lon).
@@ -98,6 +105,11 @@ def download_s1_tile(item, lat, lon, output_path):
         dst.write(all_bands)
         for idx, name in enumerate(BAND_NAMES, start=1):
             dst.set_band_description(idx, name)
+        # Same tag geo_core.s2_ingest.download_tile writes, so a caller reading
+        # either kind of tile back looks in exactly one place for its date.
+        acquisition_date = _acquisition_date(item)
+        if acquisition_date:
+            dst.update_tags(acquisition_date=acquisition_date)
     print(f"    SAVED: {output_path}")
     return output_path
 

@@ -34,6 +34,38 @@
     return tile.img ? 'data/' + tile.img : null;
   }
 
+  var MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  // pipeline/build_scenes.py ships every tile/pair date as either an ISO
+  // "YYYY-MM-DD" string (from geo_core's GeoTIFF tag -- see s2_ingest.py /
+  // sar_ingest.py) or null. null covers two honest cases this wall does not
+  // try to tell apart in the UI: synthetic imagery (no real capture date
+  // exists) and real imagery fetched before that tag existed (32 tiles on
+  // this build). Either way, "Date unknown" beats guessing or silently
+  // showing nothing where a date belongs. Short by design ("15 Aug 2023",
+  // no time-of-day) -- this wall is read at 3-8 metres, not a log viewer.
+  function formatDate(iso) {
+    if (!iso) { return 'Date unknown'; }
+    var parts = iso.split('-');
+    var month = MONTH_ABBR[parseInt(parts[1], 10) - 1];
+    if (parts.length !== 3 || !month) { return iso; }
+    return parseInt(parts[2], 10) + ' ' + month + ' ' + parts[0];
+  }
+
+  // The metric slot in a tile's caption carries both the headline figure and
+  // (whenever the tile actually has imagery to date) that imagery's capture
+  // date -- one flex item, not two, so this rides the existing caption-head
+  // layout instead of adding a row that risks growing the tile caption's
+  // documented fixed-height budget (see the .tile__caption comment in
+  // styles.css).
+  function metricAndDateText(tile) {
+    var parts = [];
+    if (tile.headline_metric) { parts.push(tile.headline_metric); }
+    if (tile.img) { parts.push(formatDate(tile.date)); }
+    return parts.join('  ·  ');
+  }
+
   /* A deliberately abstract locator: a graticule and status-coloured points
      over fixed national bounds. Not a basemap -- D+ demoted the map, and an
      honest abstract locator beats a fake coastline. */
@@ -114,8 +146,9 @@
     var captionHead = el('div', 'tile__caption-head');
     captionHead.appendChild(el('span', 'tile__label', tile.label));
     captionHead.appendChild(statusDot(tile.status, tile.status_text));
-    if (tile.headline_metric) {
-      captionHead.appendChild(el('span', 'tile__metric', tile.headline_metric));
+    var metricText = metricAndDateText(tile);
+    if (metricText) {
+      captionHead.appendChild(el('span', 'tile__metric', metricText));
     }
     caption.appendChild(captionHead);
 
@@ -187,7 +220,18 @@
     figure.setAttribute('role', 'button');
     figure.setAttribute('aria-label', kicker + ': ' + tile.label);
 
-    figure.appendChild(el('p', 'pair-image__kicker', kicker));
+    // The kicker already says what this image IS ("What the satellite
+    // saw") -- appending its capture date here (only when there is an
+    // actual image to date) puts the answer to "how old is this photo"
+    // right on the panel, not one click away in the lightbox. This sits
+    // inside the images row's own flexible track (.pair-image is a column
+    // inside the panel's minmax(7rem, 1fr) row), so a date that makes the
+    // kicker wrap to a second line only ever costs headroom that row can
+    // already spare -- unlike the fixed-height head/caption rows above and
+    // below it, which cannot (see the .pair__caption comment in
+    // styles.css for what happens when one of those loses its floor).
+    var kickerText = tile.img ? kicker + ' - ' + formatDate(tile.date) : kicker;
+    figure.appendChild(el('p', 'pair-image__kicker', kickerText));
 
     var frame = el('div', 'pair-image__frame');
     var src = tileImgSrc(tile);
@@ -231,8 +275,14 @@
     // it -- sr-only, not display:none, so it is still announced.
     wrap.appendChild(el('span', 'pair-more__label sr-only', 'Also available:'));
     tiles.forEach(function (tile) {
-      var button = el('button', 'pair-more__btn',
-        MORE_TILE_LABELS[tile.kind] || tile.kind);
+      // This row already handles overflow by scrolling horizontally rather
+      // than wrapping (see the comment on .pair-more in styles.css), so a
+      // date appended to the label -- most importantly the "Before" button,
+      // the only reachable place this pair panel identifies the *baseline*
+      // (t0) scene's own capture date -- only ever makes a button wider,
+      // never taller. Never clipped, unlike the fixed-height rows above it.
+      var label = (MORE_TILE_LABELS[tile.kind] || tile.kind) + ' (' + formatDate(tile.date) + ')';
+      var button = el('button', 'pair-more__btn', label);
       button.type = 'button';
       button.addEventListener('click', function () { window.wallApp.openLightbox(tile); });
       wrap.appendChild(button);
@@ -436,6 +486,6 @@
   window.wallRenderers = {
     overview: overview, useCase: useCase, landUseChange: landUseChange,
     locatorSvg: locatorSvg, tileEl: tileEl, tileImgSrc: tileImgSrc,
-    legendEl: legendEl
+    legendEl: legendEl, formatDate: formatDate
   };
 }());

@@ -274,6 +274,7 @@
      "tiles": [
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 18-35M",
        "img": "tiles/berau_coal_optical_after.png",
        "kind": "optical_after",
@@ -288,6 +289,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 23-45M",
        "img": "tiles/kideco_paser_optical_after.png",
        "kind": "optical_after",
@@ -319,6 +321,7 @@
      "tiles": [
       {
        "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_optical_after.png",
        "kind": "optical_after",
@@ -335,6 +338,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_classification.png",
        "kind": "classification",
@@ -368,6 +372,7 @@
      "tiles": [
       {
        "analysis": "The port's yard footprint changed by 100.0% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+       "date": null,
        "headline_metric": "2.5 d to clear",
        "img": "tiles/dumai_terminal_optical_after.png",
        "kind": "optical_after",
@@ -386,6 +391,7 @@
       },
       {
        "analysis": "The port's yard footprint changed by 29.6% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+       "date": null,
        "headline_metric": "0.5 d to clear",
        "img": "tiles/tarahan_terminal_optical_after.png",
        "kind": "optical_after",
@@ -415,6 +421,7 @@
    "tiles": [
     {
      "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+     "date": null,
      "headline_metric": "USD 18-35M",
      "img": "tiles/berau_coal_optical_after.png",
      "kind": "optical_after",
@@ -429,6 +436,7 @@
     },
     {
      "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+     "date": null,
      "headline_metric": "USD 23-45M",
      "img": "tiles/kideco_paser_optical_after.png",
      "kind": "optical_after",
@@ -443,6 +451,7 @@
     },
     {
      "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
+     "date": null,
      "headline_metric": "24.6 ha changed",
      "img": "tiles/kotawaringin_optical_after.png",
      "kind": "optical_after",
@@ -459,6 +468,7 @@
     },
     {
      "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+     "date": null,
      "headline_metric": "24.6 ha changed",
      "img": "tiles/kotawaringin_classification.png",
      "kind": "classification",
@@ -475,6 +485,7 @@
     },
     {
      "analysis": "The port's yard footprint changed by 100.0% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+     "date": null,
      "headline_metric": "2.5 d to clear",
      "img": "tiles/dumai_terminal_optical_after.png",
      "kind": "optical_after",
@@ -493,6 +504,7 @@
     },
     {
      "analysis": "The port's yard footprint changed by 29.6% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+     "date": null,
      "headline_metric": "0.5 d to clear",
      "img": "tiles/tarahan_terminal_optical_after.png",
      "kind": "optical_after",
@@ -742,6 +754,7 @@
    "tiles": [
     {
      "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+     "date": null,
      "headline_metric": "USD 18-35M",
      "img": "tiles/berau_coal_optical_after.png",
      "kind": "optical_after",
@@ -756,6 +769,7 @@
     },
     {
      "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+     "date": null,
      "headline_metric": "USD 23-45M",
      "img": "tiles/kideco_paser_optical_after.png",
      "kind": "optical_after",
@@ -770,6 +784,7 @@
     },
     {
      "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+     "date": null,
      "headline_metric": "USD 7.4-15M",
      "img": "tiles/adaro_tabalong_optical_after.png",
      "kind": "optical_after",
@@ -784,6 +799,7 @@
     },
     {
      "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+     "date": null,
      "headline_metric": "USD 8.3-16M",
      "img": "tiles/bukit_asam_optical_after.png",
      "kind": "optical_after",
@@ -798,6 +814,7 @@
     },
     {
      "analysis": "This site is monitored by satellite for cpo supply-corridor risk.",
+     "date": null,
      "headline_metric": "USD 3.4-6.7M",
      "img": "tiles/dumai_terminal_optical_after.png",
      "kind": "optical_after",
@@ -812,6 +829,7 @@
     },
     {
      "analysis": "This site is monitored by satellite for ferro_alloy supply-corridor risk.",
+     "date": null,
      "headline_metric": "USD 14-28M",
      "img": "tiles/imip_morowali_optical_after.png",
      "kind": "optical_after",
@@ -826,6 +844,7 @@
     },
     {
      "analysis": "This site is monitored by satellite for ferro_alloy supply-corridor risk.",
+     "date": null,
      "headline_metric": "USD 14-28M",
      "img": "tiles/konawe_smelter_optical_after.png",
      "kind": "optical_after",
@@ -840,6 +859,7 @@
     },
     {
      "analysis": "This site is monitored by satellite for cpo supply-corridor risk.",
+     "date": null,
      "headline_metric": "USD 3.4-6.7M",
      "img": "tiles/pelalawan_optical_after.png",
      "kind": "optical_after",
@@ -956,6 +976,7 @@
      "caption": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
      "classification_tile": {
       "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+      "date": null,
       "headline_metric": "24.6 ha changed",
       "img": "tiles/kotawaringin_classification.png",
       "kind": "classification",
@@ -1037,6 +1058,7 @@
      "more_tiles": [
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_optical_before.png",
        "kind": "optical_before",
@@ -1053,6 +1075,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_sar.png",
        "kind": "sar",
@@ -1069,6 +1092,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 175.0% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_change.png",
        "kind": "change",
@@ -1087,6 +1111,7 @@
      "name": "Kotawaringin Estate",
      "satellite_tile": {
       "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
+      "date": null,
       "headline_metric": "24.6 ha changed",
       "img": "tiles/kotawaringin_optical_after.png",
       "kind": "optical_after",
@@ -1103,12 +1128,15 @@
      },
      "site_id": "kotawaringin",
      "status": "high",
-     "status_text": "High exposure"
+     "status_text": "High exposure",
+     "t0_date": null,
+     "t1_date": null
     },
     {
      "caption": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
      "classification_tile": {
       "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+      "date": null,
       "headline_metric": "34.0 ha changed",
       "img": "tiles/imip_morowali_classification.png",
       "kind": "classification",
@@ -1190,6 +1218,7 @@
      "more_tiles": [
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_optical_before.png",
        "kind": "optical_before",
@@ -1206,6 +1235,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_sar.png",
        "kind": "sar",
@@ -1222,6 +1252,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 184.0% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_change.png",
        "kind": "change",
@@ -1240,6 +1271,7 @@
      "name": "IMIP Morowali",
      "satellite_tile": {
       "analysis": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
+      "date": null,
       "headline_metric": "34.0 ha changed",
       "img": "tiles/imip_morowali_optical_after.png",
       "kind": "optical_after",
@@ -1256,12 +1288,15 @@
      },
      "site_id": "imip_morowali",
      "status": "high",
-     "status_text": "High exposure"
+     "status_text": "High exposure",
+     "t0_date": null,
+     "t1_date": null
     },
     {
      "caption": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
      "classification_tile": {
       "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+      "date": null,
       "headline_metric": "35.3 ha changed",
       "img": "tiles/pelalawan_classification.png",
       "kind": "classification",
@@ -1331,6 +1366,7 @@
      "more_tiles": [
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_optical_before.png",
        "kind": "optical_before",
@@ -1347,6 +1383,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_sar.png",
        "kind": "sar",
@@ -1363,6 +1400,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 170.8% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_change.png",
        "kind": "change",
@@ -1381,6 +1419,7 @@
      "name": "Pelalawan Estate and Mill",
      "satellite_tile": {
       "analysis": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
+      "date": null,
       "headline_metric": "35.3 ha changed",
       "img": "tiles/pelalawan_optical_after.png",
       "kind": "optical_after",
@@ -1397,12 +1436,15 @@
      },
      "site_id": "pelalawan",
      "status": "high",
-     "status_text": "High exposure"
+     "status_text": "High exposure",
+     "t0_date": null,
+     "t1_date": null
     },
     {
      "caption": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
      "classification_tile": {
       "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+      "date": null,
       "headline_metric": "31.8 ha changed",
       "img": "tiles/konawe_smelter_classification.png",
       "kind": "classification",
@@ -1472,6 +1514,7 @@
      "more_tiles": [
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_optical_before.png",
        "kind": "optical_before",
@@ -1488,6 +1531,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_sar.png",
        "kind": "sar",
@@ -1504,6 +1548,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 100.1% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_change.png",
        "kind": "change",
@@ -1522,6 +1567,7 @@
      "name": "Konawe Smelter",
      "satellite_tile": {
       "analysis": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
+      "date": null,
       "headline_metric": "31.8 ha changed",
       "img": "tiles/konawe_smelter_optical_after.png",
       "kind": "optical_after",
@@ -1538,12 +1584,15 @@
      },
      "site_id": "konawe_smelter",
      "status": "high",
-     "status_text": "High exposure"
+     "status_text": "High exposure",
+     "t0_date": null,
+     "t1_date": null
     },
     {
      "caption": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
      "classification_tile": {
       "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+      "date": null,
       "headline_metric": "30.4 ha changed",
       "img": "tiles/adaro_tabalong_classification.png",
       "kind": "classification",
@@ -1613,6 +1662,7 @@
      "more_tiles": [
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_optical_before.png",
        "kind": "optical_before",
@@ -1629,6 +1679,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_sar.png",
        "kind": "sar",
@@ -1645,6 +1696,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 104.4% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_change.png",
        "kind": "change",
@@ -1663,6 +1715,7 @@
      "name": "Adaro - Tabalong",
      "satellite_tile": {
       "analysis": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
+      "date": null,
       "headline_metric": "30.4 ha changed",
       "img": "tiles/adaro_tabalong_optical_after.png",
       "kind": "optical_after",
@@ -1679,12 +1732,15 @@
      },
      "site_id": "adaro_tabalong",
      "status": "high",
-     "status_text": "High exposure"
+     "status_text": "High exposure",
+     "t0_date": null,
+     "t1_date": null
     },
     {
      "caption": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
      "classification_tile": {
       "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+      "date": null,
       "headline_metric": "33.3 ha changed",
       "img": "tiles/bukit_asam_classification.png",
       "kind": "classification",
@@ -1754,6 +1810,7 @@
      "more_tiles": [
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_optical_before.png",
        "kind": "optical_before",
@@ -1770,6 +1827,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_sar.png",
        "kind": "sar",
@@ -1786,6 +1844,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 109.4% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_change.png",
        "kind": "change",
@@ -1804,6 +1863,7 @@
      "name": "Bukit Asam - Muara Enim",
      "satellite_tile": {
       "analysis": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
+      "date": null,
       "headline_metric": "33.3 ha changed",
       "img": "tiles/bukit_asam_optical_after.png",
       "kind": "optical_after",
@@ -1820,12 +1880,15 @@
      },
      "site_id": "bukit_asam",
      "status": "high",
-     "status_text": "High exposure"
+     "status_text": "High exposure",
+     "t0_date": null,
+     "t1_date": null
     },
     {
      "caption": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
      "classification_tile": {
       "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+      "date": null,
       "headline_metric": "16.2 ha changed",
       "img": "tiles/kideco_paser_classification.png",
       "kind": "classification",
@@ -1907,6 +1970,7 @@
      "more_tiles": [
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_optical_before.png",
        "kind": "optical_before",
@@ -1923,6 +1987,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_sar.png",
        "kind": "sar",
@@ -1939,6 +2004,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 96.1% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_change.png",
        "kind": "change",
@@ -1957,6 +2023,7 @@
      "name": "Kideco - Paser",
      "satellite_tile": {
       "analysis": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
+      "date": null,
       "headline_metric": "16.2 ha changed",
       "img": "tiles/kideco_paser_optical_after.png",
       "kind": "optical_after",
@@ -1973,12 +2040,15 @@
      },
      "site_id": "kideco_paser",
      "status": "high",
-     "status_text": "High exposure"
+     "status_text": "High exposure",
+     "t0_date": null,
+     "t1_date": null
     },
     {
      "caption": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
      "classification_tile": {
       "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+      "date": null,
       "headline_metric": "17.8 ha changed",
       "img": "tiles/rokan_hulu_classification.png",
       "kind": "classification",
@@ -2060,6 +2130,7 @@
      "more_tiles": [
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_optical_before.png",
        "kind": "optical_before",
@@ -2076,6 +2147,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_sar.png",
        "kind": "sar",
@@ -2092,6 +2164,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 74.7% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_change.png",
        "kind": "change",
@@ -2110,6 +2183,7 @@
      "name": "Rokan Hulu Estate",
      "satellite_tile": {
       "analysis": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
+      "date": null,
       "headline_metric": "17.8 ha changed",
       "img": "tiles/rokan_hulu_optical_after.png",
       "kind": "optical_after",
@@ -2126,12 +2200,15 @@
      },
      "site_id": "rokan_hulu",
      "status": "medium",
-     "status_text": "Elevated"
+     "status_text": "Elevated",
+     "t0_date": null,
+     "t1_date": null
     },
     {
      "caption": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
      "classification_tile": {
       "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+      "date": null,
       "headline_metric": "6.8 ha changed",
       "img": "tiles/berau_coal_classification.png",
       "kind": "classification",
@@ -2213,6 +2290,7 @@
      "more_tiles": [
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_optical_before.png",
        "kind": "optical_before",
@@ -2229,6 +2307,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_sar.png",
        "kind": "sar",
@@ -2245,6 +2324,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 13.2% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_change.png",
        "kind": "change",
@@ -2263,6 +2343,7 @@
      "name": "Berau Coal - Berau",
      "satellite_tile": {
       "analysis": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
+      "date": null,
       "headline_metric": "6.8 ha changed",
       "img": "tiles/berau_coal_optical_after.png",
       "kind": "optical_after",
@@ -2279,7 +2360,9 @@
      },
      "site_id": "berau_coal",
      "status": "clear",
-     "status_text": "Baseline"
+     "status_text": "Baseline",
+     "t0_date": null,
+     "t1_date": null
     }
    ],
    "sites": [
@@ -2450,6 +2533,7 @@
    "tiles": [
     {
      "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
+     "date": null,
      "headline_metric": "24.6 ha changed",
      "img": "tiles/kotawaringin_optical_after.png",
      "kind": "optical_after",
@@ -2466,6 +2550,7 @@
     },
     {
      "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+     "date": null,
      "headline_metric": "24.6 ha changed",
      "img": "tiles/kotawaringin_classification.png",
      "kind": "classification",
@@ -2482,6 +2567,7 @@
     },
     {
      "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+     "date": null,
      "headline_metric": "24.6 ha changed",
      "img": "tiles/kotawaringin_optical_before.png",
      "kind": "optical_before",
@@ -2498,6 +2584,7 @@
     },
     {
      "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+     "date": null,
      "headline_metric": "24.6 ha changed",
      "img": "tiles/kotawaringin_sar.png",
      "kind": "sar",
@@ -2514,6 +2601,7 @@
     },
     {
      "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 175.0% of the site. This flags changed ground, not a mine or stockpile.",
+     "date": null,
      "headline_metric": "24.6 ha changed",
      "img": "tiles/kotawaringin_change.png",
      "kind": "change",
@@ -2530,6 +2618,7 @@
     },
     {
      "analysis": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
+     "date": null,
      "headline_metric": "34.0 ha changed",
      "img": "tiles/imip_morowali_optical_after.png",
      "kind": "optical_after",
@@ -2546,6 +2635,7 @@
     },
     {
      "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+     "date": null,
      "headline_metric": "34.0 ha changed",
      "img": "tiles/imip_morowali_classification.png",
      "kind": "classification",
@@ -2562,6 +2652,7 @@
     },
     {
      "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+     "date": null,
      "headline_metric": "34.0 ha changed",
      "img": "tiles/imip_morowali_optical_before.png",
      "kind": "optical_before",
@@ -2578,6 +2669,7 @@
     },
     {
      "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+     "date": null,
      "headline_metric": "34.0 ha changed",
      "img": "tiles/imip_morowali_sar.png",
      "kind": "sar",
@@ -2594,6 +2686,7 @@
     },
     {
      "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 184.0% of the site. This flags changed ground, not a mine or stockpile.",
+     "date": null,
      "headline_metric": "34.0 ha changed",
      "img": "tiles/imip_morowali_change.png",
      "kind": "change",
@@ -2610,6 +2703,7 @@
     },
     {
      "analysis": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
+     "date": null,
      "headline_metric": "35.3 ha changed",
      "img": "tiles/pelalawan_optical_after.png",
      "kind": "optical_after",
@@ -2626,6 +2720,7 @@
     },
     {
      "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+     "date": null,
      "headline_metric": "35.3 ha changed",
      "img": "tiles/pelalawan_classification.png",
      "kind": "classification",
@@ -2642,6 +2737,7 @@
     },
     {
      "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+     "date": null,
      "headline_metric": "35.3 ha changed",
      "img": "tiles/pelalawan_optical_before.png",
      "kind": "optical_before",
@@ -2658,6 +2754,7 @@
     },
     {
      "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+     "date": null,
      "headline_metric": "35.3 ha changed",
      "img": "tiles/pelalawan_sar.png",
      "kind": "sar",
@@ -2674,6 +2771,7 @@
     },
     {
      "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 170.8% of the site. This flags changed ground, not a mine or stockpile.",
+     "date": null,
      "headline_metric": "35.3 ha changed",
      "img": "tiles/pelalawan_change.png",
      "kind": "change",
@@ -2690,6 +2788,7 @@
     },
     {
      "analysis": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
+     "date": null,
      "headline_metric": "31.8 ha changed",
      "img": "tiles/konawe_smelter_optical_after.png",
      "kind": "optical_after",
@@ -2706,6 +2805,7 @@
     },
     {
      "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+     "date": null,
      "headline_metric": "31.8 ha changed",
      "img": "tiles/konawe_smelter_classification.png",
      "kind": "classification",
@@ -2722,6 +2822,7 @@
     },
     {
      "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+     "date": null,
      "headline_metric": "31.8 ha changed",
      "img": "tiles/konawe_smelter_optical_before.png",
      "kind": "optical_before",
@@ -2738,6 +2839,7 @@
     },
     {
      "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+     "date": null,
      "headline_metric": "31.8 ha changed",
      "img": "tiles/konawe_smelter_sar.png",
      "kind": "sar",
@@ -2754,6 +2856,7 @@
     },
     {
      "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 100.1% of the site. This flags changed ground, not a mine or stockpile.",
+     "date": null,
      "headline_metric": "31.8 ha changed",
      "img": "tiles/konawe_smelter_change.png",
      "kind": "change",
@@ -2770,6 +2873,7 @@
     },
     {
      "analysis": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
+     "date": null,
      "headline_metric": "30.4 ha changed",
      "img": "tiles/adaro_tabalong_optical_after.png",
      "kind": "optical_after",
@@ -2786,6 +2890,7 @@
     },
     {
      "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+     "date": null,
      "headline_metric": "30.4 ha changed",
      "img": "tiles/adaro_tabalong_classification.png",
      "kind": "classification",
@@ -2802,6 +2907,7 @@
     },
     {
      "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+     "date": null,
      "headline_metric": "30.4 ha changed",
      "img": "tiles/adaro_tabalong_optical_before.png",
      "kind": "optical_before",
@@ -2818,6 +2924,7 @@
     },
     {
      "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+     "date": null,
      "headline_metric": "30.4 ha changed",
      "img": "tiles/adaro_tabalong_sar.png",
      "kind": "sar",
@@ -2834,6 +2941,7 @@
     },
     {
      "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 104.4% of the site. This flags changed ground, not a mine or stockpile.",
+     "date": null,
      "headline_metric": "30.4 ha changed",
      "img": "tiles/adaro_tabalong_change.png",
      "kind": "change",
@@ -2850,6 +2958,7 @@
     },
     {
      "analysis": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
+     "date": null,
      "headline_metric": "33.3 ha changed",
      "img": "tiles/bukit_asam_optical_after.png",
      "kind": "optical_after",
@@ -2866,6 +2975,7 @@
     },
     {
      "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+     "date": null,
      "headline_metric": "33.3 ha changed",
      "img": "tiles/bukit_asam_classification.png",
      "kind": "classification",
@@ -2882,6 +2992,7 @@
     },
     {
      "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+     "date": null,
      "headline_metric": "33.3 ha changed",
      "img": "tiles/bukit_asam_optical_before.png",
      "kind": "optical_before",
@@ -2898,6 +3009,7 @@
     },
     {
      "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+     "date": null,
      "headline_metric": "33.3 ha changed",
      "img": "tiles/bukit_asam_sar.png",
      "kind": "sar",
@@ -2914,6 +3026,7 @@
     },
     {
      "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 109.4% of the site. This flags changed ground, not a mine or stockpile.",
+     "date": null,
      "headline_metric": "33.3 ha changed",
      "img": "tiles/bukit_asam_change.png",
      "kind": "change",
@@ -2930,6 +3043,7 @@
     },
     {
      "analysis": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
+     "date": null,
      "headline_metric": "16.2 ha changed",
      "img": "tiles/kideco_paser_optical_after.png",
      "kind": "optical_after",
@@ -2946,6 +3060,7 @@
     },
     {
      "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+     "date": null,
      "headline_metric": "16.2 ha changed",
      "img": "tiles/kideco_paser_classification.png",
      "kind": "classification",
@@ -2962,6 +3077,7 @@
     },
     {
      "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+     "date": null,
      "headline_metric": "16.2 ha changed",
      "img": "tiles/kideco_paser_optical_before.png",
      "kind": "optical_before",
@@ -2978,6 +3094,7 @@
     },
     {
      "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+     "date": null,
      "headline_metric": "16.2 ha changed",
      "img": "tiles/kideco_paser_sar.png",
      "kind": "sar",
@@ -2994,6 +3111,7 @@
     },
     {
      "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 96.1% of the site. This flags changed ground, not a mine or stockpile.",
+     "date": null,
      "headline_metric": "16.2 ha changed",
      "img": "tiles/kideco_paser_change.png",
      "kind": "change",
@@ -3010,6 +3128,7 @@
     },
     {
      "analysis": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
+     "date": null,
      "headline_metric": "17.8 ha changed",
      "img": "tiles/rokan_hulu_optical_after.png",
      "kind": "optical_after",
@@ -3026,6 +3145,7 @@
     },
     {
      "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+     "date": null,
      "headline_metric": "17.8 ha changed",
      "img": "tiles/rokan_hulu_classification.png",
      "kind": "classification",
@@ -3042,6 +3162,7 @@
     },
     {
      "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+     "date": null,
      "headline_metric": "17.8 ha changed",
      "img": "tiles/rokan_hulu_optical_before.png",
      "kind": "optical_before",
@@ -3058,6 +3179,7 @@
     },
     {
      "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+     "date": null,
      "headline_metric": "17.8 ha changed",
      "img": "tiles/rokan_hulu_sar.png",
      "kind": "sar",
@@ -3074,6 +3196,7 @@
     },
     {
      "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 74.7% of the site. This flags changed ground, not a mine or stockpile.",
+     "date": null,
      "headline_metric": "17.8 ha changed",
      "img": "tiles/rokan_hulu_change.png",
      "kind": "change",
@@ -3090,6 +3213,7 @@
     },
     {
      "analysis": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
+     "date": null,
      "headline_metric": "6.8 ha changed",
      "img": "tiles/berau_coal_optical_after.png",
      "kind": "optical_after",
@@ -3106,6 +3230,7 @@
     },
     {
      "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+     "date": null,
      "headline_metric": "6.8 ha changed",
      "img": "tiles/berau_coal_classification.png",
      "kind": "classification",
@@ -3122,6 +3247,7 @@
     },
     {
      "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+     "date": null,
      "headline_metric": "6.8 ha changed",
      "img": "tiles/berau_coal_optical_before.png",
      "kind": "optical_before",
@@ -3138,6 +3264,7 @@
     },
     {
      "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+     "date": null,
      "headline_metric": "6.8 ha changed",
      "img": "tiles/berau_coal_sar.png",
      "kind": "sar",
@@ -3154,6 +3281,7 @@
     },
     {
      "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 13.2% of the site. This flags changed ground, not a mine or stockpile.",
+     "date": null,
      "headline_metric": "6.8 ha changed",
      "img": "tiles/berau_coal_change.png",
      "kind": "change",
@@ -3292,6 +3420,7 @@
    "tiles": [
     {
      "analysis": "The port's yard footprint changed by 100.0% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+     "date": null,
      "headline_metric": "2.5 d to clear",
      "img": "tiles/dumai_terminal_optical_after.png",
      "kind": "optical_after",
@@ -3310,6 +3439,7 @@
     },
     {
      "analysis": "The port's yard footprint changed by 29.6% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+     "date": null,
      "headline_metric": "0.5 d to clear",
      "img": "tiles/tarahan_terminal_optical_after.png",
      "kind": "optical_after",
@@ -3328,6 +3458,7 @@
     },
     {
      "analysis": "The port's yard footprint changed by 17.3% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+     "date": null,
      "headline_metric": "0.5 d to clear",
      "img": "tiles/taboneo_anchorage_optical_after.png",
      "kind": "optical_after",
@@ -3468,6 +3599,7 @@
        "tiles": [
         {
          "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+         "date": null,
          "headline_metric": "USD 28-55M",
          "img": "tiles/adaro_tabalong_optical_after.png",
          "kind": "optical_after",
@@ -3482,6 +3614,7 @@
         },
         {
          "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+         "date": null,
          "headline_metric": "USD 18-35M",
          "img": "tiles/berau_coal_optical_after.png",
          "kind": "optical_after",
@@ -3513,6 +3646,7 @@
        "tiles": [
         {
          "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
+         "date": null,
          "headline_metric": "24.6 ha changed",
          "img": "tiles/kotawaringin_optical_after.png",
          "kind": "optical_after",
@@ -3529,6 +3663,7 @@
         },
         {
          "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+         "date": null,
          "headline_metric": "24.6 ha changed",
          "img": "tiles/kotawaringin_classification.png",
          "kind": "classification",
@@ -3562,6 +3697,7 @@
        "tiles": [
         {
          "analysis": "The port's yard footprint changed by 100.0% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+         "date": null,
          "headline_metric": "2.5 d to clear",
          "img": "tiles/dumai_terminal_optical_after.png",
          "kind": "optical_after",
@@ -3580,6 +3716,7 @@
         },
         {
          "analysis": "The port's yard footprint changed by 17.3% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+         "date": null,
          "headline_metric": "0.5 d to clear",
          "img": "tiles/taboneo_anchorage_optical_after.png",
          "kind": "optical_after",
@@ -3609,6 +3746,7 @@
      "tiles": [
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 28-55M",
        "img": "tiles/adaro_tabalong_optical_after.png",
        "kind": "optical_after",
@@ -3623,6 +3761,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 18-35M",
        "img": "tiles/berau_coal_optical_after.png",
        "kind": "optical_after",
@@ -3637,6 +3776,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_optical_after.png",
        "kind": "optical_after",
@@ -3653,6 +3793,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_classification.png",
        "kind": "classification",
@@ -3669,6 +3810,7 @@
       },
       {
        "analysis": "The port's yard footprint changed by 100.0% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+       "date": null,
        "headline_metric": "2.5 d to clear",
        "img": "tiles/dumai_terminal_optical_after.png",
        "kind": "optical_after",
@@ -3687,6 +3829,7 @@
       },
       {
        "analysis": "The port's yard footprint changed by 17.3% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+       "date": null,
        "headline_metric": "0.5 d to clear",
        "img": "tiles/taboneo_anchorage_optical_after.png",
        "kind": "optical_after",
@@ -3936,6 +4079,7 @@
      "tiles": [
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 28-55M",
        "img": "tiles/adaro_tabalong_optical_after.png",
        "kind": "optical_after",
@@ -3950,6 +4094,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 18-35M",
        "img": "tiles/berau_coal_optical_after.png",
        "kind": "optical_after",
@@ -3964,6 +4109,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 23-45M",
        "img": "tiles/kideco_paser_optical_after.png",
        "kind": "optical_after",
@@ -3978,6 +4124,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 28-55M",
        "img": "tiles/taboneo_anchorage_optical_after.png",
        "kind": "optical_after",
@@ -3992,6 +4139,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 8.3-16M",
        "img": "tiles/bukit_asam_optical_after.png",
        "kind": "optical_after",
@@ -4006,6 +4154,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for cpo supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 3.4-6.7M",
        "img": "tiles/dumai_terminal_optical_after.png",
        "kind": "optical_after",
@@ -4020,6 +4169,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for ferro_alloy supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 14-28M",
        "img": "tiles/imip_morowali_optical_after.png",
        "kind": "optical_after",
@@ -4034,6 +4184,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for ferro_alloy supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 14-28M",
        "img": "tiles/konawe_smelter_optical_after.png",
        "kind": "optical_after",
@@ -4150,6 +4301,7 @@
        "caption": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "24.6 ha changed",
         "img": "tiles/kotawaringin_classification.png",
         "kind": "classification",
@@ -4231,6 +4383,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "24.6 ha changed",
          "img": "tiles/kotawaringin_optical_before.png",
          "kind": "optical_before",
@@ -4247,6 +4400,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "24.6 ha changed",
          "img": "tiles/kotawaringin_sar.png",
          "kind": "sar",
@@ -4263,6 +4417,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 175.0% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "24.6 ha changed",
          "img": "tiles/kotawaringin_change.png",
          "kind": "change",
@@ -4281,6 +4436,7 @@
        "name": "Kotawaringin Estate",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
+        "date": null,
         "headline_metric": "24.6 ha changed",
         "img": "tiles/kotawaringin_optical_after.png",
         "kind": "optical_after",
@@ -4297,12 +4453,15 @@
        },
        "site_id": "kotawaringin",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "34.0 ha changed",
         "img": "tiles/imip_morowali_classification.png",
         "kind": "classification",
@@ -4384,6 +4543,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "34.0 ha changed",
          "img": "tiles/imip_morowali_optical_before.png",
          "kind": "optical_before",
@@ -4400,6 +4560,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "34.0 ha changed",
          "img": "tiles/imip_morowali_sar.png",
          "kind": "sar",
@@ -4416,6 +4577,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 184.0% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "34.0 ha changed",
          "img": "tiles/imip_morowali_change.png",
          "kind": "change",
@@ -4434,6 +4596,7 @@
        "name": "IMIP Morowali",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
+        "date": null,
         "headline_metric": "34.0 ha changed",
         "img": "tiles/imip_morowali_optical_after.png",
         "kind": "optical_after",
@@ -4450,12 +4613,15 @@
        },
        "site_id": "imip_morowali",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "35.3 ha changed",
         "img": "tiles/pelalawan_classification.png",
         "kind": "classification",
@@ -4525,6 +4691,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "35.3 ha changed",
          "img": "tiles/pelalawan_optical_before.png",
          "kind": "optical_before",
@@ -4541,6 +4708,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "35.3 ha changed",
          "img": "tiles/pelalawan_sar.png",
          "kind": "sar",
@@ -4557,6 +4725,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 170.8% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "35.3 ha changed",
          "img": "tiles/pelalawan_change.png",
          "kind": "change",
@@ -4575,6 +4744,7 @@
        "name": "Pelalawan Estate and Mill",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
+        "date": null,
         "headline_metric": "35.3 ha changed",
         "img": "tiles/pelalawan_optical_after.png",
         "kind": "optical_after",
@@ -4591,12 +4761,15 @@
        },
        "site_id": "pelalawan",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "31.8 ha changed",
         "img": "tiles/konawe_smelter_classification.png",
         "kind": "classification",
@@ -4666,6 +4839,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "31.8 ha changed",
          "img": "tiles/konawe_smelter_optical_before.png",
          "kind": "optical_before",
@@ -4682,6 +4856,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "31.8 ha changed",
          "img": "tiles/konawe_smelter_sar.png",
          "kind": "sar",
@@ -4698,6 +4873,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 100.1% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "31.8 ha changed",
          "img": "tiles/konawe_smelter_change.png",
          "kind": "change",
@@ -4716,6 +4892,7 @@
        "name": "Konawe Smelter",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
+        "date": null,
         "headline_metric": "31.8 ha changed",
         "img": "tiles/konawe_smelter_optical_after.png",
         "kind": "optical_after",
@@ -4732,12 +4909,15 @@
        },
        "site_id": "konawe_smelter",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "30.4 ha changed",
         "img": "tiles/adaro_tabalong_classification.png",
         "kind": "classification",
@@ -4807,6 +4987,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "30.4 ha changed",
          "img": "tiles/adaro_tabalong_optical_before.png",
          "kind": "optical_before",
@@ -4823,6 +5004,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "30.4 ha changed",
          "img": "tiles/adaro_tabalong_sar.png",
          "kind": "sar",
@@ -4839,6 +5021,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 104.4% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "30.4 ha changed",
          "img": "tiles/adaro_tabalong_change.png",
          "kind": "change",
@@ -4857,6 +5040,7 @@
        "name": "Adaro - Tabalong",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
+        "date": null,
         "headline_metric": "30.4 ha changed",
         "img": "tiles/adaro_tabalong_optical_after.png",
         "kind": "optical_after",
@@ -4873,12 +5057,15 @@
        },
        "site_id": "adaro_tabalong",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "33.3 ha changed",
         "img": "tiles/bukit_asam_classification.png",
         "kind": "classification",
@@ -4948,6 +5135,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "33.3 ha changed",
          "img": "tiles/bukit_asam_optical_before.png",
          "kind": "optical_before",
@@ -4964,6 +5152,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "33.3 ha changed",
          "img": "tiles/bukit_asam_sar.png",
          "kind": "sar",
@@ -4980,6 +5169,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 109.4% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "33.3 ha changed",
          "img": "tiles/bukit_asam_change.png",
          "kind": "change",
@@ -4998,6 +5188,7 @@
        "name": "Bukit Asam - Muara Enim",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
+        "date": null,
         "headline_metric": "33.3 ha changed",
         "img": "tiles/bukit_asam_optical_after.png",
         "kind": "optical_after",
@@ -5014,12 +5205,15 @@
        },
        "site_id": "bukit_asam",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "16.2 ha changed",
         "img": "tiles/kideco_paser_classification.png",
         "kind": "classification",
@@ -5101,6 +5295,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "16.2 ha changed",
          "img": "tiles/kideco_paser_optical_before.png",
          "kind": "optical_before",
@@ -5117,6 +5312,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "16.2 ha changed",
          "img": "tiles/kideco_paser_sar.png",
          "kind": "sar",
@@ -5133,6 +5329,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 96.1% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "16.2 ha changed",
          "img": "tiles/kideco_paser_change.png",
          "kind": "change",
@@ -5151,6 +5348,7 @@
        "name": "Kideco - Paser",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
+        "date": null,
         "headline_metric": "16.2 ha changed",
         "img": "tiles/kideco_paser_optical_after.png",
         "kind": "optical_after",
@@ -5167,12 +5365,15 @@
        },
        "site_id": "kideco_paser",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "17.8 ha changed",
         "img": "tiles/rokan_hulu_classification.png",
         "kind": "classification",
@@ -5254,6 +5455,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "17.8 ha changed",
          "img": "tiles/rokan_hulu_optical_before.png",
          "kind": "optical_before",
@@ -5270,6 +5472,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "17.8 ha changed",
          "img": "tiles/rokan_hulu_sar.png",
          "kind": "sar",
@@ -5286,6 +5489,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 74.7% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "17.8 ha changed",
          "img": "tiles/rokan_hulu_change.png",
          "kind": "change",
@@ -5304,6 +5508,7 @@
        "name": "Rokan Hulu Estate",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
+        "date": null,
         "headline_metric": "17.8 ha changed",
         "img": "tiles/rokan_hulu_optical_after.png",
         "kind": "optical_after",
@@ -5320,12 +5525,15 @@
        },
        "site_id": "rokan_hulu",
        "status": "medium",
-       "status_text": "Elevated"
+       "status_text": "Elevated",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "6.8 ha changed",
         "img": "tiles/berau_coal_classification.png",
         "kind": "classification",
@@ -5407,6 +5615,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "6.8 ha changed",
          "img": "tiles/berau_coal_optical_before.png",
          "kind": "optical_before",
@@ -5423,6 +5632,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "6.8 ha changed",
          "img": "tiles/berau_coal_sar.png",
          "kind": "sar",
@@ -5439,6 +5649,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 13.2% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "6.8 ha changed",
          "img": "tiles/berau_coal_change.png",
          "kind": "change",
@@ -5457,6 +5668,7 @@
        "name": "Berau Coal - Berau",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
+        "date": null,
         "headline_metric": "6.8 ha changed",
         "img": "tiles/berau_coal_optical_after.png",
         "kind": "optical_after",
@@ -5473,7 +5685,9 @@
        },
        "site_id": "berau_coal",
        "status": "clear",
-       "status_text": "Baseline"
+       "status_text": "Baseline",
+       "t0_date": null,
+       "t1_date": null
       }
      ],
      "sites": [
@@ -5644,6 +5858,7 @@
      "tiles": [
       {
        "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_optical_after.png",
        "kind": "optical_after",
@@ -5660,6 +5875,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_classification.png",
        "kind": "classification",
@@ -5676,6 +5892,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_optical_before.png",
        "kind": "optical_before",
@@ -5692,6 +5909,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_sar.png",
        "kind": "sar",
@@ -5708,6 +5926,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 175.0% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_change.png",
        "kind": "change",
@@ -5724,6 +5943,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
+       "date": null,
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_optical_after.png",
        "kind": "optical_after",
@@ -5740,6 +5960,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_classification.png",
        "kind": "classification",
@@ -5756,6 +5977,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_optical_before.png",
        "kind": "optical_before",
@@ -5772,6 +5994,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_sar.png",
        "kind": "sar",
@@ -5788,6 +6011,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 184.0% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_change.png",
        "kind": "change",
@@ -5804,6 +6028,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
+       "date": null,
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_optical_after.png",
        "kind": "optical_after",
@@ -5820,6 +6045,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_classification.png",
        "kind": "classification",
@@ -5836,6 +6062,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_optical_before.png",
        "kind": "optical_before",
@@ -5852,6 +6079,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_sar.png",
        "kind": "sar",
@@ -5868,6 +6096,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 170.8% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_change.png",
        "kind": "change",
@@ -5884,6 +6113,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
+       "date": null,
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_optical_after.png",
        "kind": "optical_after",
@@ -5900,6 +6130,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_classification.png",
        "kind": "classification",
@@ -5916,6 +6147,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_optical_before.png",
        "kind": "optical_before",
@@ -5932,6 +6164,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_sar.png",
        "kind": "sar",
@@ -5948,6 +6181,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 100.1% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_change.png",
        "kind": "change",
@@ -5964,6 +6198,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
+       "date": null,
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_optical_after.png",
        "kind": "optical_after",
@@ -5980,6 +6215,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_classification.png",
        "kind": "classification",
@@ -5996,6 +6232,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_optical_before.png",
        "kind": "optical_before",
@@ -6012,6 +6249,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_sar.png",
        "kind": "sar",
@@ -6028,6 +6266,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 104.4% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_change.png",
        "kind": "change",
@@ -6044,6 +6283,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
+       "date": null,
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_optical_after.png",
        "kind": "optical_after",
@@ -6060,6 +6300,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_classification.png",
        "kind": "classification",
@@ -6076,6 +6317,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_optical_before.png",
        "kind": "optical_before",
@@ -6092,6 +6334,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_sar.png",
        "kind": "sar",
@@ -6108,6 +6351,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 109.4% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_change.png",
        "kind": "change",
@@ -6124,6 +6368,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
+       "date": null,
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_optical_after.png",
        "kind": "optical_after",
@@ -6140,6 +6385,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_classification.png",
        "kind": "classification",
@@ -6156,6 +6402,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_optical_before.png",
        "kind": "optical_before",
@@ -6172,6 +6419,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_sar.png",
        "kind": "sar",
@@ -6188,6 +6436,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 96.1% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_change.png",
        "kind": "change",
@@ -6204,6 +6453,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
+       "date": null,
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_optical_after.png",
        "kind": "optical_after",
@@ -6220,6 +6470,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_classification.png",
        "kind": "classification",
@@ -6236,6 +6487,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_optical_before.png",
        "kind": "optical_before",
@@ -6252,6 +6504,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_sar.png",
        "kind": "sar",
@@ -6268,6 +6521,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 74.7% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_change.png",
        "kind": "change",
@@ -6284,6 +6538,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
+       "date": null,
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_optical_after.png",
        "kind": "optical_after",
@@ -6300,6 +6555,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_classification.png",
        "kind": "classification",
@@ -6316,6 +6572,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_optical_before.png",
        "kind": "optical_before",
@@ -6332,6 +6589,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_sar.png",
        "kind": "sar",
@@ -6348,6 +6606,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 13.2% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_change.png",
        "kind": "change",
@@ -6486,6 +6745,7 @@
      "tiles": [
       {
        "analysis": "The port's yard footprint changed by 100.0% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+       "date": null,
        "headline_metric": "2.5 d to clear",
        "img": "tiles/dumai_terminal_optical_after.png",
        "kind": "optical_after",
@@ -6504,6 +6764,7 @@
       },
       {
        "analysis": "The port's yard footprint changed by 17.3% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+       "date": null,
        "headline_metric": "0.5 d to clear",
        "img": "tiles/taboneo_anchorage_optical_after.png",
        "kind": "optical_after",
@@ -6522,6 +6783,7 @@
       },
       {
        "analysis": "The port's yard footprint changed by 29.6% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+       "date": null,
        "headline_metric": "0.5 d to clear",
        "img": "tiles/tarahan_terminal_optical_after.png",
        "kind": "optical_after",
@@ -6661,6 +6923,7 @@
        "tiles": [
         {
          "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+         "date": null,
          "headline_metric": "USD 18-35M",
          "img": "tiles/berau_coal_optical_after.png",
          "kind": "optical_after",
@@ -6675,6 +6938,7 @@
         },
         {
          "analysis": "This site is monitored by satellite for cpo supply-corridor risk.",
+         "date": null,
          "headline_metric": "USD 15-30M",
          "img": "tiles/dumai_terminal_optical_after.png",
          "kind": "optical_after",
@@ -6706,6 +6970,7 @@
        "tiles": [
         {
          "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
+         "date": null,
          "headline_metric": "24.6 ha changed",
          "img": "tiles/kotawaringin_optical_after.png",
          "kind": "optical_after",
@@ -6722,6 +6987,7 @@
         },
         {
          "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+         "date": null,
          "headline_metric": "24.6 ha changed",
          "img": "tiles/kotawaringin_classification.png",
          "kind": "classification",
@@ -6755,6 +7021,7 @@
        "tiles": [
         {
          "analysis": "The port's yard footprint changed by 100.0% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+         "date": null,
          "headline_metric": "2.5 d to clear",
          "img": "tiles/dumai_terminal_optical_after.png",
          "kind": "optical_after",
@@ -6773,6 +7040,7 @@
         },
         {
          "analysis": "The port's yard footprint changed by 29.6% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+         "date": null,
          "headline_metric": "0.5 d to clear",
          "img": "tiles/tarahan_terminal_optical_after.png",
          "kind": "optical_after",
@@ -6802,6 +7070,7 @@
      "tiles": [
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 18-35M",
        "img": "tiles/berau_coal_optical_after.png",
        "kind": "optical_after",
@@ -6816,6 +7085,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for cpo supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 15-30M",
        "img": "tiles/dumai_terminal_optical_after.png",
        "kind": "optical_after",
@@ -6830,6 +7100,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_optical_after.png",
        "kind": "optical_after",
@@ -6846,6 +7117,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_classification.png",
        "kind": "classification",
@@ -6862,6 +7134,7 @@
       },
       {
        "analysis": "The port's yard footprint changed by 100.0% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+       "date": null,
        "headline_metric": "2.5 d to clear",
        "img": "tiles/dumai_terminal_optical_after.png",
        "kind": "optical_after",
@@ -6880,6 +7153,7 @@
       },
       {
        "analysis": "The port's yard footprint changed by 29.6% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+       "date": null,
        "headline_metric": "0.5 d to clear",
        "img": "tiles/tarahan_terminal_optical_after.png",
        "kind": "optical_after",
@@ -7129,6 +7403,7 @@
      "tiles": [
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 18-35M",
        "img": "tiles/berau_coal_optical_after.png",
        "kind": "optical_after",
@@ -7143,6 +7418,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for cpo supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 15-30M",
        "img": "tiles/dumai_terminal_optical_after.png",
        "kind": "optical_after",
@@ -7157,6 +7433,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 23-45M",
        "img": "tiles/kideco_paser_optical_after.png",
        "kind": "optical_after",
@@ -7171,6 +7448,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for cpo supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 15-30M",
        "img": "tiles/pelalawan_optical_after.png",
        "kind": "optical_after",
@@ -7185,6 +7463,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for cpo supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 15-30M",
        "img": "tiles/rokan_hulu_optical_after.png",
        "kind": "optical_after",
@@ -7199,6 +7478,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 7.4-15M",
        "img": "tiles/adaro_tabalong_optical_after.png",
        "kind": "optical_after",
@@ -7213,6 +7493,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 8.3-16M",
        "img": "tiles/bukit_asam_optical_after.png",
        "kind": "optical_after",
@@ -7227,6 +7508,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for ferro_alloy supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 14-28M",
        "img": "tiles/imip_morowali_optical_after.png",
        "kind": "optical_after",
@@ -7343,6 +7625,7 @@
        "caption": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "24.6 ha changed",
         "img": "tiles/kotawaringin_classification.png",
         "kind": "classification",
@@ -7424,6 +7707,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "24.6 ha changed",
          "img": "tiles/kotawaringin_optical_before.png",
          "kind": "optical_before",
@@ -7440,6 +7724,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "24.6 ha changed",
          "img": "tiles/kotawaringin_sar.png",
          "kind": "sar",
@@ -7456,6 +7741,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 175.0% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "24.6 ha changed",
          "img": "tiles/kotawaringin_change.png",
          "kind": "change",
@@ -7474,6 +7760,7 @@
        "name": "Kotawaringin Estate",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
+        "date": null,
         "headline_metric": "24.6 ha changed",
         "img": "tiles/kotawaringin_optical_after.png",
         "kind": "optical_after",
@@ -7490,12 +7777,15 @@
        },
        "site_id": "kotawaringin",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "34.0 ha changed",
         "img": "tiles/imip_morowali_classification.png",
         "kind": "classification",
@@ -7577,6 +7867,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "34.0 ha changed",
          "img": "tiles/imip_morowali_optical_before.png",
          "kind": "optical_before",
@@ -7593,6 +7884,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "34.0 ha changed",
          "img": "tiles/imip_morowali_sar.png",
          "kind": "sar",
@@ -7609,6 +7901,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 184.0% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "34.0 ha changed",
          "img": "tiles/imip_morowali_change.png",
          "kind": "change",
@@ -7627,6 +7920,7 @@
        "name": "IMIP Morowali",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
+        "date": null,
         "headline_metric": "34.0 ha changed",
         "img": "tiles/imip_morowali_optical_after.png",
         "kind": "optical_after",
@@ -7643,12 +7937,15 @@
        },
        "site_id": "imip_morowali",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "35.3 ha changed",
         "img": "tiles/pelalawan_classification.png",
         "kind": "classification",
@@ -7718,6 +8015,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "35.3 ha changed",
          "img": "tiles/pelalawan_optical_before.png",
          "kind": "optical_before",
@@ -7734,6 +8032,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "35.3 ha changed",
          "img": "tiles/pelalawan_sar.png",
          "kind": "sar",
@@ -7750,6 +8049,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 170.8% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "35.3 ha changed",
          "img": "tiles/pelalawan_change.png",
          "kind": "change",
@@ -7768,6 +8068,7 @@
        "name": "Pelalawan Estate and Mill",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
+        "date": null,
         "headline_metric": "35.3 ha changed",
         "img": "tiles/pelalawan_optical_after.png",
         "kind": "optical_after",
@@ -7784,12 +8085,15 @@
        },
        "site_id": "pelalawan",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "31.8 ha changed",
         "img": "tiles/konawe_smelter_classification.png",
         "kind": "classification",
@@ -7859,6 +8163,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "31.8 ha changed",
          "img": "tiles/konawe_smelter_optical_before.png",
          "kind": "optical_before",
@@ -7875,6 +8180,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "31.8 ha changed",
          "img": "tiles/konawe_smelter_sar.png",
          "kind": "sar",
@@ -7891,6 +8197,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 100.1% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "31.8 ha changed",
          "img": "tiles/konawe_smelter_change.png",
          "kind": "change",
@@ -7909,6 +8216,7 @@
        "name": "Konawe Smelter",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
+        "date": null,
         "headline_metric": "31.8 ha changed",
         "img": "tiles/konawe_smelter_optical_after.png",
         "kind": "optical_after",
@@ -7925,12 +8233,15 @@
        },
        "site_id": "konawe_smelter",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "30.4 ha changed",
         "img": "tiles/adaro_tabalong_classification.png",
         "kind": "classification",
@@ -8000,6 +8311,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "30.4 ha changed",
          "img": "tiles/adaro_tabalong_optical_before.png",
          "kind": "optical_before",
@@ -8016,6 +8328,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "30.4 ha changed",
          "img": "tiles/adaro_tabalong_sar.png",
          "kind": "sar",
@@ -8032,6 +8345,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 104.4% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "30.4 ha changed",
          "img": "tiles/adaro_tabalong_change.png",
          "kind": "change",
@@ -8050,6 +8364,7 @@
        "name": "Adaro - Tabalong",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
+        "date": null,
         "headline_metric": "30.4 ha changed",
         "img": "tiles/adaro_tabalong_optical_after.png",
         "kind": "optical_after",
@@ -8066,12 +8381,15 @@
        },
        "site_id": "adaro_tabalong",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "33.3 ha changed",
         "img": "tiles/bukit_asam_classification.png",
         "kind": "classification",
@@ -8141,6 +8459,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "33.3 ha changed",
          "img": "tiles/bukit_asam_optical_before.png",
          "kind": "optical_before",
@@ -8157,6 +8476,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "33.3 ha changed",
          "img": "tiles/bukit_asam_sar.png",
          "kind": "sar",
@@ -8173,6 +8493,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 109.4% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "33.3 ha changed",
          "img": "tiles/bukit_asam_change.png",
          "kind": "change",
@@ -8191,6 +8512,7 @@
        "name": "Bukit Asam - Muara Enim",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
+        "date": null,
         "headline_metric": "33.3 ha changed",
         "img": "tiles/bukit_asam_optical_after.png",
         "kind": "optical_after",
@@ -8207,12 +8529,15 @@
        },
        "site_id": "bukit_asam",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "16.2 ha changed",
         "img": "tiles/kideco_paser_classification.png",
         "kind": "classification",
@@ -8294,6 +8619,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "16.2 ha changed",
          "img": "tiles/kideco_paser_optical_before.png",
          "kind": "optical_before",
@@ -8310,6 +8636,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "16.2 ha changed",
          "img": "tiles/kideco_paser_sar.png",
          "kind": "sar",
@@ -8326,6 +8653,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 96.1% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "16.2 ha changed",
          "img": "tiles/kideco_paser_change.png",
          "kind": "change",
@@ -8344,6 +8672,7 @@
        "name": "Kideco - Paser",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
+        "date": null,
         "headline_metric": "16.2 ha changed",
         "img": "tiles/kideco_paser_optical_after.png",
         "kind": "optical_after",
@@ -8360,12 +8689,15 @@
        },
        "site_id": "kideco_paser",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "17.8 ha changed",
         "img": "tiles/rokan_hulu_classification.png",
         "kind": "classification",
@@ -8447,6 +8779,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "17.8 ha changed",
          "img": "tiles/rokan_hulu_optical_before.png",
          "kind": "optical_before",
@@ -8463,6 +8796,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "17.8 ha changed",
          "img": "tiles/rokan_hulu_sar.png",
          "kind": "sar",
@@ -8479,6 +8813,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 74.7% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "17.8 ha changed",
          "img": "tiles/rokan_hulu_change.png",
          "kind": "change",
@@ -8497,6 +8832,7 @@
        "name": "Rokan Hulu Estate",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
+        "date": null,
         "headline_metric": "17.8 ha changed",
         "img": "tiles/rokan_hulu_optical_after.png",
         "kind": "optical_after",
@@ -8513,12 +8849,15 @@
        },
        "site_id": "rokan_hulu",
        "status": "medium",
-       "status_text": "Elevated"
+       "status_text": "Elevated",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "6.8 ha changed",
         "img": "tiles/berau_coal_classification.png",
         "kind": "classification",
@@ -8600,6 +8939,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "6.8 ha changed",
          "img": "tiles/berau_coal_optical_before.png",
          "kind": "optical_before",
@@ -8616,6 +8956,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "6.8 ha changed",
          "img": "tiles/berau_coal_sar.png",
          "kind": "sar",
@@ -8632,6 +8973,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 13.2% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "6.8 ha changed",
          "img": "tiles/berau_coal_change.png",
          "kind": "change",
@@ -8650,6 +8992,7 @@
        "name": "Berau Coal - Berau",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
+        "date": null,
         "headline_metric": "6.8 ha changed",
         "img": "tiles/berau_coal_optical_after.png",
         "kind": "optical_after",
@@ -8666,7 +9009,9 @@
        },
        "site_id": "berau_coal",
        "status": "clear",
-       "status_text": "Baseline"
+       "status_text": "Baseline",
+       "t0_date": null,
+       "t1_date": null
       }
      ],
      "sites": [
@@ -8837,6 +9182,7 @@
      "tiles": [
       {
        "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_optical_after.png",
        "kind": "optical_after",
@@ -8853,6 +9199,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_classification.png",
        "kind": "classification",
@@ -8869,6 +9216,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_optical_before.png",
        "kind": "optical_before",
@@ -8885,6 +9233,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_sar.png",
        "kind": "sar",
@@ -8901,6 +9250,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 175.0% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_change.png",
        "kind": "change",
@@ -8917,6 +9267,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
+       "date": null,
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_optical_after.png",
        "kind": "optical_after",
@@ -8933,6 +9284,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_classification.png",
        "kind": "classification",
@@ -8949,6 +9301,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_optical_before.png",
        "kind": "optical_before",
@@ -8965,6 +9318,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_sar.png",
        "kind": "sar",
@@ -8981,6 +9335,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 184.0% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_change.png",
        "kind": "change",
@@ -8997,6 +9352,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
+       "date": null,
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_optical_after.png",
        "kind": "optical_after",
@@ -9013,6 +9369,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_classification.png",
        "kind": "classification",
@@ -9029,6 +9386,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_optical_before.png",
        "kind": "optical_before",
@@ -9045,6 +9403,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_sar.png",
        "kind": "sar",
@@ -9061,6 +9420,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 170.8% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_change.png",
        "kind": "change",
@@ -9077,6 +9437,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
+       "date": null,
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_optical_after.png",
        "kind": "optical_after",
@@ -9093,6 +9454,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_classification.png",
        "kind": "classification",
@@ -9109,6 +9471,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_optical_before.png",
        "kind": "optical_before",
@@ -9125,6 +9488,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_sar.png",
        "kind": "sar",
@@ -9141,6 +9505,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 100.1% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_change.png",
        "kind": "change",
@@ -9157,6 +9522,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
+       "date": null,
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_optical_after.png",
        "kind": "optical_after",
@@ -9173,6 +9539,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_classification.png",
        "kind": "classification",
@@ -9189,6 +9556,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_optical_before.png",
        "kind": "optical_before",
@@ -9205,6 +9573,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_sar.png",
        "kind": "sar",
@@ -9221,6 +9590,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 104.4% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_change.png",
        "kind": "change",
@@ -9237,6 +9607,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
+       "date": null,
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_optical_after.png",
        "kind": "optical_after",
@@ -9253,6 +9624,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_classification.png",
        "kind": "classification",
@@ -9269,6 +9641,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_optical_before.png",
        "kind": "optical_before",
@@ -9285,6 +9658,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_sar.png",
        "kind": "sar",
@@ -9301,6 +9675,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 109.4% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_change.png",
        "kind": "change",
@@ -9317,6 +9692,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
+       "date": null,
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_optical_after.png",
        "kind": "optical_after",
@@ -9333,6 +9709,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_classification.png",
        "kind": "classification",
@@ -9349,6 +9726,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_optical_before.png",
        "kind": "optical_before",
@@ -9365,6 +9743,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_sar.png",
        "kind": "sar",
@@ -9381,6 +9760,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 96.1% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_change.png",
        "kind": "change",
@@ -9397,6 +9777,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
+       "date": null,
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_optical_after.png",
        "kind": "optical_after",
@@ -9413,6 +9794,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_classification.png",
        "kind": "classification",
@@ -9429,6 +9811,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_optical_before.png",
        "kind": "optical_before",
@@ -9445,6 +9828,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_sar.png",
        "kind": "sar",
@@ -9461,6 +9845,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 74.7% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_change.png",
        "kind": "change",
@@ -9477,6 +9862,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
+       "date": null,
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_optical_after.png",
        "kind": "optical_after",
@@ -9493,6 +9879,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_classification.png",
        "kind": "classification",
@@ -9509,6 +9896,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_optical_before.png",
        "kind": "optical_before",
@@ -9525,6 +9913,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_sar.png",
        "kind": "sar",
@@ -9541,6 +9930,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 13.2% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_change.png",
        "kind": "change",
@@ -9679,6 +10069,7 @@
      "tiles": [
       {
        "analysis": "The port's yard footprint changed by 100.0% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+       "date": null,
        "headline_metric": "2.5 d to clear",
        "img": "tiles/dumai_terminal_optical_after.png",
        "kind": "optical_after",
@@ -9697,6 +10088,7 @@
       },
       {
        "analysis": "The port's yard footprint changed by 29.6% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+       "date": null,
        "headline_metric": "0.5 d to clear",
        "img": "tiles/tarahan_terminal_optical_after.png",
        "kind": "optical_after",
@@ -9715,6 +10107,7 @@
       },
       {
        "analysis": "The port's yard footprint changed by 17.3% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+       "date": null,
        "headline_metric": "0.5 d to clear",
        "img": "tiles/taboneo_anchorage_optical_after.png",
        "kind": "optical_after",
@@ -9854,6 +10247,7 @@
        "tiles": [
         {
          "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+         "date": null,
          "headline_metric": "USD 18-35M",
          "img": "tiles/berau_coal_optical_after.png",
          "kind": "optical_after",
@@ -9868,6 +10262,7 @@
         },
         {
          "analysis": "This site is monitored by satellite for ferro_alloy supply-corridor risk.",
+         "date": null,
          "headline_metric": "USD 64-128M",
          "img": "tiles/imip_morowali_optical_after.png",
          "kind": "optical_after",
@@ -9899,6 +10294,7 @@
        "tiles": [
         {
          "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
+         "date": null,
          "headline_metric": "24.6 ha changed",
          "img": "tiles/kotawaringin_optical_after.png",
          "kind": "optical_after",
@@ -9915,6 +10311,7 @@
         },
         {
          "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+         "date": null,
          "headline_metric": "24.6 ha changed",
          "img": "tiles/kotawaringin_classification.png",
          "kind": "classification",
@@ -9948,6 +10345,7 @@
        "tiles": [
         {
          "analysis": "The port's yard footprint changed by 100.0% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+         "date": null,
          "headline_metric": "2.5 d to clear",
          "img": "tiles/dumai_terminal_optical_after.png",
          "kind": "optical_after",
@@ -9966,6 +10364,7 @@
         },
         {
          "analysis": "The port's yard footprint changed by 29.6% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+         "date": null,
          "headline_metric": "0.5 d to clear",
          "img": "tiles/tarahan_terminal_optical_after.png",
          "kind": "optical_after",
@@ -9995,6 +10394,7 @@
      "tiles": [
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 18-35M",
        "img": "tiles/berau_coal_optical_after.png",
        "kind": "optical_after",
@@ -10009,6 +10409,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for ferro_alloy supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 64-128M",
        "img": "tiles/imip_morowali_optical_after.png",
        "kind": "optical_after",
@@ -10023,6 +10424,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_optical_after.png",
        "kind": "optical_after",
@@ -10039,6 +10441,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_classification.png",
        "kind": "classification",
@@ -10055,6 +10458,7 @@
       },
       {
        "analysis": "The port's yard footprint changed by 100.0% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+       "date": null,
        "headline_metric": "2.5 d to clear",
        "img": "tiles/dumai_terminal_optical_after.png",
        "kind": "optical_after",
@@ -10073,6 +10477,7 @@
       },
       {
        "analysis": "The port's yard footprint changed by 29.6% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+       "date": null,
        "headline_metric": "0.5 d to clear",
        "img": "tiles/tarahan_terminal_optical_after.png",
        "kind": "optical_after",
@@ -10322,6 +10727,7 @@
      "tiles": [
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 18-35M",
        "img": "tiles/berau_coal_optical_after.png",
        "kind": "optical_after",
@@ -10336,6 +10742,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for ferro_alloy supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 64-128M",
        "img": "tiles/imip_morowali_optical_after.png",
        "kind": "optical_after",
@@ -10350,6 +10757,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 23-45M",
        "img": "tiles/kideco_paser_optical_after.png",
        "kind": "optical_after",
@@ -10364,6 +10772,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for ferro_alloy supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 64-128M",
        "img": "tiles/konawe_smelter_optical_after.png",
        "kind": "optical_after",
@@ -10378,6 +10787,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 7.4-15M",
        "img": "tiles/adaro_tabalong_optical_after.png",
        "kind": "optical_after",
@@ -10392,6 +10802,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for coal supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 8.3-16M",
        "img": "tiles/bukit_asam_optical_after.png",
        "kind": "optical_after",
@@ -10406,6 +10817,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for cpo supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 3.4-6.7M",
        "img": "tiles/dumai_terminal_optical_after.png",
        "kind": "optical_after",
@@ -10420,6 +10832,7 @@
       },
       {
        "analysis": "This site is monitored by satellite for cpo supply-corridor risk.",
+       "date": null,
        "headline_metric": "USD 3.4-6.7M",
        "img": "tiles/pelalawan_optical_after.png",
        "kind": "optical_after",
@@ -10536,6 +10949,7 @@
        "caption": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "24.6 ha changed",
         "img": "tiles/kotawaringin_classification.png",
         "kind": "classification",
@@ -10617,6 +11031,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "24.6 ha changed",
          "img": "tiles/kotawaringin_optical_before.png",
          "kind": "optical_before",
@@ -10633,6 +11048,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "24.6 ha changed",
          "img": "tiles/kotawaringin_sar.png",
          "kind": "sar",
@@ -10649,6 +11065,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 175.0% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "24.6 ha changed",
          "img": "tiles/kotawaringin_change.png",
          "kind": "change",
@@ -10667,6 +11084,7 @@
        "name": "Kotawaringin Estate",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
+        "date": null,
         "headline_metric": "24.6 ha changed",
         "img": "tiles/kotawaringin_optical_after.png",
         "kind": "optical_after",
@@ -10683,12 +11101,15 @@
        },
        "site_id": "kotawaringin",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "34.0 ha changed",
         "img": "tiles/imip_morowali_classification.png",
         "kind": "classification",
@@ -10770,6 +11191,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "34.0 ha changed",
          "img": "tiles/imip_morowali_optical_before.png",
          "kind": "optical_before",
@@ -10786,6 +11208,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "34.0 ha changed",
          "img": "tiles/imip_morowali_sar.png",
          "kind": "sar",
@@ -10802,6 +11225,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 184.0% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "34.0 ha changed",
          "img": "tiles/imip_morowali_change.png",
          "kind": "change",
@@ -10820,6 +11244,7 @@
        "name": "IMIP Morowali",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
+        "date": null,
         "headline_metric": "34.0 ha changed",
         "img": "tiles/imip_morowali_optical_after.png",
         "kind": "optical_after",
@@ -10836,12 +11261,15 @@
        },
        "site_id": "imip_morowali",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "35.3 ha changed",
         "img": "tiles/pelalawan_classification.png",
         "kind": "classification",
@@ -10911,6 +11339,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "35.3 ha changed",
          "img": "tiles/pelalawan_optical_before.png",
          "kind": "optical_before",
@@ -10927,6 +11356,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "35.3 ha changed",
          "img": "tiles/pelalawan_sar.png",
          "kind": "sar",
@@ -10943,6 +11373,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 170.8% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "35.3 ha changed",
          "img": "tiles/pelalawan_change.png",
          "kind": "change",
@@ -10961,6 +11392,7 @@
        "name": "Pelalawan Estate and Mill",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
+        "date": null,
         "headline_metric": "35.3 ha changed",
         "img": "tiles/pelalawan_optical_after.png",
         "kind": "optical_after",
@@ -10977,12 +11409,15 @@
        },
        "site_id": "pelalawan",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "31.8 ha changed",
         "img": "tiles/konawe_smelter_classification.png",
         "kind": "classification",
@@ -11052,6 +11487,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "31.8 ha changed",
          "img": "tiles/konawe_smelter_optical_before.png",
          "kind": "optical_before",
@@ -11068,6 +11504,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "31.8 ha changed",
          "img": "tiles/konawe_smelter_sar.png",
          "kind": "sar",
@@ -11084,6 +11521,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 100.1% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "31.8 ha changed",
          "img": "tiles/konawe_smelter_change.png",
          "kind": "change",
@@ -11102,6 +11540,7 @@
        "name": "Konawe Smelter",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
+        "date": null,
         "headline_metric": "31.8 ha changed",
         "img": "tiles/konawe_smelter_optical_after.png",
         "kind": "optical_after",
@@ -11118,12 +11557,15 @@
        },
        "site_id": "konawe_smelter",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "30.4 ha changed",
         "img": "tiles/adaro_tabalong_classification.png",
         "kind": "classification",
@@ -11193,6 +11635,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "30.4 ha changed",
          "img": "tiles/adaro_tabalong_optical_before.png",
          "kind": "optical_before",
@@ -11209,6 +11652,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "30.4 ha changed",
          "img": "tiles/adaro_tabalong_sar.png",
          "kind": "sar",
@@ -11225,6 +11669,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 104.4% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "30.4 ha changed",
          "img": "tiles/adaro_tabalong_change.png",
          "kind": "change",
@@ -11243,6 +11688,7 @@
        "name": "Adaro - Tabalong",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
+        "date": null,
         "headline_metric": "30.4 ha changed",
         "img": "tiles/adaro_tabalong_optical_after.png",
         "kind": "optical_after",
@@ -11259,12 +11705,15 @@
        },
        "site_id": "adaro_tabalong",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "33.3 ha changed",
         "img": "tiles/bukit_asam_classification.png",
         "kind": "classification",
@@ -11334,6 +11783,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "33.3 ha changed",
          "img": "tiles/bukit_asam_optical_before.png",
          "kind": "optical_before",
@@ -11350,6 +11800,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "33.3 ha changed",
          "img": "tiles/bukit_asam_sar.png",
          "kind": "sar",
@@ -11366,6 +11817,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 109.4% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "33.3 ha changed",
          "img": "tiles/bukit_asam_change.png",
          "kind": "change",
@@ -11384,6 +11836,7 @@
        "name": "Bukit Asam - Muara Enim",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
+        "date": null,
         "headline_metric": "33.3 ha changed",
         "img": "tiles/bukit_asam_optical_after.png",
         "kind": "optical_after",
@@ -11400,12 +11853,15 @@
        },
        "site_id": "bukit_asam",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "16.2 ha changed",
         "img": "tiles/kideco_paser_classification.png",
         "kind": "classification",
@@ -11487,6 +11943,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "16.2 ha changed",
          "img": "tiles/kideco_paser_optical_before.png",
          "kind": "optical_before",
@@ -11503,6 +11960,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "16.2 ha changed",
          "img": "tiles/kideco_paser_sar.png",
          "kind": "sar",
@@ -11519,6 +11977,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 96.1% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "16.2 ha changed",
          "img": "tiles/kideco_paser_change.png",
          "kind": "change",
@@ -11537,6 +11996,7 @@
        "name": "Kideco - Paser",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
+        "date": null,
         "headline_metric": "16.2 ha changed",
         "img": "tiles/kideco_paser_optical_after.png",
         "kind": "optical_after",
@@ -11553,12 +12013,15 @@
        },
        "site_id": "kideco_paser",
        "status": "high",
-       "status_text": "High exposure"
+       "status_text": "High exposure",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "17.8 ha changed",
         "img": "tiles/rokan_hulu_classification.png",
         "kind": "classification",
@@ -11640,6 +12103,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "17.8 ha changed",
          "img": "tiles/rokan_hulu_optical_before.png",
          "kind": "optical_before",
@@ -11656,6 +12120,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "17.8 ha changed",
          "img": "tiles/rokan_hulu_sar.png",
          "kind": "sar",
@@ -11672,6 +12137,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 74.7% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "17.8 ha changed",
          "img": "tiles/rokan_hulu_change.png",
          "kind": "change",
@@ -11690,6 +12156,7 @@
        "name": "Rokan Hulu Estate",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
+        "date": null,
         "headline_metric": "17.8 ha changed",
         "img": "tiles/rokan_hulu_optical_after.png",
         "kind": "optical_after",
@@ -11706,12 +12173,15 @@
        },
        "site_id": "rokan_hulu",
        "status": "medium",
-       "status_text": "Elevated"
+       "status_text": "Elevated",
+       "t0_date": null,
+       "t1_date": null
       },
       {
        "caption": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
        "classification_tile": {
         "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+        "date": null,
         "headline_metric": "6.8 ha changed",
         "img": "tiles/berau_coal_classification.png",
         "kind": "classification",
@@ -11793,6 +12263,7 @@
        "more_tiles": [
         {
          "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+         "date": null,
          "headline_metric": "6.8 ha changed",
          "img": "tiles/berau_coal_optical_before.png",
          "kind": "optical_before",
@@ -11809,6 +12280,7 @@
         },
         {
          "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+         "date": null,
          "headline_metric": "6.8 ha changed",
          "img": "tiles/berau_coal_sar.png",
          "kind": "sar",
@@ -11825,6 +12297,7 @@
         },
         {
          "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 13.2% of the site. This flags changed ground, not a mine or stockpile.",
+         "date": null,
          "headline_metric": "6.8 ha changed",
          "img": "tiles/berau_coal_change.png",
          "kind": "change",
@@ -11843,6 +12316,7 @@
        "name": "Berau Coal - Berau",
        "satellite_tile": {
         "analysis": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
+        "date": null,
         "headline_metric": "6.8 ha changed",
         "img": "tiles/berau_coal_optical_after.png",
         "kind": "optical_after",
@@ -11859,7 +12333,9 @@
        },
        "site_id": "berau_coal",
        "status": "clear",
-       "status_text": "Baseline"
+       "status_text": "Baseline",
+       "t0_date": null,
+       "t1_date": null
       }
      ],
      "sites": [
@@ -12030,6 +12506,7 @@
      "tiles": [
       {
        "analysis": "Cleared, built-up, or bare ground grew 175.0% vs. the earlier image.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_optical_after.png",
        "kind": "optical_after",
@@ -12046,6 +12523,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_classification.png",
        "kind": "classification",
@@ -12062,6 +12540,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_optical_before.png",
        "kind": "optical_before",
@@ -12078,6 +12557,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_sar.png",
        "kind": "sar",
@@ -12094,6 +12574,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 175.0% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "24.6 ha changed",
        "img": "tiles/kotawaringin_change.png",
        "kind": "change",
@@ -12110,6 +12591,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 184.0% vs. the earlier image.",
+       "date": null,
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_optical_after.png",
        "kind": "optical_after",
@@ -12126,6 +12608,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_classification.png",
        "kind": "classification",
@@ -12142,6 +12625,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_optical_before.png",
        "kind": "optical_before",
@@ -12158,6 +12642,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_sar.png",
        "kind": "sar",
@@ -12174,6 +12659,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 184.0% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "34.0 ha changed",
        "img": "tiles/imip_morowali_change.png",
        "kind": "change",
@@ -12190,6 +12676,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 170.8% vs. the earlier image.",
+       "date": null,
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_optical_after.png",
        "kind": "optical_after",
@@ -12206,6 +12693,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_classification.png",
        "kind": "classification",
@@ -12222,6 +12710,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_optical_before.png",
        "kind": "optical_before",
@@ -12238,6 +12727,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_sar.png",
        "kind": "sar",
@@ -12254,6 +12744,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 170.8% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "35.3 ha changed",
        "img": "tiles/pelalawan_change.png",
        "kind": "change",
@@ -12270,6 +12761,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 100.1% vs. the earlier image.",
+       "date": null,
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_optical_after.png",
        "kind": "optical_after",
@@ -12286,6 +12778,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_classification.png",
        "kind": "classification",
@@ -12302,6 +12795,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_optical_before.png",
        "kind": "optical_before",
@@ -12318,6 +12812,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_sar.png",
        "kind": "sar",
@@ -12334,6 +12829,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 100.1% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "31.8 ha changed",
        "img": "tiles/konawe_smelter_change.png",
        "kind": "change",
@@ -12350,6 +12846,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 104.4% vs. the earlier image.",
+       "date": null,
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_optical_after.png",
        "kind": "optical_after",
@@ -12366,6 +12863,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_classification.png",
        "kind": "classification",
@@ -12382,6 +12880,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_optical_before.png",
        "kind": "optical_before",
@@ -12398,6 +12897,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_sar.png",
        "kind": "sar",
@@ -12414,6 +12914,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 104.4% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "30.4 ha changed",
        "img": "tiles/adaro_tabalong_change.png",
        "kind": "change",
@@ -12430,6 +12931,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 109.4% vs. the earlier image.",
+       "date": null,
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_optical_after.png",
        "kind": "optical_after",
@@ -12446,6 +12948,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_classification.png",
        "kind": "classification",
@@ -12462,6 +12965,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_optical_before.png",
        "kind": "optical_before",
@@ -12478,6 +12982,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_sar.png",
        "kind": "sar",
@@ -12494,6 +12999,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 109.4% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "33.3 ha changed",
        "img": "tiles/bukit_asam_change.png",
        "kind": "change",
@@ -12510,6 +13016,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 96.1% vs. the earlier image.",
+       "date": null,
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_optical_after.png",
        "kind": "optical_after",
@@ -12526,6 +13033,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_classification.png",
        "kind": "classification",
@@ -12542,6 +13050,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_optical_before.png",
        "kind": "optical_before",
@@ -12558,6 +13067,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_sar.png",
        "kind": "sar",
@@ -12574,6 +13084,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 96.1% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "16.2 ha changed",
        "img": "tiles/kideco_paser_change.png",
        "kind": "change",
@@ -12590,6 +13101,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 74.7% vs. the earlier image.",
+       "date": null,
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_optical_after.png",
        "kind": "optical_after",
@@ -12606,6 +13118,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_classification.png",
        "kind": "classification",
@@ -12622,6 +13135,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_optical_before.png",
        "kind": "optical_before",
@@ -12638,6 +13152,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_sar.png",
        "kind": "sar",
@@ -12654,6 +13169,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 74.7% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "17.8 ha changed",
        "img": "tiles/rokan_hulu_change.png",
        "kind": "change",
@@ -12670,6 +13186,7 @@
       },
       {
        "analysis": "Cleared, built-up, or bare ground grew 13.2% vs. the earlier image.",
+       "date": null,
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_optical_after.png",
        "kind": "optical_after",
@@ -12686,6 +13203,7 @@
       },
       {
        "analysis": "The model's land-cover map of this same scene, colour-coded by class -- see the legend for what each colour means.",
+       "date": null,
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_classification.png",
        "kind": "classification",
@@ -12702,6 +13220,7 @@
       },
       {
        "analysis": "The earlier satellite photo of this site -- the starting point this site's other figures are compared against.",
+       "date": null,
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_optical_before.png",
        "kind": "optical_before",
@@ -12718,6 +13237,7 @@
       },
       {
        "analysis": "A radar image of this site, not a regular photo -- radar can see through cloud cover that blocks the satellite photos.",
+       "date": null,
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_sar.png",
        "kind": "sar",
@@ -12734,6 +13254,7 @@
       },
       {
        "analysis": "The areas highlighted in red show ground cleared, built on, or turned to scrub since the earlier photo -- about 13.2% of the site. This flags changed ground, not a mine or stockpile.",
+       "date": null,
        "headline_metric": "6.8 ha changed",
        "img": "tiles/berau_coal_change.png",
        "kind": "change",
@@ -12872,6 +13393,7 @@
      "tiles": [
       {
        "analysis": "The port's yard footprint changed by 100.0% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+       "date": null,
        "headline_metric": "2.5 d to clear",
        "img": "tiles/dumai_terminal_optical_after.png",
        "kind": "optical_after",
@@ -12890,6 +13412,7 @@
       },
       {
        "analysis": "The port's yard footprint changed by 29.6% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+       "date": null,
        "headline_metric": "0.5 d to clear",
        "img": "tiles/tarahan_terminal_optical_after.png",
        "kind": "optical_after",
@@ -12908,6 +13431,7 @@
       },
       {
        "analysis": "The port's yard footprint changed by 17.3% compared with the earlier image. This is an area measurement, not a count of vessels or trucks.",
+       "date": null,
        "headline_metric": "0.5 d to clear",
        "img": "tiles/taboneo_anchorage_optical_after.png",
        "kind": "optical_after",

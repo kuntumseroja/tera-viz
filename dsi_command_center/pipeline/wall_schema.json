@@ -36,7 +36,7 @@
     "tile": {
       "type": "object",
       "required": ["site_id", "label", "status", "status_text", "img", "kind",
-                   "headline_metric", "metrics", "analysis"],
+                   "headline_metric", "metrics", "analysis", "date"],
       "additionalProperties": false,
       "properties": {
         "site_id": {"type": "string", "minLength": 1},
@@ -48,6 +48,7 @@
         "headline_metric": {"type": "string"},
         "metrics": {"type": "object"},
         "analysis": {"type": "string", "minLength": 1},
+        "date": {"type": ["string", "null"]},
         "legend": {"type": "array", "items": {"$ref": "#/definitions/legend_entry"}}
       }
     },
@@ -65,7 +66,8 @@
     "pair": {
       "type": "object",
       "required": ["site_id", "name", "status", "status_text", "caption",
-                   "satellite_tile", "classification_tile", "legend", "more_tiles"],
+                   "satellite_tile", "classification_tile", "legend", "more_tiles",
+                   "t0_date", "t1_date"],
       "additionalProperties": false,
       "properties": {
         "site_id": {"type": "string", "minLength": 1},
@@ -76,7 +78,9 @@
         "satellite_tile": {"$ref": "#/definitions/tile"},
         "classification_tile": {"$ref": "#/definitions/tile"},
         "legend": {"type": "array", "items": {"$ref": "#/definitions/legend_entry"}},
-        "more_tiles": {"type": "array", "items": {"$ref": "#/definitions/tile"}}
+        "more_tiles": {"type": "array", "items": {"$ref": "#/definitions/tile"}},
+        "t0_date": {"type": ["string", "null"]},
+        "t1_date": {"type": ["string", "null"]}
       }
     },
     "watchlist_row": {

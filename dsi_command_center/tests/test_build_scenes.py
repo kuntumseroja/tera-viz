@@ -573,3 +573,80 @@ def test_validate_rejects_a_legend_entry_with_a_malformed_color():
     payload["scenes"][2]["pairs"][0]["legend"][0]["color"] = "not-a-hex-color"
     with pytest.raises(jsonschema.ValidationError):
         build_scenes.validate(payload)
+
+
+# ---------- Acquisition dates ----------
+
+DATES_BY_SITE = {"mine_a": {"t0": "2023-08-15", "t1": "2026-06-03", "sar": "2026-06-01"},
+                  "port_a": {"t0": None, "t1": "2026-05-20", "sar": "2026-05-19"}}
+
+
+def test_every_tile_carries_a_date_key_even_when_it_is_unknown():
+    """date is required by the schema (null, never absent) so a caller can
+    always tell "this wasn't computed" apart from "this is genuinely
+    unknown"."""
+    for scene in _build()["scenes"]:
+        for tile in scene["tiles"]:
+            assert "date" in tile
+
+
+def test_tile_dates_default_to_none_when_no_dates_by_site_is_supplied():
+    payload = _build()
+    for scene in payload["scenes"]:
+        for tile in scene["tiles"]:
+            assert tile["date"] is None
+
+
+def test_optical_before_and_optical_after_take_the_t0_and_t1_dates_respectively():
+    registry = _registry()
+    scene_set = build_scenes.build_scene_set(
+        registry, UC1, UC2, UC3, TILES, legend_by_site=LEGEND_BY_SITE,
+        dates_by_site=DATES_BY_SITE)
+    uc2_tiles = scene_set["scenes"][2]["tiles"]
+    by_kind = {t["kind"]: t["date"] for t in uc2_tiles if t["site_id"] == "mine_a"}
+
+    assert by_kind["optical_before"] == "2023-08-15"
+    assert by_kind["optical_after"] == "2026-06-03"
+    assert by_kind["classification"] == "2026-06-03"
+    assert by_kind["change"] == "2026-06-03"
+    assert by_kind["sar"] == "2026-06-01"
+
+
+def test_uc1_and_uc3_optical_after_tiles_take_the_t1_date():
+    registry = _registry()
+    scene_set = build_scenes.build_scene_set(
+        registry, UC1, UC2, UC3, TILES, legend_by_site=LEGEND_BY_SITE,
+        dates_by_site=DATES_BY_SITE)
+
+    uc1_tile = next(t for t in scene_set["scenes"][1]["tiles"] if t["site_id"] == "mine_a")
+    assert uc1_tile["date"] == "2026-06-03"
+
+    uc3_tile = next(t for t in scene_set["scenes"][3]["tiles"] if t["site_id"] == "port_a")
+    assert uc3_tile["date"] == "2026-05-20"
+
+
+def test_uc2_pair_carries_baseline_and_current_dates_for_its_site():
+    registry = _registry()
+    scene_set = build_scenes.build_scene_set(
+        registry, UC1, UC2, UC3, TILES, legend_by_site=LEGEND_BY_SITE,
+        dates_by_site=DATES_BY_SITE)
+    pair = scene_set["scenes"][2]["pairs"][0]
+
+    assert pair["t0_date"] == "2023-08-15"
+    assert pair["t1_date"] == "2026-06-03"
+
+
+def test_uc2_pair_dates_are_null_not_missing_when_a_site_has_no_entry():
+    payload = _build()
+    pair = payload["scenes"][2]["pairs"][0]
+    assert pair["t0_date"] is None
+    assert pair["t1_date"] is None
+
+
+def test_dates_by_site_payload_validates_against_the_schema():
+    registry = _registry()
+    scene_set = build_scenes.build_scene_set(
+        registry, UC1, UC2, UC3, TILES, legend_by_site=LEGEND_BY_SITE,
+        dates_by_site=DATES_BY_SITE)
+    payload = build_scenes.build(registry, scene_set, BUILT_AT)
+    build_scenes.validate(payload)

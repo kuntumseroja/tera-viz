@@ -1297,6 +1297,10 @@ body.is-wall-mode .filmstrip__item { cursor: default; }
 .lightbox__figure img { max-width: 70vw; max-height: 72vh; border: 1px solid var(--ui-03); }
 .lightbox__figure figcaption { font-size: var(--fs-panel); color: var(--text-01); }
 
+/* Short identifying data ("Captured 15 Aug 2023"), not interpretive prose --
+   same 16px tile-label exception .tile__metric and .pair__dates take. */
+.lightbox__date { margin: 0; font-size: var(--fs-tile); color: var(--text-helper); }
+
 /* Same one-sentence analysis the wall tile shows under its imagery
    (tile.analysis, schema-required), repeated here since the lightbox is
    this tile's detail view. The lightbox has no tile-wall space constraint,

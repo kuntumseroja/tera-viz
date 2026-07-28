@@ -28,27 +28,66 @@ TILE_EXTENT = TILE_SIZE * PIXEL_RES
 MAX_CLOUD_COVER = 15
 
 
+def _widen_to_full_year(date_range):
+    """Return the calendar year(s) spanning `date_range`, or None if that is
+    the identical window (nothing to widen to).
+
+    Used only as a last resort, after even a relaxed cloud threshold finds
+    nothing in the originally planned window. Widening the *date* range finds
+    a genuinely less-cloudy scene more often than relaxing the *cloud*
+    threshold further would: it searches more real acquisitions instead of
+    just lowering the bar on the same handful already searched. A short
+    baseline window (e.g. "2023-06-01/2023-12-31") sitting inside one
+    persistently cloudy half-year is exactly the case this exists for -- the
+    surrounding full year has months the original window never looked at.
+    """
+    start, end = date_range.split("/")
+    widened = f"{start[:4]}-01-01/{end[:4]}-12-31"
+    return None if widened == date_range else widened
+
+
 def search_sentinel2(client, lat, lon, date_range, max_cloud):
-    """Search for least-cloudy Sentinel-2 L2A scene covering a point."""
+    """Search for least-cloudy Sentinel-2 L2A scene covering a point.
+
+    Falls back twice when the planned window comes up empty: first on cloud
+    cover (30%, same as always), then -- only if that also finds nothing --
+    on the date window itself, widened to the full calendar year(s)
+    `date_range` sits inside (see `_widen_to_full_year`). The widen step only
+    ever runs when both prior searches returned zero items, so a site whose
+    planned window already succeeds is never affected by it.
+    """
     point = {"type": "Point", "coordinates": [lon, lat]}
-    search = client.search(
-        collections=["sentinel-2-l2a"], intersects=point, datetime=date_range,
-        query={"eo:cloud_cover": {"lt": max_cloud}}, max_items=20,
-    )
-    items = list(search.items())
+
+    def _search(window, cloud):
+        search = client.search(
+            collections=["sentinel-2-l2a"], intersects=point, datetime=window,
+            query={"eo:cloud_cover": {"lt": cloud}}, max_items=20,
+        )
+        return list(search.items())
+
+    items = _search(date_range, max_cloud)
     if not items:
         print(f"  WARNING: No scenes found with <{max_cloud}% cloud. Trying 30%...")
-        search = client.search(
-            collections=["sentinel-2-l2a"], intersects=point, datetime=date_range,
-            query={"eo:cloud_cover": {"lt": 30}}, max_items=20,
-        )
-        items = list(search.items())
+        items = _search(date_range, 30)
+    if not items:
+        widened = _widen_to_full_year(date_range)
+        if widened:
+            print(f"  WARNING: No scenes in {date_range} at any cloud cover up to "
+                  f"30%. Trying the full year {widened} at <30%...")
+            items = _search(widened, 30)
     if not items:
         print("  ERROR: No scenes found at all.")
         return None
     best = min(items, key=lambda x: x.properties.get("eo:cloud_cover", 100))
     print(f"  Best scene: {best.id} | Cloud: {best.properties.get('eo:cloud_cover', '?')}% | Date: {best.datetime}")
     return best
+
+
+def _acquisition_date(item):
+    """The scene's real capture date, as a short ISO date string ("2023-08-15"),
+    or None when the STAC item carries no datetime at all."""
+    dt = getattr(item, "datetime", None)
+    return dt.date().isoformat() if dt is not None else None
 
 
 def download_tile(item, lat, lon, output_path):
@@ -101,6 +140,12 @@ def download_tile(item, lat, lon, output_path):
         dst.write(all_bands)
         for idx, name in enumerate(BAND_NAMES, start=1):
             dst.set_band_description(idx, name)
+        # Written into the GeoTIFF's own tags so the acquisition date travels
+        # with the pixels through every later copy or reread, rather than
+        # living in a second file that could drift out of sync with this one.
+        acquisition_date = _acquisition_date(item)
+        if acquisition_date:
+            dst.update_tags(acquisition_date=acquisition_date)
     print(f"    SAVED: {output_path}")
     return output_path
 
