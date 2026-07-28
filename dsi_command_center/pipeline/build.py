@@ -78,7 +78,7 @@ ACCESS_EXPOSURE = None
 
 
 def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
-        model_size="base", timesteps=6):
+        model_size="base", timesteps=6, no_fetch=False):
     """Run the whole pipeline and write wall.json plus tiles into `out_dir`."""
     registry = load_registry(registry_dir)
     print(f"[build] registry {registry.hash} - {len(registry.assets)} assets, "
@@ -89,7 +89,7 @@ def run(registry_dir, data_dir, out_dir, built_at, synthetic=False,
     if not synthetic:
         from dsi_command_center.pipeline.analyze import CommandCenterAnalyzer
 
-        fetched = fetch_imagery.fetch_all(registry, data_dir)
+        fetched = fetch_imagery.fetch_all(registry, data_dir, no_fetch=no_fetch)
         analyzer = CommandCenterAnalyzer(model_size=model_size, timesteps=timesteps)
 
     tiles_dir = os.path.join(out_dir, "tiles")
@@ -200,10 +200,13 @@ def main(argv=None):
     parser.add_argument("--model-size", default="base",
                         choices=["tiny", "small", "base", "large"])
     parser.add_argument("--timesteps", type=int, default=6)
+    parser.add_argument("--no-fetch", action="store_true",
+                        help="Use only imagery already on disk; download nothing. "
+                             "Sites without cached imagery render as unavailable.")
     args = parser.parse_args(argv)
     run(args.registry_dir, args.data_dir, args.out_dir, args.built_at,
         synthetic=args.synthetic, model_size=args.model_size,
-        timesteps=args.timesteps)
+        timesteps=args.timesteps, no_fetch=args.no_fetch)
     return 0
 
 

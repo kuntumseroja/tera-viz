@@ -54,13 +54,26 @@ def _fetch_one(asset, paths, date_range_t0, date_range_t1, skip_existing):
 
 
 def fetch_all(registry, data_dir, date_range_t0=DATE_RANGE_T0,
-              date_range_t1=DATE_RANGE_T1, skip_existing=True):
-    """Fetch every tile for every asset. Returns asset_id -> {t0, t1, sar}."""
+              date_range_t1=DATE_RANGE_T1, skip_existing=True, no_fetch=False):
+    """Fetch every tile for every asset. Returns asset_id -> {t0, t1, sar}.
+
+    With `no_fetch`, nothing is downloaded: whatever imagery is already on disk
+    is used and everything else is reported missing. Scene downloads dominate
+    this pipeline's wall-clock -- inference is minutes where fetching is hours --
+    so being able to rebuild the wall from cached imagery, without re-running a
+    long download, is worth a flag.
+    """
     os.makedirs(data_dir, exist_ok=True)
 
     fetched = {}
     for asset in registry.assets.values():
         paths = tile_paths(data_dir, asset.id)
+        if no_fetch:
+            fetched[asset.id] = {
+                key: (path if _is_usable(path) else None)
+                for key, path in paths.items()
+            }
+            continue
         fetched[asset.id] = _fetch_one(
             asset, paths, date_range_t0, date_range_t1, skip_existing)
 
