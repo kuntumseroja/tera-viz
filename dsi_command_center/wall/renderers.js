@@ -200,7 +200,14 @@
 
   function moreTilesEl(tiles) {
     var wrap = el('div', 'pair-more');
-    wrap.appendChild(el('span', 'pair-more__label', 'Also available:'));
+    wrap.setAttribute('aria-label', 'Also available for this site');
+    // "Also available:" as visible text plus three button labels wrapped to
+    // a second line at the 20px floor within a ~415px-wide panel, eating
+    // height the images (the entire point of this redesign) need far more.
+    // The label stays for screen readers (via the wrapper's aria-label
+    // above and each button's own text) without spending a visible row on
+    // it -- sr-only, not display:none, so it is still announced.
+    wrap.appendChild(el('span', 'pair-more__label sr-only', 'Also available:'));
     tiles.forEach(function (tile) {
       var button = el('button', 'pair-more__btn',
         MORE_TILE_LABELS[tile.kind] || tile.kind);
