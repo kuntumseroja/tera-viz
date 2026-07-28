@@ -254,24 +254,6 @@ UC2_KIND_LABELS = (
     ("change", "changed areas"),
 )
 
-# Screen-space cap, not a data cap (same pattern as use case 1's 8-tile grid
-# cap): a paired panel -- header, two images, a legend, a caption, and a
-# "more imagery" row -- is a much taller unit than a single tile, and the
-# kpi rail above it already claims a large share of a 1920x1080 frame's
-# vertical budget. Three panels in a single row (wall/styles.css's
-# .pairs-grid) is the count that lets every panel take the *full* height
-# left over, the same "single row, no row-splitting" shape use case 1's
-# 8-tile grid already relies on for legibility -- a 2x2 arrangement of four
-# was tried first and rejected: splitting the same vertical budget into two
-# rows roughly halved each panel's height, which starved the images (the
-# entire point of the redesign) down to a sliver to make room for the
-# header/legend/caption/more-imagery text stacked above and below them. The
-# other sites are never dropped from the wall's informational surface:
-# uc2_result["sites"] (all of them) still back the locator pins, the "Sites
-# for review" watchlist rail, and the KPI count -- see _uc2_coverage_note,
-# which states the cap in the UI rather than truncating silently.
-UC2_PAIR_COUNT = 3
-
 LEGEND_PROXY_NOTE = (
     "TerraMind classifies land cover only -- it has no category for mines, "
     "stockpiles, or vessels. Bare ground, built area, and scrub (shown below "
@@ -285,12 +267,12 @@ LEGEND_PROXY_NOTE = (
 )
 
 
-def _uc2_coverage_note(shown, total):
-    if shown >= total:
-        return f"Showing all {total} monitored sites, worst first by review priority."
-    return (f"Showing the {shown} highest-priority sites of {total} "
-             f"monitored, ranked by review priority -- see the site list for "
-             f"the rest.")
+def _uc2_coverage_note(total):
+    """Every uc2 site now reaches the pairs row (see `_uc2_pairs`), so this
+    only ever states coverage, never a cut -- there is no shorter-list
+    branch left to fall into, unlike the truncating "top N of M" note this
+    replaced."""
+    return f"Showing all {total} monitored sites, worst first by review priority."
 
 
 def _legend_entries(class_ids):
@@ -323,7 +305,7 @@ def _uc2_tiles(uc2_result, tiles_by_site):
 
 
 def _uc2_pairs(uc2_result, tiles_by_site, legend_by_site):
-    """The top `UC2_PAIR_COUNT` sites as satellite/classification pairs.
+    """Every uc2 site, worst-first, as a satellite/classification pair panel.
 
     This -- not the full `_uc2_tiles` list -- is what the uc2 scene puts on
     the wall: one panel per site, satellite photo beside the model's
@@ -331,9 +313,24 @@ def _uc2_pairs(uc2_result, tiles_by_site, legend_by_site):
     3-8 metres instead of the 36-tile grid this redesign replaces.
     Before/SAR/change stay reachable per site via `more_tiles`, which omits
     any kind this site has no image for rather than offering a dead thumbnail.
+
+    Every site gets a panel -- there used to be a screen-space cap here
+    (UC2_PAIR_COUNT, since removed) that showed only the top-3 highest
+    review-priority sites. That hid the two mature mines (Adaro, Bukit
+    Asam) every single build, since a large, stable footprint correctly
+    ranks below an actively-expanding one (Pelalawan, IMIP Morowali) in
+    review priority -- and this is a command-center display meant to show
+    every monitored site, not just the ones currently changing fastest.
+    `uc2_result["sites"]` already arrives worst-first (see
+    uc2_landuse_change.score), so no re-sorting happens here; the panels
+    simply flow into a single horizontal row (wall/styles.css's
+    `.pairs-grid`) that scrolls and auto-pans instead of hard-capping at a
+    count that fits one screen without scrolling -- the same
+    horizontal-overflow pattern use case 1's tile wall already relies on
+    (see app.js's startHorizontalPan, shared across both).
     """
     pairs = []
-    for site in uc2_result["sites"][:UC2_PAIR_COUNT]:
+    for site in uc2_result["sites"]:
         site_id = site["site_id"]
         metrics = _uc2_site_metrics(site)
 
@@ -427,7 +424,9 @@ def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site,
     full, uncapped list still backs the locator pins and the registry-wide
     KPI counts, so no site silently disappears from the wall's informational
     surface even when it drops out of the visual grid. Use case 2's paired
-    panels (see UC2_PAIR_COUNT) follow the same pattern.
+    panels (see `_uc2_pairs`) instead show every site uncapped, one per
+    panel, in a single horizontal row that scrolls and auto-pans -- there is
+    no vertical grid to overflow, so no screen-space cap is needed there.
 
     `legend_by_site` maps a site id to the list of land-cover class ids
     actually present in its classification (core.lulc.classes_present) --
@@ -498,7 +497,7 @@ def build_scene_set(registry, uc1_result, uc2_result, uc3_result, tiles_by_site,
             "var_label": uc2_result["var_label"],
             "locator": uc2_locator,
             "pairs": uc2_pairs,
-            "coverage_note": _uc2_coverage_note(len(uc2_pairs), len(uc2_result["sites"])),
+            "coverage_note": _uc2_coverage_note(len(uc2_result["sites"])),
             "legend_note": LEGEND_PROXY_NOTE,
         },
         {

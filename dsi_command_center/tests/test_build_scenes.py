@@ -419,11 +419,14 @@ def _many_uc2_registry(n):
                      economics=ECONOMICS, hash="manyuc2")
 
 
-def test_uc2_pairs_are_capped_but_every_site_still_reaches_the_locator_and_watchlist():
-    """The pair grid is a screen-space cap (UC2_PAIR_COUNT), not a data cap --
-    the same pattern use case 1's 8-tile grid uses. Every site must still
-    surface through the locator and the site watchlist even when it drops out
-    of the paired-panel grid."""
+def test_uc2_pairs_show_every_site_worst_first_uncapped():
+    """This used to be a screen-space cap (UC2_PAIR_COUNT, now removed): only
+    the top-3 highest review-priority sites got a pair panel, so a mature,
+    stable mine ranked below an actively-expanding site never appeared on
+    the wall at all. The wall is a command-center display of every
+    monitored site, so every site must get a panel -- laid out in a single
+    horizontal row that scrolls/auto-pans instead of hard-capping at a count
+    that fits without scrolling."""
     n = 6
     registry = _many_uc2_registry(n)
     uc2_result = _many_uc2_sites(n)
@@ -436,16 +439,16 @@ def test_uc2_pairs_are_capped_but_every_site_still_reaches_the_locator_and_watch
     scene_set = build_scenes.build_scene_set(registry, UC1, uc2_result, UC3, tiles_by_site)
     uc2_scene = scene_set["scenes"][2]
 
-    assert len(uc2_scene["pairs"]) == build_scenes.UC2_PAIR_COUNT
-    assert build_scenes.UC2_PAIR_COUNT < n
+    assert len(uc2_scene["pairs"]) == n
     assert len(uc2_scene["sites"]) == n
     assert len(uc2_scene["locator"]["points"]) == n
-    # The pairs shown must be the worst-first prefix, not an arbitrary subset.
+    # Worst-first, the same order uc2_result["sites"] already arrives in --
+    # _uc2_pairs must not reorder, and must not drop anyone.
     assert [p["site_id"] for p in uc2_scene["pairs"]] == \
-        [f"site_{i}" for i in range(build_scenes.UC2_PAIR_COUNT)]
+        [f"site_{i}" for i in range(n)]
 
 
-def test_uc2_coverage_note_states_the_cap_rather_than_truncating_silently():
+def test_uc2_coverage_note_states_all_sites_shown_regardless_of_count():
     n = 6
     registry = _many_uc2_registry(n)
     uc2_result = _many_uc2_sites(n)
@@ -455,8 +458,9 @@ def test_uc2_coverage_note_states_the_cap_rather_than_truncating_silently():
     scene_set = build_scenes.build_scene_set(registry, UC1, uc2_result, UC3, tiles_by_site)
     note = scene_set["scenes"][2]["coverage_note"]
 
-    assert str(build_scenes.UC2_PAIR_COUNT) in note
     assert str(n) in note
+    assert "all" in note.lower()
+    assert "highest-priority" not in note
 
 
 def test_uc2_coverage_note_says_all_sites_shown_when_the_count_is_not_exceeded():

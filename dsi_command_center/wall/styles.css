@@ -673,14 +673,15 @@ body.is-wall-mode .pairs-grid { cursor: default; }
 
    Replaces a 9-site x 4-kind, 36-tile grid (postage stamps at 3-8 metres,
    no legend, no stated relationship between the satellite photo and the
-   colour-blotched classification tile beside it) with a handful of large
-   panels: one site per panel, its current satellite photo beside the
-   model's land-cover classification of that same scene, a legend of only
-   the classes that scene actually contains, and a plain-English caption.
-   UC2_PAIR_COUNT (pipeline/build_scenes.py) caps this -- large enough that
-   each image is comfortably bigger than a quarter of the tile-wall's own
-   width, the same "screen space, not data" cap use case 1's 8-tile grid
-   already uses. scene.coverage_note states the cut in the UI. */
+   colour-blotched classification tile beside it) with large panels: one
+   site per panel, its current satellite photo beside the model's
+   land-cover classification of that same scene, a legend of only the
+   classes that scene actually contains, and a plain-English caption. Every
+   monitored site gets a panel (pipeline/build_scenes.py's _uc2_pairs is no
+   longer capped) -- a mature, stable mine correctly ranks below an
+   actively-expanding site by review priority, but this is a command-center
+   display of every site, not just the fastest-changing ones. scene.coverage_note
+   states that every site is shown, worst first. */
 
 /* Sits directly on the aurora field, not inside a card -- given a glass
    backing anyway so the "showing top N of M" cut is never at the mercy of
@@ -717,19 +718,21 @@ body.is-wall-mode .pairs-grid { cursor: default; }
   padding: var(--space-2);
 }
 
-/* A single row, not a 2x2 split -- see UC2_PAIR_COUNT's comment in
-   pipeline/build_scenes.py. Splitting the same vertical budget into two
-   rows roughly halves each panel's height and starves its images (the
+/* A single row, not a 2x2 split -- splitting the same vertical budget into
+   two rows roughly halves each panel's height and starves its images (the
    entire point of this redesign) to make room for the header/legend/
    caption/more-imagery text every panel also carries.
 
    This row shares the same horizontal-scroll rule as .tile-wall (see
    "Horizontal tile wall" above): each .pair below gets a generous flexible
-   width with a floor (flex: 1 1 20rem; min-width: 20rem), so at the
-   current fixed UC2_PAIR_COUNT of 3 they simply share the available width
-   edge to edge with no scrollbar, but the row never crushes a panel past
-   its floor -- if that count ever grows, the extra panels flow sideways
-   and pan into view instead of shrinking into illegibility.
+   width with a floor (flex: 1 1 20rem; min-width: 20rem). With few enough
+   panels to fit the viewport they grow to share the available width edge
+   to edge with no scrollbar; every monitored site now gets a panel (see
+   pipeline/build_scenes.py's _uc2_pairs), so on a typical build there are
+   more than fit one screen -- those extra panels flow sideways past their
+   20rem floor rather than shrinking into illegibility, and the row scrolls
+   (auto-panning on an unattended wall, draggable in Briefing mode -- see
+   app.js) to reveal them.
    .pairs-col is a flex column (legend-note, then this row) -- without an
    explicit flex-grow the row would size to its own content's min-height
    instead of filling the leftover column height, and every .pair inside

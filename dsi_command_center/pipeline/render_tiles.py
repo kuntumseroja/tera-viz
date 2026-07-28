@@ -37,9 +37,54 @@ def _drop_batch(data):
     return data[0] if data.ndim == 4 else data
 
 
+def _cloud_resistant_ceiling(channel, low, p98):
+    """The stretch's upper bound: `p98`, unless bright cloud has pulled it
+    well past what this channel's own histogram says its land plausibly
+    reaches.
+
+    This pipeline has no cloud mask to compute "land" from directly --
+    Sentinel-2's scene-classification band would give one, but it is not
+    among the bands this pipeline downloads, and fetching it is out of
+    scope for this fix (see the module docstring). So "land" here is
+    inferred from shape, not segmented: on every scene checked, cloud is a
+    small, disproportionately bright population that barely reaches into
+    the interquartile range (p25-p75), even when it dominates the very top
+    of the histogram (p98). A clear scene's p98 sits close to that
+    interquartile spread; a cloudy scene's does not.
+
+    The classic Tukey extreme-outlier fence -- p75 plus 3x the
+    interquartile range -- turns that shape difference into a threshold:
+    a clear scene's real p98 falls inside its own fence (so `min` below
+    picks p98 and the stretch this produces is byte-identical to the old
+    single-percentile stretch), while a cloud-inflated p98 falls outside
+    it, so the ceiling clips back to the fence instead. Cloud pixels above
+    that ceiling still blow out to white (clipped to 1.0 by the caller) --
+    cloud IS bright, and this does not hide that -- they just stop being
+    the pixels that decide how dark the land underneath them renders.
+
+    Degrades honestly, not perfectly, on a scene that is almost entirely
+    cloud: with too little land left to anchor p25/p75 away from cloud
+    brightness, the fence itself rises into cloud territory and the
+    stretch reverts toward the old cloud-dictated darkness. There is no
+    mask-free way to do better than that with so little land signal left.
+    """
+    p25, p75 = np.percentile(channel, [25, 75])
+    fence = p75 + 3.0 * (p75 - p25)
+    return fence if fence > low else p98
+
+
 def _normalize(channel):
-    """Scale to 0-1 using percentile stretch, tolerating a flat input."""
-    low, high = np.percentile(channel, 2), np.percentile(channel, 98)
+    """Scale to 0-1 using a cloud-resistant percentile stretch, tolerating a
+    flat input.
+
+    The lower bound is still the raw 2nd percentile -- cloud is a bright-end
+    problem, it does not push the dark end of the histogram around. The
+    upper bound comes from `_cloud_resistant_ceiling`; see that function for
+    why and for its documented limits.
+    """
+    channel = np.asarray(channel)
+    low, p98 = np.percentile(channel, [2, 98])
+    high = min(p98, _cloud_resistant_ceiling(channel, low, p98))
     if high <= low:
         return np.zeros_like(channel, dtype=np.float32)
     return np.clip((channel - low) / (high - low), 0.0, 1.0)

@@ -146,14 +146,18 @@
    * every monitored site on the wall at once -- 9 sites x 4 kinds = 36
    * postage-stamp tiles, illegible from 3-8 metres and with no legend
    * anywhere explaining what the colour-blotched classification tile meant.
-   * pipeline/build_scenes.py._uc2_pairs replaces that with a handful of large
-   * panels (scene.pairs, capped at UC2_PAIR_COUNT -- see scene.coverage_note
-   * for the "top N of M" statement so the cut is visible, never silent):
+   * pipeline/build_scenes.py._uc2_pairs replaces that with large panels
+   * (scene.pairs, one per monitored site, worst-first, uncapped -- see
+   * scene.coverage_note, which now simply states every site is shown):
    * one satellite photo beside the model's land-cover classification of that
    * same scene, a legend of only the classes actually present, and a
    * plain-English caption. Before/SAR/change stay reachable per site via a
    * row of small "also available" buttons rather than competing for wall
-   * space.
+   * space. With every site now on the wall at once, the panels overflow a
+   * single screen width on a typical build -- they flow into a horizontal
+   * row that scrolls and auto-pans, the same pattern .tile-wall already
+   * uses (see the "Horizontal tile wall" comment in styles.css and app.js's
+   * startHorizontalPan, which drives both).
    */
 
   function legendEl(entries) {
@@ -296,11 +300,12 @@
     var main = el('div', 'usecase-main');
 
     // scene.pairs is the current schema (pipeline/build_scenes.py's
-    // _uc2_pairs, capped at UC2_PAIR_COUNT). A wall.json built before that
-    // migration -- or any other producer that only ever emits scene.tiles --
-    // has no pairs to show; falling back to the same horizontal tile-wall
-    // useCase() renders elsewhere means this scene still shows every site
-    // it was handed instead of silently rendering an empty column.
+    // _uc2_pairs, one panel per monitored site, uncapped). A wall.json built
+    // before that migration -- or any other producer that only ever emits
+    // scene.tiles -- has no pairs to show; falling back to the same
+    // horizontal tile-wall useCase() renders elsewhere means this scene
+    // still shows every site it was handed instead of silently rendering an
+    // empty column.
     if (scene.pairs && scene.pairs.length) {
       var col = el('div', 'pairs-col');
       if (scene.legend_note) {
