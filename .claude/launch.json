@@ -12,6 +12,13 @@
       "name": "dsi-demo",
       "url": "http://localhost:8501",
       "port": 8501
+    },
+    {
+      "name": "dsi-landing",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8778",
+                      "--directory", "deploy/hf-spaces-landing"],
+      "port": 8778
     }
   ]
 }

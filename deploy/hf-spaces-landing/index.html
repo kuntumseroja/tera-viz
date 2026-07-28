@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Three TerraMind-based Earth observation demos for Danantara Sumber Daya Indonesia: grid monitoring, export governance, and a geospatial risk command center.">
+  <title>TerraMind Geospatial Demos — Danantara Sumber Daya Indonesia</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__brand">
+      <strong>TerraMind Geospatial Demos</strong>
+      <span>Danantara Sumber Daya Indonesia</span>
+    </div>
+    <a class="site-header__link" href="https://github.com/IBM/terramind" target="_blank" rel="noopener noreferrer">
+      About TerraMind
+    </a>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="hero__eyebrow">Built on TerraMind — IBM &amp; ESA's Earth-observation foundation model</p>
+      <h1>Three demos. One progression.</h1>
+      <p class="hero__lede">
+        Each application below is built on TerraMind, and each builds on the
+        one before it: a first proof of concept for <strong>grid
+        monitoring</strong>, then an <strong>export-governance</strong>
+        analysis tool, and now a <strong>command-center wall display</strong>
+        built to run in a briefing room. Open any of them below.
+      </p>
+    </section>
+
+    <section class="progression" aria-labelledby="progression-heading">
+      <h2 id="progression-heading" class="section-title">The three demos</h2>
+
+      <ol class="timeline">
+        <li class="timeline-item">
+          <div class="stage-marker" aria-hidden="true">01</div>
+          <article class="card">
+            <div class="card__visual">
+              <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <div class="card__body">
+              <p class="card__kicker">
+                Stage 01 &middot; Grid monitoring proof of concept
+                <span class="card__runtime">Streamlit app</span>
+              </p>
+              <h3>PLN &middot; TerraGrid</h3>
+              <p class="card__desc">
+                TerraGrid turns a single satellite photo of a PLN power line
+                or plant into four analyst-ready views — radar, elevation,
+                land cover, and vegetation health — to screen transmission
+                corridors for tree encroachment, substations for flood risk,
+                and surrounding land for encroaching development. Built for
+                grid-planning and asset-protection teams deciding where to
+                send an inspection crew next.
+              </p>
+              <a class="card__link" href="https://huggingface.co/spaces/terancammuda/terajana-demo" target="_blank" rel="noopener noreferrer">
+                Open the TerraGrid demo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </article>
+        </li>
+
+        <li class="timeline-item">
+          <div class="stage-marker" aria-hidden="true">02</div>
+          <article class="card">
+            <div class="card__visual">
+              <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3 4 6.5v5c0 5 3.4 8.6 8 9.5 4.6-.9 8-4.5 8-9.5v-5L12 3Z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <div class="card__body">
+              <p class="card__kicker">
+                Stage 02 &middot; Export-governance analysis
+                <span class="card__runtime">Streamlit app</span>
+              </p>
+              <h3>DSI Export Governance</h3>
+              <p class="card__desc">
+                Checks what a mining or plantation operator declares — export
+                volumes, deforestation-free status, concession boundaries,
+                port stockpile activity — against what satellites actually
+                observe, flagging the mismatches an export-governance
+                reviewer would want to chase down. Runs entirely on public
+                and synthetic data; no DSI production or boundary records
+                are used.
+              </p>
+              <a class="card__link" href="https://huggingface.co/spaces/kuntumseroja/dsi-terramind-demo" target="_blank" rel="noopener noreferrer">
+                Open the Export Governance demo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </article>
+        </li>
+
+        <li class="timeline-item">
+          <div class="stage-marker" aria-hidden="true">03</div>
+          <article class="card">
+            <div class="card__visual">
+              <div class="card__triptych" role="img" aria-label="Sentinel-2 optical imagery before and after, next to a TerraMind land-cover classification map, for one of the Command Center's monitored coal sites">
+                <img src="images/berau_coal_optical_before.png" alt="" loading="lazy" width="512" height="512">
+                <img src="images/berau_coal_optical_after.png" alt="" loading="lazy" width="512" height="512">
+                <img src="images/berau_coal_classification.png" alt="" loading="lazy" width="512" height="512">
+              </div>
+            </div>
+            <div class="card__body">
+              <p class="card__kicker">
+                Stage 03 &middot; Command-center wall display
+                <span class="card__runtime">Static, no server</span>
+              </p>
+              <h3>DSI Geospatial Risk Command Center</h3>
+              <p class="card__desc">
+                A wall display for a live briefing room, tracking
+                disaster-corridor exposure, land-use and
+                environmental-footprint change, and port and
+                export-corridor bottleneck risk across 12 monitored mining,
+                plantation, and smelter sites in Coal, CPO, and Ferro Alloy.
+              </p>
+              <p class="card__caveat">
+                <strong>Scope:</strong>&nbsp;the on-screen value-at-risk
+                figure (currently USD 149–296M) covers only these 12
+                monitored sites — it is not a national-portfolio number.
+              </p>
+              <a class="card__link" href="https://huggingface.co/spaces/kuntumseroja/dsi-command-center" target="_blank" rel="noopener noreferrer">
+                Open the Command Center
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <section class="notes" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">About these numbers</h2>
+      <p>
+        All monetary and risk figures across these three demos are
+        illustrative scenario outputs computed from small parametric models
+        and public or synthetic data — not audited production, export, or
+        financial records, and not DSI-internal data. Each demo's own guide
+        (linked inside each Space) documents its specific assumptions,
+        scope, and known limitations in detail.
+      </p>
+      <p>
+        TerraMind is IBM and ESA's any-to-any generative foundation model
+        for Earth observation, trained on Sentinel-1 and Sentinel-2
+        satellite data. Learn more at
+        <a href="https://ibm.github.io/terramind/" target="_blank" rel="noopener noreferrer">ibm.github.io/terramind</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Danantara Sumber Daya Indonesia &middot; geospatial demos built on TerraMind (IBM &amp; ESA)</p>
+  </footer>
+</body>
+</html>

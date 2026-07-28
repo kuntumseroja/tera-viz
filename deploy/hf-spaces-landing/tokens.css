@@ -1,0 +1,52 @@
+/* IBM Carbon Gray-100 dark theme tokens, shared with dsi_command_center/wall/tokens.css.
+   Values are copied deliberately (not @imported: this Space is deployed as a
+   flat folder of static files with no build step, and duplicating a handful
+   of custom properties is simpler and more robust than wiring up a fetch or
+   a shared package). This is a normal scrolling page, not a fixed-viewport
+   kiosk, so the wall's vw/vh-locked root font-size is intentionally not
+   reproduced here -- body copy uses a plain rem scale instead. */
+:root {
+  --ui-background: #161616;
+  --ui-01: #262626;
+  --ui-02: #1c1c1c;
+  --ui-03: #393939;
+  --text-01: #f4f4f4;
+  --text-02: #c6c6c6;
+  --text-helper: #8d8d8d;
+  --interactive: #4589ff;
+  --interactive-hover: #78a9ff;
+  --support-error: #fa4d56;
+  --support-warning: #f1c21b;
+  --support-success: #42be65;
+
+  --aurora-blue: 69, 137, 255;
+  --aurora-teal: 61, 219, 217;
+  --aurora-violet: 138, 63, 252;
+
+  --glass-bg: rgba(26, 26, 26, 0.90);
+  --glass-bg-strong: rgba(18, 18, 18, 0.95);
+  --glass-border: rgba(244, 244, 244, 0.12);
+  --glass-border-top: rgba(244, 244, 244, 0.22);
+  --glass-blur: 20px;
+  --glass-saturate: 160%;
+  --shadow-panel: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.45),
+                  0 0 0 1px rgba(0, 0, 0, 0.2);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4.5rem;
+
+  /* Local-only type stack: IBM Plex is the house family, with system sans
+     fallbacks so the page still reads correctly with zero network requests
+     when Plex is not installed on the viewing device. No @font-face, no
+     CDN, no woff2 bundled in. */
+  --font-sans: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', Consolas, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-safe: none; }
+}
